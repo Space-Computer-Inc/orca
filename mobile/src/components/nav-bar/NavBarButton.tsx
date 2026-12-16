@@ -13,12 +13,8 @@ import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
 export const NAV_BAR_BUTTON_SIZE = 36
-/** The icon grid: a 22 pt box with a 2 pt line, as the tab count's square. */
-export const NAV_BAR_ICON_SIZE = 22
-const ICON_STROKE = 2
-/** Lucide's chevron fills half its box, so this size draws it 9 x 16 pt. */
-const BACK_ICON_SIZE = 28
-const LUCIDE_BOX = 24
+export const NAV_BAR_ICON_SIZE = 20
+const BACK_ICON_SIZE = 24
 /** The pad around the button that makes a 44 pt target; pages ignore hitSlop. Negative margins keep the 36 pt layout. */
 const TARGET_PAD = spacing.xs
 
@@ -83,8 +79,7 @@ export function NavBarButton({
       >
         <Icon
           size={iconSize}
-          color={iconColor ?? colors.textPrimary}
-          strokeWidth={(ICON_STROKE * LUCIDE_BOX) / iconSize}
+          color={iconColor ?? (active ? colors.textPrimary : colors.textSecondary)}
         />
       </View>
     </Pressable>
@@ -112,7 +107,7 @@ export function NavBarBadge({
     <View
       style={[
         styles.badge,
-        { backgroundColor: color, borderColor: ringColor ?? colors.bgBase },
+        { backgroundColor: color, borderColor: ringColor ?? colors.chrome },
         style
       ]}
     >

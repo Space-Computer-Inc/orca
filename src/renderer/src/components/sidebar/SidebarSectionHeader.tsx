@@ -85,7 +85,7 @@ export function SidebarSectionHeader({
                 ref={setActivatorNodeRef}
                 {...listeners}
                 type="button"
-                className="peer absolute inset-0 rounded-md enabled:cursor-pointer focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                className="peer absolute inset-0 rounded-md enabled:cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-worktree-sidebar-ring"
                 aria-label={fold.label}
                 aria-expanded={!fold.collapsed}
                 disabled={fold.disabled}
@@ -104,17 +104,21 @@ export function SidebarSectionHeader({
             </TooltipContent>
           </Tooltip>
         ) : null}
+        {showChevron ? <SidebarSectionFoldChevron collapsed={fold.collapsed} leading /> : null}
         <span
           // Truncate localized titles because fixed-width actions cannot shrink inside the short header row.
           className={cn(
-            'min-w-0 truncate select-none pr-0.5 pl-2 text-xs font-semibold text-muted-foreground/80',
-            fold && 'pointer-events-none'
+            'min-w-0 truncate pr-0.5 text-2xs font-semibold tracking-wider text-worktree-sidebar-foreground/70 uppercase select-none',
+            !fold && 'pl-2',
+            fold && !showChevron && 'pl-4',
+            fold && 'pointer-events-none',
+            showChevron &&
+              'transition-colors peer-hover:text-worktree-sidebar-foreground peer-focus-visible:text-worktree-sidebar-foreground'
           )}
           data-sidebar-section-title={sectionId}
         >
           {title}
         </span>
-        {showChevron ? <SidebarSectionFoldChevron collapsed={fold.collapsed} /> : null}
         {titleAccessory}
         {summary}
       </div>

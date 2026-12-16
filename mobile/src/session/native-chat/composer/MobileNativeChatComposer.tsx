@@ -266,6 +266,7 @@ export function MobileNativeChatComposer({
     pickerState[0] == null &&
     !mobileNativeChatContextNearLimit(modes.context.usage)
   const collapse = useMobileNativeChatComposerCollapse(collapsed)
+  const barStyle = [styles.bar, focused && inputStyles.focused, collapse.frame]
   const fieldPlaceholder =
     goal.placeholder ?? placeholder ?? t('chat.composer.askAnything', 'Ask anything')
   const followUp = goal.sendFollowUp(sendFollowUp)
@@ -288,7 +289,7 @@ export function MobileNativeChatComposer({
         {orca.usageSheet}
         {goal.strip}
         <MobileNativeChatEdgeTabs {...{ value, onChangeText, fieldRef, hidden, editSession }} />
-        <Animated.View style={[styles.bar, collapse.frame]} testID="native-chat-composer">
+        <Animated.View style={barStyle} testID="native-chat-composer">
           <View
             style={[styles.barContent, collapsed && styles.barContentPill]}
             onLayout={collapse.onContentLayout}

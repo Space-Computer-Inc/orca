@@ -1,9 +1,12 @@
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { Cable, Loader2, Server, ShieldAlert, Trash2 } from 'lucide-react'
+import { Cable, Loader2, ShieldAlert, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
+import { cn } from '@/lib/class-names'
+import logo from '../../../../../resources/logo.svg'
 import {
   clearStoredWebRuntimeEnvironment,
   createStoredWebRuntimeEnvironment,
@@ -31,6 +34,7 @@ export default function WebConnect({
   onConnected
 }: WebConnectProps): React.JSX.Element {
   const t = useTranslate()
+  const dark = useSystemPrefersDark()
   const existingEnvironment = readStoredWebRuntimeEnvironment()
   const [name, setName] = useState(
     (!confirmReplacingSavedServer && existingEnvironment?.name) || 'Orca Server'
@@ -132,27 +136,28 @@ export default function WebConnect({
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-background px-4 py-6 text-foreground">
-      <div className="flex w-full max-w-[520px] flex-col gap-5 rounded-lg border border-border bg-card p-5 shadow-sm">
-        <div className="flex items-start gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted">
-            <Server size={18} aria-hidden />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-base font-semibold leading-6">
-              {t('auto.web.WebConnect.e3bcd082ac', 'Connect to Orca')}
-            </h1>
-            <p className="mt-1 text-sm leading-5 text-muted-foreground">
-              {t(
-                'auto.web.WebConnect.3affe7de3a',
-                'Paste a pairing URL from an Orca server that this browser can reach.'
-              )}
-            </p>
-          </div>
+    <div
+      className={cn(
+        'scrollbar-sleek flex h-dvh flex-col overflow-y-auto bg-background px-5 py-8 text-foreground',
+        dark && 'dark'
+      )}
+    >
+      <div className="m-auto flex w-full max-w-sm flex-col gap-5">
+        <div className="flex flex-col items-center text-center">
+          <img src={logo} alt="" className="mb-4 w-12 invert dark:invert-0" />
+          <h1 className="text-xl font-semibold">
+            {t('auto.web.WebConnect.e3bcd082ac', 'Connect to Orca')}
+          </h1>
+          <p className="mt-1.5 max-w-xs text-[13px] leading-5 text-muted-foreground">
+            {t(
+              'auto.web.WebConnect.3affe7de3a',
+              'Paste a pairing URL from an Orca server that this browser can reach.'
+            )}
+          </p>
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="web-runtime-name">
+          <Label variant="dialog-field" htmlFor="web-runtime-name">
             {t('auto.web.WebConnect.cb4d287238', 'Server name')}
           </Label>
           <Input
@@ -164,7 +169,7 @@ export default function WebConnect({
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="web-runtime-pairing-code">
+          <Label variant="dialog-field" htmlFor="web-runtime-pairing-code">
             {t('auto.web.WebConnect.7a566540de', 'Pairing URL or code')}
           </Label>
           <Input
@@ -207,35 +212,37 @@ export default function WebConnect({
         )}
 
         {error && (
-          <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          <div
+            role="alert"
+            className="break-words rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-[13px] text-destructive"
+          >
             {error}
           </div>
         )}
 
-        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-          {replacedEnvironment ? (
-            <Button type="button" variant="outline" onClick={onConnected}>
-              {t('auto.web.WebConnect.keepSavedServer', 'Keep saved server')}
-            </Button>
-          ) : (
-            <Button type="button" variant="outline" onClick={clear} className="gap-2">
-              <Trash2 size={15} aria-hidden />
-              {t('auto.web.WebConnect.2cf9e5a294', 'Clear saved server')}
-            </Button>
-          )}
+        <div className="flex flex-col gap-2">
           <Button
             type="button"
             onClick={() => void connect()}
             disabled={connecting || !parsedOffer}
-            className="gap-2"
           >
             {connecting ? (
-              <Loader2 size={15} className="animate-spin" aria-hidden />
+              <Loader2 size={15} className="animate-spin motion-reduce:animate-none" aria-hidden />
             ) : (
               <Cable size={15} aria-hidden />
             )}
             {t('auto.web.WebConnect.b411ec0069', 'Connect')}
           </Button>
+          {replacedEnvironment ? (
+            <Button type="button" variant="ghost" onClick={onConnected}>
+              {t('auto.web.WebConnect.keepSavedServer', 'Keep saved server')}
+            </Button>
+          ) : existingEnvironment ? (
+            <Button type="button" variant="ghost-muted" size="sm" onClick={clear}>
+              <Trash2 size={15} aria-hidden />
+              {t('auto.web.WebConnect.2cf9e5a294', 'Clear saved server')}
+            </Button>
+          ) : null}
         </div>
       </div>
     </div>

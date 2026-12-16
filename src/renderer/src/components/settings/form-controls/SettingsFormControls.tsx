@@ -54,13 +54,13 @@ export function SettingsRow({
       data-settings-row=""
       className={cn(
         // A narrow host (a bot's right panel) puts the control under the label.
-        'flex flex-wrap gap-x-4 gap-y-2',
+        'flex flex-wrap gap-x-5 gap-y-2',
         description ? 'py-3' : 'py-2',
         alignTop ? 'items-start' : 'items-center justify-between',
         className
       )}
     >
-      <div className={cn('min-w-0 grow basis-32', description ? 'space-y-1' : 'space-y-0.5')}>
+      <div className="min-w-0 grow basis-32 space-y-0.5 wrap-anywhere">
         {labelAccessory || setting ? (
           <div className="flex flex-wrap items-center gap-1.5">
             {labelElement}
@@ -71,7 +71,7 @@ export function SettingsRow({
           labelElement
         )}
         {description ? (
-          <p id={descriptionId} className="select-text text-xs text-muted-foreground">
+          <p id={descriptionId} className="select-text text-settings-detail text-muted-foreground">
             {description}
           </p>
         ) : null}
@@ -148,12 +148,12 @@ export function SettingsBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-3xs font-medium',
+        'inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-2xs leading-tight font-medium',
         tone === 'accent'
-          ? 'border-foreground/20 bg-foreground/10 text-foreground'
+          ? 'bg-foreground/10 text-foreground'
           : tone === 'muted'
-            ? 'border-border/40 bg-muted/30 text-muted-foreground'
-            : 'border-border/50 bg-background/50 text-foreground/80',
+            ? 'bg-muted/60 text-muted-foreground'
+            : 'bg-muted text-foreground/85',
         className
       )}
     >
@@ -177,7 +177,7 @@ export function SettingsSubsectionHeader({
 }: SettingsSubsectionHeaderProps): React.JSX.Element {
   return (
     <div className={cn('flex flex-wrap items-start justify-between gap-x-3 gap-y-2', className)}>
-      <div className="min-w-0 grow basis-52 space-y-1 wrap-anywhere">
+      <div className="min-w-0 grow basis-52 space-y-0.5 wrap-anywhere">
         <h3 data-settings-group-heading="" className="text-sm font-semibold">
           {title}
         </h3>
@@ -240,14 +240,17 @@ export function ColorField({
             type="color"
             value={normalized}
             onChange={(e) => onChange(e.target.value)}
-            className="h-8 w-10 rounded-md border border-input bg-transparent p-1 focus-visible:outline-hidden forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="h-7 w-9 shrink-0 rounded-md border border-border bg-background p-0.5 focus-visible:outline-hidden forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-2 focus-visible:ring-ring"
           />
           <Input
             id={fieldId}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={fallback}
-            className="w-32 text-xs"
+            variant="code"
+            density="compact"
+            surface="background"
+            className="w-28"
           />
         </div>
       }
@@ -331,7 +334,7 @@ export function NumberField({
         ) : undefined
       }
       control={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 tabular-nums">
           <SettingsDisabledControlTooltip reason={disabled ? disabledReason : undefined}>
             <Input
               type="number"
@@ -341,6 +344,8 @@ export function NumberField({
               step={step}
               aria-label={label}
               placeholder={placeholder}
+              density="compact"
+              surface="background"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onBlur={commit}
@@ -349,7 +354,7 @@ export function NumberField({
                   commit()
                 }
               }}
-              className="number-input-clean w-24 tabular-nums"
+              className="w-24"
             />
           </SettingsDisabledControlTooltip>
           {suffix ? <span className="shrink-0 text-xs text-muted-foreground">{suffix}</span> : null}

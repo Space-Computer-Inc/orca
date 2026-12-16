@@ -3,10 +3,10 @@ import { ScrollView, Text, View } from 'react-native'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ChevronLeft } from 'lucide-react-native'
 import { NavBar } from '../components/nav-bar/NavBar'
-import { NavBarButton, NavBarButtonOnSheetContext } from '../components/nav-bar/NavBarButton'
+import { NavBarButton } from '../components/nav-bar/NavBarButton'
 import { ListGroup, LIST_ROW_PADDING, SectionHeader } from '../components/list/ListGroup'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
-import { spacing } from '../theme/mobile-theme'
+import { spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 
 type SettingsNavBarProps = {
@@ -19,26 +19,22 @@ type SettingsNavBarProps = {
 }
 
 /** A settings screen's top bar: Back, the centred title, and up to two buttons. */
-export function SettingsNavBar({ title, onBack, trailing, center }: SettingsNavBarProps) {
+export function SettingsNavBar(props: SettingsNavBarProps) {
   const t = useMobileTranslation()
-  const settingsScreenStyles = useThemedStyles(settingsScreenStylesSheet)
-  // The bar takes the grouped page's grey, so its buttons need the fill that reads on a grey sheet.
   return (
-    <NavBarButtonOnSheetContext.Provider value>
-      <NavBar
-        style={settingsScreenStyles.bar}
-        leading={
-          <NavBarButton
-            icon={ChevronLeft}
-            accessibilityLabel={t('common.back', 'Back')}
-            onPress={onBack}
-          />
-        }
-        title={title}
-        center={center}
-        trailing={trailing}
-      />
-    </NavBarButtonOnSheetContext.Provider>
+    <NavBar
+      grouped
+      leading={
+        <NavBarButton
+          icon={ChevronLeft}
+          accessibilityLabel={t('common.back', 'Back')}
+          onPress={props.onBack}
+        />
+      }
+      title={props.title}
+      center={props.center}
+      trailing={props.trailing}
+    />
   )
 }
 
@@ -60,9 +56,10 @@ export function SettingsScreen({
   const settingsScreenStyles = useThemedStyles(settingsScreenStylesSheet)
   const insets = useSafeAreaInsets()
   return (
-    <SafeAreaView style={settingsScreenStyles.container} edges={['top']}>
+    <SafeAreaView style={settingsScreenStyles.chrome} edges={['top']}>
       <SettingsNavBar title={title} onBack={onBack} trailing={trailing} />
       <ScrollView
+        style={settingsScreenStyles.container}
         contentContainerStyle={[
           settingsScreenStyles.scrollContent,
           fillContent && settingsScreenStyles.fill,
@@ -143,20 +140,19 @@ export function SettingsEmptyRow({ children }: { children: ReactNode }) {
 
 export const settingsScreenStylesSheet = themedStyleSheet((colors) => ({
   container: { flex: 1, backgroundColor: colors.groupedPage },
-  bar: { backgroundColor: colors.groupedPage },
+  chrome: { flex: 1, backgroundColor: colors.chrome },
   scrollContent: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   fill: { flexGrow: 1 },
   untitledGap: { marginTop: spacing.lg },
   note: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: colors.textSecondary,
+    ...type.footnote,
+    color: colors.textMuted,
     paddingHorizontal: LIST_ROW_PADDING,
     paddingTop: spacing.sm
   },
   noteError: { color: colors.statusRed },
   emptyRow: {
-    fontSize: 15,
+    ...type.rowTitle,
     color: colors.textSecondary,
     paddingHorizontal: LIST_ROW_PADDING,
     paddingVertical: spacing.md

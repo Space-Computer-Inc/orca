@@ -15,7 +15,7 @@ import { WORKTREE_CARD_SURFACE_LEFT_INSET } from '../../worktree-list/rows/inden
 /** Shape, inset and transitions every sidebar card row shares; inactive rows add `worktree-sidebar-card-hover`.
  *  Only opacity fades: hover and active paint snap with the agent row and host pill, so two cards never look selected (#49241). */
 export const WORKTREE_CARD_SURFACE_CLASS_NAME =
-  'relative ml-1 cursor-pointer overflow-hidden rounded-lg border border-transparent pr-1.5 outline-none select-none transition-opacity duration-200'
+  'relative ml-1 cursor-pointer overflow-hidden rounded-md border border-transparent pr-1.5 select-none transition-opacity duration-200 forced-colors:data-[worktree-card-active]:border-[Highlight]! forced-colors:data-[worktree-card-selected]:border-[Highlight]!'
 
 export function WorktreeCardSurface({ card }: { card: WorktreeCardController }): React.JSX.Element {
   const {
@@ -86,7 +86,7 @@ export function WorktreeCardSurface({ card }: { card: WorktreeCardController }):
     <div
       className={cn(
         WORKTREE_CARD_SURFACE_CLASS_NAME,
-        'flex flex-col',
+        'group/workspace flex flex-col',
         // A bot's line is as tall as its chat's row.
         titleOnlyCard
           ? card.compactLine
@@ -140,8 +140,8 @@ export function WorktreeCardSurface({ card }: { card: WorktreeCardController }):
       style={cardStyle}
     >
       {isDeleting && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-background/50 backdrop-blur-[1px]">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-background px-3 py-1 text-[11px] font-medium text-foreground shadow-sm border border-border/50">
+        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-background/50 backdrop-blur-[1px]">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-background px-3 py-1 text-2xs font-medium text-foreground shadow-xs border border-border/50">
             {!isQueuedForDeletion ? (
               <LoaderCircle className="size-3.5 animate-spin text-muted-foreground" />
             ) : null}

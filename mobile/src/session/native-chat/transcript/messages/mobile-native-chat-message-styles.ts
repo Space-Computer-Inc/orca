@@ -2,14 +2,14 @@ import { StyleSheet } from 'react-native'
 import { feedback, radii, spacing, type, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet } from '../../../../theme/themed-styles'
 
-export const TEXT_SIZE = 17
+export const TEXT_SIZE = type.chatBody.fontSize
 export const CHAT_PROSE_SCALE = 1.25
 
 /** Pinch-zoomed type keeps its leading, so zoomed lines never overlap. */
 export function scaledType(size: number, fontScale: number, leading = 6) {
   return { fontSize: size * fontScale, lineHeight: (size + leading) * fontScale }
 }
-export const MONO_SIZE = 13
+export const MONO_SIZE = type.codeDense.fontSize
 
 function scaledRole({ fontSize, lineHeight }: { fontSize: number; lineHeight: number }) {
   return (fontScale: number) => scaledType(fontSize, fontScale, lineHeight - fontSize)
@@ -55,18 +55,16 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm
   },
-  // 24 pt above your message with the row before it, and room below it before the agent's turn.
   rowUser: {
     alignItems: 'flex-end',
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.lg
+    paddingVertical: spacing.md
   },
   content: {
     maxWidth: '100%',
     gap: spacing.sm
   },
   userBubble: {
-    maxWidth: '88%',
+    maxWidth: '92%',
     backgroundColor: colors.chatUserSurface,
     borderWidth: 1,
     borderColor: colors.chatUserBorder,
@@ -137,7 +135,7 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     marginTop: spacing.sm
   },
   unsentNotice: {
-    maxWidth: '88%',
+    maxWidth: '92%',
     marginTop: spacing.xs,
     color: colors.statusRed,
     fontSize: typography.metaSize

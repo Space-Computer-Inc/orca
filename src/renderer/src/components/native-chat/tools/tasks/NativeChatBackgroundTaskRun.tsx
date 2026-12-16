@@ -25,10 +25,10 @@ function CommandOutputPanel({
   return (
     <div
       data-native-chat-code-content
-      className="mb-1 mt-0.5 max-h-72 overflow-auto rounded-lg scrollbar-sleek border border-chat-code-border bg-chat-code-surface font-mono text-chat-code"
+      className="mb-1 mt-0.5 max-h-72 overflow-auto rounded-md scrollbar-sleek border border-chat-code-border bg-chat-code-surface font-mono text-chat-code"
     >
       {command === null ? null : (
-        <div className="whitespace-pre-wrap border-b border-chat-code-border px-2 py-1.5 text-chat-foreground [overflow-wrap:anywhere]">
+        <div className="whitespace-pre-wrap border-b border-chat-code-border px-2 py-1.5 text-chat-code-foreground [overflow-wrap:anywhere]">
           <span aria-hidden className="select-none text-chat-foreground-faint">
             ${' '}
           </span>
@@ -110,7 +110,7 @@ export function NativeChatBackgroundTaskRun({
             }
             disclosure.setOpen(!open)
           }}
-          className="flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="flex min-h-6 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md text-left transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           {header}
           <ChevronRight

@@ -23,7 +23,7 @@ import { BOTTOM_DRAWER_EASING } from '../bottom-drawer/bottom-drawer-constants'
 import { MobileSearchField } from '../controls/MobileSearchField'
 import { useMobileDictationClearance } from '../../dictation/mobile-dictation-host-context'
 
-const FADE_TOP_HEIGHT = 36
+const FADE_TOP_HEIGHT = spacing.lgx
 const BUTTON_SIZE = 44
 const LEADING_SLIDE_MS = 220
 
@@ -202,11 +202,10 @@ export function BottomSearchBar({
             showClear={false}
             editable={editable}
             accessibilityLabel={accessibilityLabel}
-            style={styles.field}
           />
         </View>
         {searching ? (
-          <RoundButton
+          <BarIconButton
             button={{
               icon: X,
               accessibilityLabel: t('components.bottomSearchBar.closeSearch', 'Close search'),
@@ -214,7 +213,7 @@ export function BottomSearchBar({
             }}
           />
         ) : primary ? (
-          <RoundButton button={primary} emphasis={!primary.plain} />
+          <BarIconButton button={primary} emphasis={!primary.plain} />
         ) : null}
       </View>
     </View>
@@ -245,36 +244,41 @@ function LeadingSlot({ button, hidden }: { button: BarButton; hidden: boolean })
       accessibilityElementsHidden={hidden}
       importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
     >
-      <RoundButton button={button} />
+      <BarIconButton button={button} />
     </Animated.View>
   )
 }
 
-function RoundButton({ button, emphasis = false }: { button: BarButton; emphasis?: boolean }) {
+function BarIconButton(props: { button: BarButton; emphasis?: boolean }) {
   const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
-  const { icon: Icon, badge = 0 } = button
+  const { icon: Icon, badge = 0 } = props.button
   const lit = badge > 0
   return (
     <Pressable
-      onPress={button.onPress}
-      disabled={button.disabled}
+      onPress={props.button.onPress}
+      disabled={props.button.disabled}
       hitSlop={4}
       accessibilityRole="button"
-      accessibilityLabel={button.accessibilityLabel}
-      accessibilityState={{ disabled: button.disabled === true, selected: lit }}
+      accessibilityLabel={props.button.accessibilityLabel}
+      accessibilityState={{ disabled: props.button.disabled === true, selected: lit }}
       style={({ pressed }) => [
         styles.button,
-        emphasis && styles.buttonEmphasis,
         lit && styles.buttonLit,
+        props.emphasis && styles.buttonEmphasis,
         pressed && styles.pressed,
-        button.disabled && styles.disabled
+        props.button.disabled && styles.disabled
       ]}
     >
       <Icon
         size={20}
-        color={emphasis ? colors.onCreateActionFill : colors.textPrimary}
-        strokeWidth={2.2}
+        color={
+          props.emphasis
+            ? colors.onCreateActionFill
+            : lit
+              ? colors.textPrimary
+              : colors.textSecondary
+        }
       />
       {lit ? (
         <View style={styles.badge}>
@@ -313,30 +317,18 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     minWidth: 0
   },
-  // The pill wears the round buttons' fill and hairline, so the bar reads as one set.
-  field: {
-    minHeight: BUTTON_SIZE,
-    borderRadius: radii.pill,
-    backgroundColor: colors.bgRaised,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder
-  },
   button: {
     width: BUTTON_SIZE,
     height: BUTTON_SIZE,
-    borderRadius: radii.pill,
+    borderRadius: radii.control,
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.bgRaised,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder
+    justifyContent: 'center'
   },
   buttonEmphasis: {
-    backgroundColor: colors.createActionFill,
-    borderColor: 'transparent'
+    backgroundColor: colors.createActionFill
   },
   buttonLit: {
-    borderColor: colors.textSecondary
+    backgroundColor: colors.translucentFill
   },
   pressed: {
     opacity: feedback.pressedOpacity
@@ -354,10 +346,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
     borderRadius: radii.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.accentBlue
+    backgroundColor: colors.surfaceBright
   },
   badgeText: {
     ...type.badge,
-    color: colors.onAccent
+    color: colors.bgBase
   }
 }))

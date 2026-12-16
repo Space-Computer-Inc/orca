@@ -39,10 +39,24 @@ export function GitHubRow(props: { compact?: boolean } = {}): React.JSX.Element 
   const [githubTerminalOpen, setGithubTerminalOpen] = useState(false)
 
   return (
-    <div className="rounded-xl border border-border bg-muted/20">
-      <div className={cn(compact ? 'flex flex-col gap-3 p-4' : 'flex items-start gap-4 p-5')}>
-        <div className={cn('flex items-start gap-3', compact ? '' : 'gap-4 flex-1 min-w-0')}>
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground">
+    <div
+      className={cn(
+        'border border-border',
+        compact ? 'rounded-xl bg-muted/20' : 'rounded-lg bg-card text-card-foreground'
+      )}
+    >
+      <div
+        className={cn(
+          compact ? 'flex flex-col gap-3 p-4' : 'flex flex-wrap items-center gap-4 px-5 py-4'
+        )}
+      >
+        <div className={cn('flex items-start gap-3', !compact && 'min-w-0 grow basis-56')}>
+          <div
+            className={cn(
+              'flex shrink-0 items-center justify-center text-foreground',
+              compact ? 'size-10 rounded-lg border border-border bg-background' : 'size-5'
+            )}
+          >
             <Github className="size-5" />
           </div>
           <div className="min-w-0 flex-1">
@@ -76,7 +90,7 @@ export function GitHubRow(props: { compact?: boolean } = {}): React.JSX.Element 
             </p>
           </div>
         </div>
-        <div className={cn('flex items-center gap-2', compact ? 'flex-wrap' : 'shrink-0')}>
+        <div className="flex flex-wrap items-center gap-2">
           {state === 'not-installed' ? (
             <Button
               variant="outline"
@@ -245,8 +259,8 @@ export function IntegrationsStep(): React.JSX.Element {
   }, [refreshPreflightStatus])
 
   return (
-    <div className="space-y-6">
-      <ul className="-mt-6 space-y-1.5 text-[14px] leading-relaxed text-muted-foreground">
+    <div className="space-y-5">
+      <ul className="space-y-2 text-sm text-muted-foreground">
         {CAPABILITIES.map(({ key, fallback }) => (
           <li key={key} className="flex gap-2.5">
             <span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" aria-hidden />
@@ -255,20 +269,18 @@ export function IntegrationsStep(): React.JSX.Element {
         ))}
       </ul>
 
-      <div className="space-y-3">
+      <div className="space-y-4">
         <GitHubRow />
-        <div className="mt-4 rounded-xl border border-border bg-muted/10 px-5 py-4">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-[14px] font-medium text-foreground/70">
-              {t('auto.components.onboarding.IntegrationsStep.3a3e360289', 'More task sources')}
-            </span>
-            <span className="text-[13px] leading-relaxed text-muted-foreground">
-              {t(
-                'auto.components.onboarding.IntegrationsStep.277f30eb34',
-                'Linear, GitLab, Bitbucket, Azure DevOps, Gitea, and Jira live in Settings > Integrations.'
-              )}
-            </span>
-          </div>
+        <div className="space-y-1">
+          <span className="block text-sm font-medium text-foreground">
+            {t('auto.components.onboarding.IntegrationsStep.3a3e360289', 'More task sources')}
+          </span>
+          <span className="block text-settings-detail text-muted-foreground">
+            {t(
+              'auto.components.onboarding.IntegrationsStep.277f30eb34',
+              'Linear, GitLab, Bitbucket, Azure DevOps, Gitea, and Jira live in Settings > Integrations.'
+            )}
+          </span>
         </div>
       </div>
     </div>

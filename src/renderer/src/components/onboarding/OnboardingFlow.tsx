@@ -34,12 +34,9 @@ type OnboardingFlowProps = {
   onOnboardingChange: (state: OnboardingState) => void
 }
 
-export default function OnboardingFlow({
-  onboarding,
-  onOnboardingChange
-}: OnboardingFlowProps): React.JSX.Element {
+export default function OnboardingFlow(props: OnboardingFlowProps): React.JSX.Element {
   const t = useTranslate()
-  const flow = useOnboardingFlow(onboarding, onOnboardingChange)
+  const flow = useOnboardingFlow(props.onboarding, props.onOnboardingChange)
   const stepFades = useScrollEdgeFades<HTMLDivElement>()
   const continueShortcutModifierLabel = getScreenSubmitModifierLabel()
   const { currentStep, stepIndex, busyLabel } = flow
@@ -58,7 +55,7 @@ export default function OnboardingFlow({
     (currentStep.id === 'notifications' && !flow.hasSelectedWorkspace
       ? t('components.onboarding.flow.actions.addFirstProject', 'Add your first project')
       : t('components.onboarding.flow.actions.continue', 'Continue'))
-  const languageOffer = useOnboardingLanguageOffer(onboarding.lastCompletedStep)
+  const languageOffer = useOnboardingLanguageOffer(props.onboarding.lastCompletedStep)
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false)
   const [skipConfirmOpen, setSkipConfirmOpen] = useState(false)
   if (waitingForSettings && (skipConfirmOpen || languagePickerOpen)) {
@@ -130,7 +127,7 @@ export default function OnboardingFlow({
   return (
     <TooltipProvider skipDelayDuration={0}>
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/50 p-4 text-foreground"
+        className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-shell-frame/90 p-4 text-foreground"
         data-onboarding-overlay
         onPointerDown={(event) => {
           if (!shouldRequestOnboardingSkipConfirmation(event)) {
@@ -151,74 +148,53 @@ export default function OnboardingFlow({
           aria-modal="true"
           data-onboarding-modal
           data-agent-surface-treatment={showTreatment || undefined}
-          className={cn(
-            'relative flex h-[calc(100vh-2rem)] max-h-[960px] min-h-0 w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition-[max-width] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-            'max-w-[1100px]'
-          )}
+          className="@container/wizard relative flex h-full max-h-[42rem] min-h-0 w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-background shadow-floating"
         >
-          <div
-            className={cn(
-              'relative flex h-full min-h-0 flex-col px-6 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-9',
-              showTreatment && '[@media(max-height:560px)]:pt-4 [@media(max-height:560px)]:pb-3'
-            )}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 text-base font-semibold tracking-tight">
+          <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-5 @2xl/wizard:px-8 @2xl/wizard:py-6 [@media(max-height:560px)]:py-3">
+            <header className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 @2xl/wizard:grid-cols-[1fr_auto_1fr]">
+              <div className="flex items-center gap-2 text-sm font-semibold">
                 <img
                   src={logo}
                   alt=""
                   aria-hidden="true"
-                  className="h-7 w-auto shrink-0 invert dark:invert-0"
+                  className="h-5 w-auto shrink-0 invert dark:invert-0"
                 />
                 <span>{t('auto.components.onboarding.OnboardingFlow.a249f81538', 'Orca')}</span>
               </div>
-              <OnboardingLanguageSwitcher
-                offer={languageOffer}
-                open={languagePickerOpen}
-                onOpenChange={setLanguagePickerOpen}
-                muted={showTreatment}
-              />
-            </div>
+              <div className="col-end-[-1] row-start-1 flex min-w-0 justify-end">
+                <OnboardingLanguageSwitcher
+                  offer={languageOffer}
+                  open={languagePickerOpen}
+                  onOpenChange={setLanguagePickerOpen}
+                  muted
+                />
+              </div>
+              <div className="col-span-full flex items-center gap-1.5 @2xl/wizard:col-span-1 @2xl/wizard:col-start-2 @2xl/wizard:row-start-1">
+                <OnboardingStepper
+                  progressSteps={flow.progressSteps}
+                  stepIndex={stepIndex}
+                  progressStepIndex={flow.progressStepIndex}
+                  bare={showTreatment}
+                  onJump={flow.jumpToStep}
+                />
+              </div>
+            </header>
 
-            <div
-              className={cn(
-                'mt-10 flex items-center gap-2 transition-[margin-top] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-                showTreatment && '[@media(max-height:560px)]:mt-4'
-              )}
-            >
-              <OnboardingStepper
-                progressSteps={flow.progressSteps}
-                stepIndex={stepIndex}
-                progressStepIndex={flow.progressStepIndex}
-                bare={showTreatment}
-                onJump={flow.jumpToStep}
-              />
-            </div>
-
-            <div
-              className={cn('mt-8 shrink-0', showTreatment && '[@media(max-height:560px)]:mt-4')}
-            >
+            <div className="mt-7 shrink-0 space-y-1.5 wrap-anywhere [@media(max-height:560px)]:mt-3">
               {stepIndex === 0 && !showTreatment && (
-                <div className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="text-xs font-medium text-muted-foreground">
                   {t('auto.components.onboarding.OnboardingFlow.1b5e182e9f', 'Welcome to Orca')}
                 </div>
               )}
-              <h1
-                className={cn(
-                  'font-semibold leading-[1.15] tracking-tight text-foreground',
-                  showTreatment ? 'text-2xl sm:text-3xl' : 'text-[34px]'
-                )}
-              >
+              <h1 className="text-xl leading-tight font-semibold text-balance @2xl/wizard:text-2xl">
                 {copy.title}
               </h1>
               {showTreatment ? (
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t('components.onboarding.theme.changeAnyTime', 'Change any time in Settings.')}
                 </p>
               ) : copy.subtitle ? (
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                  {copy.subtitle}
-                </p>
+                <p className="text-sm text-muted-foreground">{copy.subtitle}</p>
               ) : null}
             </div>
 
@@ -226,14 +202,11 @@ export default function OnboardingFlow({
               ref={stepFades.ref}
               data-agent-surface-scroll={showTreatment || undefined}
               className={cn(
-                'min-h-0 flex-1 transition-[margin-top] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                'mt-5 -mx-1 min-h-32 flex-1 p-1 [@media(max-height:560px)]:mt-2',
                 // Agent permissions stay outside the capped grid scroll; other steps use the outer scroller.
                 currentStep.id === 'agent'
-                  ? 'mt-10 flex flex-col overflow-hidden'
-                  : showTreatment
-                    ? cn('mt-10', stepFades.className)
-                    : cn('scrollbar-sleek overflow-y-auto pr-1', 'mt-10', stepFades.className),
-                showTreatment && '[@media(max-height:560px)]:mt-4'
+                  ? 'flex flex-col overflow-hidden'
+                  : cn('scrollbar-sleek scroll-py-2 overflow-y-auto', stepFades.className)
               )}
             >
               {showTreatment ? (
@@ -251,6 +224,7 @@ export default function OnboardingFlow({
               ) : null}
               {currentStep.id === 'agent' && (
                 <AgentStep
+                  wizard
                   agentSurface={flow.agentSurface}
                   onAgentSurfaceChange={flow.setAgentSurface}
                   chatAgents={flow.chatAgents}
@@ -275,7 +249,11 @@ export default function OnboardingFlow({
                 />
               )}
               {currentStep.id === 'notifications' && (
-                <NotificationStep settings={flow.settings} updateSettings={flow.updateSettings} />
+                <NotificationStep
+                  wizard
+                  settings={flow.settings}
+                  updateSettings={flow.updateSettings}
+                />
               )}
               {currentStep.id === 'integrations' && <IntegrationsStep />}
               {currentStep.id === 'windows_terminal' && (

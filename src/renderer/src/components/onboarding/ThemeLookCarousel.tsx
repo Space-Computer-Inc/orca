@@ -103,12 +103,11 @@ export function ThemeLookCarousel({
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">{header}</div>
-        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+        <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
           {trailingHeader}
-          {trailingHeader && <span aria-hidden className="h-4 w-px bg-border" />}
           <div className="flex items-center gap-0.5">
             <Button
-              variant="ghost"
+              variant="ghost-muted"
               size="icon-sm"
               disabled={edges.start}
               aria-label={t('components.onboarding.theme.looks.previous', 'Previous looks')}
@@ -117,7 +116,7 @@ export function ThemeLookCarousel({
               <ChevronLeft />
             </Button>
             <Button
-              variant="ghost"
+              variant="ghost-muted"
               size="icon-sm"
               disabled={edges.end}
               aria-label={t('components.onboarding.theme.looks.next', 'More looks')}
@@ -158,21 +157,22 @@ export function ThemeLookCarousel({
               data-theme-look={look.id}
               title={`${look.label} · ${look.source}`}
               className={cn(
-                'w-48 shrink-0 snap-start rounded-lg border p-2 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
-                selected
-                  ? 'border-foreground/60 bg-accent/60'
-                  : 'border-border/70 hover:border-border hover:bg-accent/40'
+                'w-48 max-w-full shrink-0 snap-start overflow-hidden rounded-lg border bg-card text-left text-card-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
+                selected ? 'border-foreground/75' : 'border-border hover:border-foreground/35'
               )}
               onClick={() => onPick(look)}
             >
-              <div className="relative h-20 overflow-hidden rounded-md after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:ring-1 after:ring-inset after:ring-foreground/10">
+              <div className="h-24 overflow-hidden border-b border-border">
                 <ThemeLookCardPreview palette={look.palette} />
               </div>
-              <div className="flex items-center justify-between gap-2 px-0.5 pt-2">
-                <span className="truncate text-xs font-medium text-foreground">{look.label}</span>
+              <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                <span className="truncate text-[13px] font-medium">{look.label}</span>
                 {selected && (
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background">
-                    <Check className="size-2.5" strokeWidth={3} />
+                  <span
+                    aria-hidden
+                    className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background"
+                  >
+                    <Check className="size-3" />
                   </span>
                 )}
               </div>

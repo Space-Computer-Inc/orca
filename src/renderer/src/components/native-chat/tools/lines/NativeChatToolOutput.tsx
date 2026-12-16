@@ -16,6 +16,9 @@ import {
 } from '../../../../../../shared/native-chat/tools/native-chat-tool-output'
 import { useNativeChatVisualOwner } from '@/components/native-chat/media/visuals/native-chat-visual-owner'
 
+export const NATIVE_CHAT_TOOL_CODE_CLASS =
+  'max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-md border border-chat-code-border bg-chat-code-surface p-2 font-mono text-chat-code text-chat-code-foreground scrollbar-sleek'
+
 /** Read full output from its owning host on request; keep expansion state independent of live revisions. */
 export function NativeChatToolOutput({
   body
@@ -79,10 +82,7 @@ export function NativeChatToolOutput({
     <div className="space-y-1">
       <pre
         data-native-chat-code-content
-        className={cn(
-          'max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-chat-code-border bg-chat-code-surface p-2 font-mono text-chat-code scrollbar-sleek',
-          body.isError ? 'text-destructive' : 'text-chat-foreground'
-        )}
+        className={cn(NATIVE_CHAT_TOOL_CODE_CLASS, body.isError && 'text-destructive')}
       >
         {full ? full.head : expanded ? body.output : truncateToolDetail(body.output)}
       </pre>
@@ -99,7 +99,7 @@ export function NativeChatToolOutput({
         <div className="flex items-center gap-2">
           <Button
             type="button"
-            variant="ghost"
+            variant="chat-tool"
             size="xs"
             disabled={loading}
             onClick={() => void showFull()}

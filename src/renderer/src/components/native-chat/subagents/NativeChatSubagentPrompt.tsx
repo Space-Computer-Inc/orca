@@ -13,8 +13,8 @@ export function NativeChatSubagentPrompt({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <section className="rounded-xl border border-chat-user-border bg-chat-user-surface px-3.5 py-2.5">
-      <h3 className="mb-1 font-sans text-xs text-muted-foreground">
+    <section className="rounded-md border border-chat-user-border bg-chat-user-surface px-3.5 py-2.5">
+      <h3 className="mb-1 font-sans text-xs text-chat-foreground-faint">
         {t('components.native-chat.subagents.prompt', 'Prompt')}
       </h3>
       <NativeChatUserMessageFold

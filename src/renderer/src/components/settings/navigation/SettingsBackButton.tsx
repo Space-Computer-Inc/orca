@@ -9,7 +9,7 @@ export function SettingsSubpageHeading({
   return (
     <div className="flex min-w-0 items-center gap-2">
       <PageBackButton {...back} />
-      <h2 className="min-w-0 text-2xl font-semibold leading-tight wrap-anywhere">{title}</h2>
+      <h2 className="min-w-0 text-xl font-semibold leading-tight wrap-anywhere">{title}</h2>
     </div>
   )
 }

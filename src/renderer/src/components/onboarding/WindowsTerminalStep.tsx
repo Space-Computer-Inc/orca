@@ -157,7 +157,7 @@ export function WindowsTerminalStep({
 
   if (!settings) {
     return (
-      <div className="rounded-xl border border-border bg-muted/20 px-5 py-4 text-sm text-muted-foreground">
+      <div role="status" className="py-4 text-sm text-muted-foreground">
         {t(
           'auto.components.onboarding.WindowsTerminalStep.loading',
           'Loading terminal settings...'
@@ -175,10 +175,10 @@ export function WindowsTerminalStep({
     <div ref={setSelectPortalHost} className="space-y-6" data-windows-terminal-step>
       <section className="space-y-3">
         <div className="space-y-1">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="text-settings-heading font-semibold text-foreground">
             {t('auto.components.onboarding.WindowsTerminalStep.defaultShell', 'Default Shell')}
           </h2>
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
+          <p className="text-settings-detail text-muted-foreground">
             {t(
               'auto.components.onboarding.WindowsTerminalStep.defaultShellDescription',
               'Choose the shell Orca opens for new Windows terminal panes.'
@@ -186,7 +186,7 @@ export function WindowsTerminalStep({
           </p>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-2.5 md:grid-cols-2">
           {shellOptions.map((option) => (
             <PreferenceCard
               key={option.value}
@@ -201,7 +201,7 @@ export function WindowsTerminalStep({
         </div>
 
         {windowsShell === 'wsl.exe' ? (
-          <div className="rounded-xl border border-border bg-muted/20 px-4 py-3">
+          <div className="rounded-lg border border-border bg-card px-4 py-3 text-card-foreground">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 space-y-1">
                 <div className="text-sm font-medium text-foreground">
@@ -210,7 +210,7 @@ export function WindowsTerminalStep({
                     'WSL Distribution'
                   )}
                 </div>
-                <p className="text-[13px] leading-relaxed text-muted-foreground">
+                <p className="text-settings-detail text-muted-foreground">
                   {t(
                     'auto.components.onboarding.WindowsTerminalStep.wslDistributionDescription',
                     'Use the Windows default distribution or choose a specific installed distro.'
@@ -273,13 +273,13 @@ export function WindowsTerminalStep({
 
       <section className="space-y-3">
         <div className="space-y-1">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="text-settings-heading font-semibold text-foreground">
             {t(
               'auto.components.onboarding.WindowsTerminalStep.rightClickBehavior',
               'Right-click behavior'
             )}
           </h2>
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
+          <p className="text-settings-detail text-muted-foreground">
             {t(
               'auto.components.onboarding.WindowsTerminalStep.rightClickBehaviorDescription',
               'Pick the terminal mouse behavior that matches your Windows muscle memory.'
@@ -300,23 +300,14 @@ export function WindowsTerminalStep({
             )}
             equalWidth
           />
-          <p className="text-[12px] leading-relaxed text-muted-foreground">
-            {rightClickDescription}
-          </p>
+          <p className="text-settings-detail text-muted-foreground">{rightClickDescription}</p>
         </div>
       </section>
     </div>
   )
 }
 
-function PreferenceCard({
-  icon,
-  label,
-  description,
-  selected,
-  disabled,
-  onClick
-}: {
+function PreferenceCard(props: {
   icon: React.JSX.Element
   label: string
   description: string
@@ -327,31 +318,31 @@ function PreferenceCard({
   return (
     <button
       type="button"
-      aria-pressed={selected}
-      disabled={disabled}
-      onClick={onClick}
+      aria-pressed={props.selected}
+      disabled={props.disabled}
+      onClick={props.onClick}
       className={cn(
-        'group relative min-h-28 rounded-xl border p-4 text-left outline-none transition-all focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60',
-        selected
-          ? 'border-foreground/55 bg-foreground/[0.06] ring-2 ring-ring/35'
-          : 'border-border bg-muted/25 hover:bg-muted/45'
+        'flex min-w-0 items-start gap-3 rounded-lg border bg-card px-4 py-3 text-left text-card-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60',
+        props.selected ? 'border-foreground/75' : 'border-border enabled:hover:border-foreground/35'
       )}
     >
-      {selected ? (
-        <span className="absolute right-3 top-3 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm">
-          <Check className="size-3" strokeWidth={3} />
+      <span aria-hidden className="grid size-5 shrink-0 place-items-center">
+        {props.icon}
+      </span>
+      <span className="min-w-0 flex-1 space-y-1 wrap-anywhere">
+        <span className="block text-sm font-medium">{props.label}</span>
+        <span className="block text-settings-detail text-muted-foreground">
+          {props.description}
         </span>
-      ) : null}
-      <span className="flex min-w-0 items-start gap-3 pr-7">
-        <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-background text-foreground">
-          {icon}
-        </span>
-        <span className="min-w-0 space-y-1">
-          <span className="block text-sm font-medium text-foreground">{label}</span>
-          <span className="block text-[12px] leading-relaxed text-muted-foreground">
-            {description}
-          </span>
-        </span>
+      </span>
+      <span
+        aria-hidden
+        className={cn(
+          'mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background',
+          !props.selected && 'invisible'
+        )}
+      >
+        <Check className="size-3" />
       </span>
     </button>
   )

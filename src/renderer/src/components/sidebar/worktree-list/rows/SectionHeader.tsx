@@ -137,11 +137,16 @@ export function renderWorktreeSectionHeaderRow(
       ? getWorkspaceStatusFromGroupKey(row.key, ctx.workspaceStatuses)
       : null
   const isPinnedHeader = row.key === PINNED_GROUP_KEY
+  const isDragTarget =
+    (headerWorkspaceStatus !== null && ctx.dragOverStatus === headerWorkspaceStatus) ||
+    (isPinnedHeader && ctx.pinDragOver)
   // Why: Pinned drops its glyph, so it gets its own inset and a muted, lighter title.
   const sectionPaddingLeft = isPinnedHeader
     ? PINNED_SECTION_HEADER_PADDING_LEFT
     : WORKTREE_SECTION_HEADER_PADDING_LEFT
-  const headerTitleTone = isPinnedHeader ? 'font-medium text-muted-foreground' : 'font-semibold'
+  const headerTitleTone = isPinnedHeader
+    ? 'font-medium text-worktree-sidebar-foreground/70'
+    : 'font-semibold text-worktree-sidebar-foreground'
   const headerVisual = getSidebarHeaderVisual(row.icon, ctx.workspaceStatuses, t)
   const label = translateWorkspaceStatusHeaderLabel(
     headerWorkspaceStatus,
@@ -242,21 +247,20 @@ export function renderWorktreeSectionHeaderRow(
             data-workspace-status={headerWorkspaceStatus ?? undefined}
             data-workspace-pin-drop-target={isPinnedHeader ? '' : undefined}
             className={cn(
-              'group relative flex h-7 w-full items-center gap-1.5 pr-2 text-left transition-all',
+              'group relative flex h-7 w-full items-center gap-1.5 rounded-md pr-2 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-worktree-sidebar-ring',
               (isDraggableRepoHeader || isDraggableProjectGroupHeader) && 'select-none',
               canToggle &&
                 !(isDraggableRepoHeader || isDraggableProjectGroupHeader) &&
                 'cursor-pointer',
-              ctx.highlightedRevealRowKey === row.key &&
-                'rounded-md bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/50',
-              (isDraggingThis || isDraggingThisProjectGroup) &&
-                'bg-accent/80 ring-1 ring-ring/40 shadow-md rounded-md scale-[1.01]',
-              headerWorkspaceStatus &&
-                ctx.dragOverStatus === headerWorkspaceStatus &&
-                'rounded-md bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/40',
-              isPinnedHeader &&
-                ctx.pinDragOver &&
-                'rounded-md bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/40',
+              isDragTarget ||
+                isDraggingThis ||
+                isDraggingThisProjectGroup ||
+                ctx.highlightedRevealRowKey === row.key
+                ? 'bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/50'
+                : canToggle
+                  ? 'hover:bg-[color-mix(in_srgb,var(--worktree-sidebar-foreground)_5%,var(--worktree-sidebar))]'
+                  : 'bg-worktree-sidebar',
+              (isDraggingThis || isDraggingThisProjectGroup) && 'shadow-xs',
               row.repo && 'overflow-hidden'
             )}
             style={{
@@ -318,7 +322,7 @@ export function renderWorktreeSectionHeaderRow(
               data-project-group-header-drag-handle={isDraggableProjectGroupHeader ? '' : undefined}
               className={cn(
                 'flex min-w-0 flex-1 items-center gap-1.5 self-stretch',
-                hostContext && 'can-hover:pr-18',
+                hostContext && (collapseAffordance ? 'can-hover:pr-12' : 'can-hover:pr-18'),
                 (isDraggableRepoHeader || isDraggableProjectGroupHeader) &&
                   'cursor-grab active:cursor-grabbing'
               )}
@@ -326,7 +330,7 @@ export function renderWorktreeSectionHeaderRow(
               {isPinnedHeader ? null : (
                 <div
                   className={cn(
-                    'flex size-4 shrink-0 items-center justify-center rounded-[4px]',
+                    'flex size-4 shrink-0 items-center justify-center rounded-sm',
                     repoHeaderColor ? 'text-muted-foreground' : headerVisual.tone
                   )}
                 >
@@ -340,7 +344,7 @@ export function renderWorktreeSectionHeaderRow(
                       iconClassName="size-3.5"
                     />
                   ) : (
-                    <headerVisual.icon className="size-3" />
+                    <headerVisual.icon className="size-3.5" />
                   )}
                 </div>
               )}
@@ -366,9 +370,7 @@ export function renderWorktreeSectionHeaderRow(
             </div>
 
             {isPinnedHeader ? null : (
-              <ProjectHeaderActions>
-                {collapseAffordance}
-
+              <ProjectHeaderActions collapseAffordance={collapseAffordance}>
                 {isProjectGroupHeader && !row.repo && projectGroupIdForHeader ? (
                   <ProjectGroupHeaderMenu
                     groupId={projectGroupIdForHeader}

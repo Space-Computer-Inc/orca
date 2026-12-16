@@ -101,7 +101,6 @@ export function CommandDialog({
   const t = useTranslate()
   const insidePopover = useInsidePopover()
   const { ref: focusScopeRef, scope } = useOverlayFocusScope()
-  const { className: commandClassName, ...commandRootProps } = commandProps ?? {}
 
   return (
     <DialogPrimitive.Root {...props}>
@@ -113,7 +112,7 @@ export function CommandDialog({
             ref={focusScopeRef}
             // Match DialogContent’s surface/border/shadow recipe so the palette remains distinct in dark mode.
             className={cn(
-              'fixed top-[20%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-lg border border-floating-border bg-dialog-surface text-foreground shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] outline-none dark:shadow-[0_24px_72px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
+              'fixed top-[14%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-xl border border-floating-border bg-dialog-surface text-foreground shadow-floating outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
               insidePopover && 'z-[65]',
               getCommandDialogContentMotionClass(surface, skipOpenAnimation),
               contentClassName
@@ -132,14 +131,7 @@ export function CommandDialog({
                   'Search for a command to run...'
                 )}
             </DialogPrimitive.Description>
-            <Command
-              shouldFilter={shouldFilter}
-              className={cn(
-                '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3',
-                commandClassName
-              )}
-              {...commandRootProps}
-            >
+            <Command density="dialog" shouldFilter={shouldFilter} {...commandProps}>
               {children}
             </Command>
           </DialogPrimitive.Content>
@@ -223,7 +215,7 @@ export function CommandInput({
           variant === 'menu' && 'hidden',
           variant === 'pill' && 'mr-2 size-3.5 text-muted-foreground opacity-70',
           variant === 'switcher' && 'mr-0 size-3.5 opacity-50',
-          variant === 'palette' && 'mr-3 text-muted-foreground/60 opacity-100',
+          variant === 'palette' && 'mr-2.5 text-muted-foreground opacity-100',
           variant === 'picker' && 'size-3.5 text-muted-foreground opacity-100',
           iconClassName
         )}

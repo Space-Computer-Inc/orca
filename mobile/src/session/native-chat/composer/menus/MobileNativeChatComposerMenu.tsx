@@ -6,7 +6,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
   type HostInstance
@@ -284,13 +283,13 @@ function MenuRow({
 const stylesSheet = themedStyleSheet((colors) => ({
   card: {
     flexShrink: 1,
-    marginHorizontal: 10,
+    marginHorizontal: spacing.lg,
     marginBottom: spacing.sm,
-    paddingVertical: 6,
-    borderRadius: radii.floating,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder,
-    backgroundColor: colors.chatPanel,
+    paddingVertical: spacing.xs,
+    borderRadius: radii.surface,
+    borderWidth: 1,
+    borderColor: colors.borderSubtle,
+    backgroundColor: colors.menuSurface,
     overflow: 'hidden'
   },
   scroll: {
@@ -306,8 +305,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   row: {
     flexDirection: 'row',
-    gap: 10,
-    paddingHorizontal: spacing.lg,
+    gap: spacing.sm,
+    marginHorizontal: spacing.xs,
+    borderRadius: radii.control,
+    paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     minHeight: 44
   },
@@ -339,8 +340,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     color: colors.textPrimary
   },
   code: {
-    fontFamily: typography.monoFamily,
-    fontSize: 13.5
+    ...type.codeDense
   },
   memberName: {
     ...type.rowTitle
@@ -353,7 +353,6 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   description: {
     color: colors.textMuted,
-    fontSize: 12.5,
-    lineHeight: 17
+    ...type.footnote
   }
 }))

@@ -1,4 +1,5 @@
-import { MessageSquare, TriangleAlert } from 'lucide-react'
+import { MessageSquare, SquarePen, TriangleAlert } from 'lucide-react'
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -39,6 +40,12 @@ export function NativeChatEmptyState({
     scrollable
   } = useScrollEdgeFades<HTMLDivElement>()
   const shownPersona = kind === 'empty' ? persona : null
+  const Icon = {
+    empty: SquarePen,
+    loading: LoadingSpinner,
+    error: TriangleAlert,
+    'not-agent': MessageSquare
+  }[kind]
   const copy = shownPersona
     ? {
         title: t(
@@ -63,32 +70,28 @@ export function NativeChatEmptyState({
           fadeClassName
         )}
       >
-        <div className="native-chat-empty-state-content flex w-full shrink-0 flex-col items-center gap-3 p-6 text-center">
+        <div className="native-chat-empty-state-content flex w-full shrink-0 flex-col items-center gap-3 p-6 text-center [overflow-wrap:anywhere]">
           <div className="native-chat-empty-state-icon empty:hidden">
             {shownPersona ? (
               shownPersona.icon
             ) : (
               <div
-                className={
-                  kind === 'error'
-                    ? 'flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive'
-                    : 'flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground'
-                }
-              >
-                {kind === 'error' ? (
-                  <TriangleAlert className="size-6" />
-                ) : (
-                  <MessageSquare className="size-6" />
+                aria-hidden
+                className={cn(
+                  'flex size-12 items-center justify-center rounded-md border border-border bg-card',
+                  kind === 'error' ? 'text-destructive' : 'text-muted-foreground'
                 )}
+              >
+                <Icon className="size-5" />
               </div>
             )}
           </div>
-          <p className="text-sm font-medium text-chat-foreground-strong">{copy.title}</p>
-          {copy.subtitle ? (
-            <p className="max-w-sm text-balance text-xs text-chat-foreground-faint">
-              {copy.subtitle}
-            </p>
-          ) : null}
+          <div className="flex max-w-sm flex-col gap-1 text-balance">
+            <h2 className="text-sm font-semibold text-chat-foreground-strong">{copy.title}</h2>
+            {copy.subtitle ? (
+              <p className="text-xs text-chat-foreground-faint">{copy.subtitle}</p>
+            ) : null}
+          </div>
           {status}
         </div>
       </div>

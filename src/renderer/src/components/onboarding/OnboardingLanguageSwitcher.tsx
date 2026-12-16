@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Languages } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/class-names'
 import { LanguagePickerDialog } from '@/components/languages/LanguagePickerDialog'
 import { currentFocusTarget, firstConnected } from '@/components/languages/focus-return'
 import type { OnboardingLanguageOffer } from './use-onboarding-language-offer'
@@ -28,11 +29,11 @@ export function OnboardingLanguageSwitcherButton({
       size="sm"
       lang="en"
       onClick={onOpen}
-      className={muted ? '-mr-2.5' : undefined}
+      className={cn('h-auto min-h-8 max-w-full', muted && '-mr-2.5')}
     >
       <Languages />
       {/* Why a span: Button is flex with a gap, which would split the label's text runs. */}
-      <span>
+      <span className="text-[13px] whitespace-normal wrap-anywhere">
         Language
         {offer ? (
           <>

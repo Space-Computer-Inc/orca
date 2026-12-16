@@ -9,7 +9,7 @@ export const sectionHeaderStylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.xsm,
     // LIST_ROW_PADDING: headers line up with the row text.
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.lg,
+    paddingTop: spacing.md,
     paddingBottom: spacing.xsm
   },
   row: { alignItems: 'stretch', paddingTop: 0, paddingBottom: 0 },
@@ -17,11 +17,10 @@ export const sectionHeaderStylesSheet = themedStyleSheet((colors) => ({
   band: {
     minHeight: 44,
     justifyContent: 'center',
-    paddingTop: spacing.lg,
+    paddingTop: spacing.md,
     paddingBottom: spacing.xs
   },
-  // 16 + 22 + 6 = 44 pt: exact 44 pt touch band with balanced 6 pt gap above the group card.
-  lgBand: { paddingBottom: spacing.xsm },
+  lgBand: { paddingTop: spacing.lg, paddingBottom: spacing.xsm },
   label: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.xsm },
   pair: {
     flexDirection: 'row',
@@ -35,5 +34,5 @@ export const sectionHeaderStylesSheet = themedStyleSheet((colors) => ({
   pressed: { opacity: 0.6 },
   title: { ...type.sectionHeader, color: colors.textSecondary, flexShrink: 1 },
   lg: { ...type.sectionHeaderProminent, color: colors.textPrimary, flexShrink: 1 },
-  count: { ...type.footnote, color: colors.textMuted, fontVariant: ['tabular-nums'] }
+  count: { ...type.meta, color: colors.textMuted }
 }))

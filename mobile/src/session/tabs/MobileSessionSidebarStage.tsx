@@ -10,6 +10,7 @@ import {
 import { GestureDetector } from 'react-native-gesture-handler'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
+import { radii } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import {
   SIDEBAR_DOCKED_WIDTH,
@@ -17,8 +18,7 @@ import {
   type MobileSessionSidebar
 } from './use-mobile-session-sidebar'
 
-// The session's corner in card space: 40 pt on screen at the card's 0.9 scale, near the display's own.
-const CARD_RADIUS = 44
+const CARD_RADIUS = radii.floating
 const CARD_SHRINK = 0.1
 // The panel's content drifts in this far as it's revealed, so it reads as uncovered rather than pushed.
 const PANEL_DRIFT = 32
@@ -162,8 +162,7 @@ export function MobileSessionSidebarStage({
 
 const stylesSheet = themedStyleSheet((colors, scheme) => {
   const dark = scheme === 'dark'
-  // The ground under the card: the panel colour dark, the off-white raised colour light.
-  const ground = dark ? colors.bgPanel : colors.bgRaised
+  const ground = colors.chrome
   return {
     stage: { flex: 1, backgroundColor: ground, overflow: 'hidden' },
     stageDocked: { flexDirection: 'row-reverse' },
@@ -200,12 +199,12 @@ const stylesSheet = themedStyleSheet((colors, scheme) => {
       borderRadius: CARD_RADIUS,
       backgroundColor: colors.bgBase,
       shadowColor: '#000000',
-      shadowOpacity: dark ? 0.55 : 0.14,
-      shadowRadius: dark ? 48 : 40,
-      shadowOffset: { width: 0, height: dark ? 18 : 14 },
+      shadowOpacity: dark ? 0.35 : 0.12,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 6 },
       // A faint rim so a black card parts from a near-black ground.
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: dark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(0, 0, 0, 0.06)',
+      borderColor: colors.borderSubtle,
       ...webLayer('transform, opacity')
     },
     veil: {

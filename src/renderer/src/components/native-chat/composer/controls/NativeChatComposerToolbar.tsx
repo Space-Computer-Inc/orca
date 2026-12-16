@@ -3,6 +3,7 @@ import { Ellipsis } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import { useNativeChatPickerFocusReturn } from '../focus/native-chat-picker-focus-return'
 
 export type NativeChatComposerControl = {
@@ -162,7 +163,7 @@ export function NativeChatComposerToolbar({
     }
   }, [])
 
-  const renderControl = (item: NativeChatComposerControl): ReactNode => {
+  function renderControl(item: NativeChatComposerControl): ReactNode {
     const hidden = layout.hidden.includes(item.id)
     return (
       <div
@@ -170,7 +171,10 @@ export function NativeChatComposerToolbar({
         data-composer-control={item.id}
         aria-hidden={hidden || undefined}
         inert={hidden || undefined}
-        className={`inline-flex w-max shrink-0 ${hidden ? 'pointer-events-none invisible absolute' : ''}`}
+        className={cn(
+          'inline-flex w-max shrink-0',
+          hidden && 'pointer-events-none invisible absolute'
+        )}
       >
         {item.content}
       </div>
@@ -182,7 +186,11 @@ export function NativeChatComposerToolbar({
       ref={root}
       data-compact={layout.compact}
       data-terminal={layout.terminal}
-      className="group/toolbar flex w-full items-center justify-between gap-2 text-chat-foreground-faint data-[terminal=true]:flex-wrap data-[terminal=true]:justify-end data-[terminal=true]:[&_[data-composer-primary-label]]:hidden data-[terminal=true]:[&_[data-composer-primary-icon]]:block data-[terminal=false]:[&_[data-composer-primary-icon]]:hidden data-[compact=true]:[&_[data-composer-label]]:invisible data-[compact=true]:[&_[data-composer-label]]:absolute data-[compact=true]:[&_[data-composer-label]]:w-max data-[compact=true]:[&_[data-composer-compact-icon]]:block data-[compact=false]:[&_[data-composer-compact-icon]]:hidden"
+      className={cn(
+        'group/toolbar flex w-full items-center justify-between gap-2 text-chat-foreground-faint',
+        'data-[terminal=true]:flex-wrap data-[terminal=true]:justify-end data-[terminal=true]:[&_[data-composer-primary-label]]:hidden data-[terminal=true]:[&_[data-composer-primary-icon]]:block data-[terminal=false]:[&_[data-composer-primary-icon]]:hidden',
+        'data-[compact=true]:[&_[data-composer-label]]:invisible data-[compact=true]:[&_[data-composer-label]]:absolute data-[compact=true]:[&_[data-composer-label]]:w-max data-[compact=true]:[&_[data-composer-compact-icon]]:block data-[compact=false]:[&_[data-composer-compact-icon]]:hidden'
+      )}
     >
       <div className="flex shrink-0 items-center gap-0.5 group-data-[terminal=true]/toolbar:contents">
         {left.map(renderControl)}
@@ -197,13 +205,16 @@ export function NativeChatComposerToolbar({
             ref={moreRef}
             inert={!more || undefined}
             aria-hidden={!more || undefined}
-            className={more ? 'inline-flex shrink-0' : 'pointer-events-none invisible absolute'}
+            className={cn(
+              'inline-flex shrink-0',
+              !more && 'pointer-events-none invisible absolute'
+            )}
           >
             <PopoverTrigger asChild>
               <Button
                 ref={focusReturn.triggerRef}
                 type="button"
-                variant="ghost"
+                variant="chat-tool"
                 size="icon-xs"
                 aria-label={t('components.native-chat.composer.moreControls', 'More chat controls')}
               >

@@ -1,5 +1,6 @@
 import type React from 'react'
 import { Eye, ShieldAlert } from 'lucide-react'
+import { cn } from '@/lib/class-names'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { AgentCursorGlyph } from '../../browser-pane/agent-cursor/agent-cursor-glyph'
@@ -87,47 +88,36 @@ export function TabLeadingIcon({
           aria-label={spec.agentDrivingLabel}
           className="relative mr-1 size-3 shrink-0"
         >
-          <BrowserFavicon
-            faviconUrl={spec.faviconUrl}
-            className="size-3 opacity-30"
-            fallbackClassName="text-blue-500"
-          />
+          <BrowserFavicon faviconUrl={spec.faviconUrl} className="size-3 opacity-30" />
           <AgentCursorGlyph className="pointer-events-none absolute inset-0 size-3" />
         </span>
       )
     }
     return (
-      <BrowserFavicon
-        faviconUrl={spec.faviconUrl}
-        loading={spec.loading}
-        className="mr-1 size-3"
-        fallbackClassName="text-blue-500"
-      />
+      <BrowserFavicon faviconUrl={spec.faviconUrl} loading={spec.loading} className="mr-1 size-3" />
     )
   }
 
   if (spec.file.mode === 'conflict-review') {
     return (
       <ShieldAlert
-        className={`mr-1 h-3 w-3 shrink-0 ${isActive ? 'text-status-warning' : 'text-status-warning/70'}`}
+        className={cn(
+          'mr-1 size-3 shrink-0',
+          isActive ? 'text-status-warning' : 'text-status-warning/70'
+        )}
       />
     )
   }
 
   if (spec.file.mode === 'markdown-preview') {
-    return (
-      <Eye
-        className={`mr-1.5 h-3.5 w-3.5 shrink-0 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}
-      />
-    )
+    return <Eye className="mr-1.5 size-3.5 shrink-0" />
   }
 
-  const iconClass = `mr-1 h-3 w-3 shrink-0 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`
   return (
     <EditorFileTabIcon
       file={spec.file}
       customEditorIconUrl={spec.customEditorIconUrl}
-      className={iconClass}
+      className="mr-1 size-3 shrink-0"
     />
   )
 }

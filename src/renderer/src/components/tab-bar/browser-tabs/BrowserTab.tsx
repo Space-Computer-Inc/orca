@@ -11,12 +11,7 @@ import type { BrowserWorkspace } from '../../../../../shared/browser/workspaces/
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
 import { keepFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
 import type { TabDragItemData } from '../../tab-group/drag/tab-drag-data'
-import {
-  getDropIndicatorClasses,
-  getTabRootStateClasses,
-  type DropIndicator,
-  INACTIVE_TAB_CLOSE_BUTTON_CLASSES
-} from '../strip/drop-indicator'
+import { getTabActionClasses, getTabItemClasses, type DropIndicator } from '../strip/drop-indicator'
 import { preventMiddleButtonDefault } from '../strip/middle-button-default-guard'
 import '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -143,7 +138,7 @@ export default function BrowserTab({
       data-pinned={isPinned ? 'true' : 'false'}
       {...attributes}
       {...listeners}
-      className={`w-full group relative flex items-center h-pill px-2 text-xs cursor-pointer select-none ${getDropIndicatorClasses(dropIndicator ?? null)} ${getTabRootStateClasses(isActive)}`}
+      className={getTabItemClasses(isActive, dropIndicator)}
       onKeyDown={onTabKeyDown}
       onPointerDown={(e) => {
         onTabPointerDown(
@@ -184,7 +179,7 @@ export default function BrowserTab({
         <button
           type="button"
           aria-label={toggleAudioMutedLabel}
-          className="flex items-center justify-center w-4 h-4 rounded-sm shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted"
+          className={getTabActionClasses(true)}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation()
@@ -197,11 +192,7 @@ export default function BrowserTab({
       <button
         type="button"
         aria-label={t('auto.components.tab.bar.SortableTab.95db5f2f7d', 'Close tab')}
-        className={`flex items-center justify-center w-4 h-4 rounded-sm shrink-0 ${
-          isActive || isPinned
-            ? 'text-muted-foreground hover:text-foreground hover:bg-muted'
-            : INACTIVE_TAB_CLOSE_BUTTON_CLASSES
-        }`}
+        className={getTabActionClasses(isActive || isPinned)}
         data-tab-close-button="true"
         {...keepFocusPressProps}
         onPointerDown={(e) => e.stopPropagation()}

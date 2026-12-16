@@ -83,13 +83,12 @@ export function WorktreeJumpPaletteSurface({
       }
       surface="palette"
       skipOpenAnimation={controller.wasColdLoaded}
-      contentClassName="@container/palette top-[min(10%,4rem)] w-[900px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] overflow-hidden"
+      contentClassName="@container/palette top-[min(10%,4rem)] w-[740px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] overflow-hidden"
       commandProps={{
         loop: true,
         value: controller.commandSelectedItemId,
         onValueChange: controller.handleCommandSelectionChange,
-        className:
-          'jump-palette-command bg-transparent [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2.5',
+        className: 'jump-palette-command bg-transparent [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2',
         onKeyDown: keyboardSelectionReveal.onKeyDown,
         onKeyDownCapture: (event: React.KeyboardEvent) => {
           // Ctrl/Cmd chords include cmdk's Ctrl+N/J/P/K list navigation.
@@ -151,7 +150,7 @@ export function WorktreeJumpPaletteSurface({
           }
         }}
         wrapperClassName="ml-3 mr-[calc(12px+var(--palette-scrollbar-gutter,0px))] mt-3"
-        className="h-12 min-w-0 flex-1"
+        className="h-10 min-w-0 flex-1"
         leading={
           scoped ? (
             <button

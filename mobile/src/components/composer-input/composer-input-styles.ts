@@ -1,5 +1,13 @@
-import { feedback, radii, spacing, typography, type MobilePalette } from '../../theme/mobile-theme'
+import {
+  feedback,
+  radii,
+  spacing,
+  type,
+  typography,
+  type MobilePalette
+} from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
+import { webCaretStyle } from '../../ui/components/field-input'
 
 /** Round controls on an action row: attach, mic, Send/Stop. */
 export const COMPOSER_CONTROL_SIZE = 38
@@ -9,8 +17,8 @@ export const COMPOSER_CONTROL_HIT_SLOP = (44 - COMPOSER_CONTROL_SIZE) / 2
 export const COMPOSER_COMPACT_CONTROL_SIZE = 28
 export const COMPOSER_COMPACT_CONTROL_HIT_SLOP = (44 - COMPOSER_COMPACT_CONTROL_SIZE) / 2
 // Every input uses the composer's size, which also keeps the page above iOS's 16px focus-zoom floor.
-export const COMPOSER_TEXT_SIZE = 16
-export const COMPOSER_LINE_HEIGHT = 22
+export const COMPOSER_TEXT_SIZE = type.field.fontSize
+export const COMPOSER_LINE_HEIGHT = type.field.lineHeight
 export const MESSAGE_PADDING_VERTICAL = 2
 export const MESSAGE_PADDING_HORIZONTAL = 6
 export const MESSAGE_MIN_HEIGHT = 30
@@ -34,39 +42,44 @@ const FIELD_ROWS_PADDING = {
   paddingVertical: (FIELD_ROW_HEIGHT - COMPOSER_LINE_HEIGHT) / 2 - MESSAGE_PADDING_VERTICAL
 } as const
 
-const pillControl = {
-  borderRadius: radii.pill,
+const control = {
+  borderRadius: radii.control,
   alignItems: 'center',
   justifyContent: 'center'
 } as const
 
-const roundControl = {
-  ...pillControl,
+const iconControl = {
+  ...control,
   width: COMPOSER_CONTROL_SIZE,
   height: COMPOSER_CONTROL_SIZE
 } as const
 
 const labelControl = {
-  ...pillControl,
+  ...control,
   flexShrink: 1,
   minWidth: COMPOSER_CONTROL_SIZE,
   minHeight: COMPOSER_CONTROL_SIZE
 } as const
 
-// A field on its own is a group of one: the group's fill and radius, no edge, so it matches the rows around it.
-// A function, so the fill is read per theme inside the themed sheet.
-const groupOfOne = (colors: MobilePalette) =>
-  ({
-    borderWidth: 0,
-    borderRadius: radii.surface,
+function groupOfOne(colors: MobilePalette) {
+  return {
+    borderWidth: COMPOSER_EDGE,
+    borderColor: colors.borderSubtle,
+    borderRadius: radii.control,
     backgroundColor: colors.sheetGroup
-  }) as const
+  } as const
+}
 
-// The caret is the only focus sign, so the browser's own ring is dropped.
 const noOwnRing = { outlineWidth: 0 } as const
 
 // The chat composer's look, shared by every text input so they cannot drift apart; plain fields are grouped rows.
 export const composerInputStylesSheet = themedStyleSheet((colors) => ({
+  focused: {
+    outlineColor: colors.accentBlue,
+    outlineOffset: -2,
+    outlineStyle: 'solid',
+    outlineWidth: 2
+  },
   box: {
     borderWidth: COMPOSER_EDGE,
     borderColor: colors.composerBorder,
@@ -91,6 +104,7 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     minWidth: 0,
     minHeight: COMPOSER_CONTROL_SIZE,
+    borderWidth: 0,
     borderRadius: 0,
     backgroundColor: 'transparent',
     paddingHorizontal: MESSAGE_PADDING_HORIZONTAL
@@ -101,6 +115,7 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
   },
   fieldInput: {
     ...groupOfOne(colors),
+    ...webCaretStyle(colors.accentBlue),
     ...noOwnRing,
     fontSize: COMPOSER_TEXT_SIZE,
     color: colors.textPrimary
@@ -109,7 +124,7 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: spacing.xs,
-    borderRadius: radii.pill,
+    borderRadius: radii.surface,
     paddingVertical: spacing.xs,
     paddingLeft: spacing.md,
     paddingRight: spacing.xs
@@ -123,10 +138,11 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
     marginTop: 0
   },
   formText: {
-    ...noOwnRing,
     minHeight: FORM_MESSAGE_MIN_HEIGHT
   },
   messageText: {
+    ...noOwnRing,
+    ...webCaretStyle(colors.accentBlue),
     width: '100%',
     minHeight: MESSAGE_MIN_HEIGHT,
     maxHeight: MESSAGE_MAX_HEIGHT,
@@ -164,14 +180,14 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
     marginLeft: 'auto'
   },
   controlButton: {
-    ...roundControl,
+    ...iconControl,
     backgroundColor: colors.composerControl
   },
   ghostButton: {
-    ...roundControl
+    ...iconControl
   },
   sendButton: {
-    ...roundControl,
+    ...iconControl,
     backgroundColor: colors.surfaceBright
   },
   compactSendButton: {
@@ -203,19 +219,15 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.sm,
     paddingHorizontal: FIELD_ROW_INSET
   },
-  // Off a sheet (a page, card, dock or toolbar) the group's fill would vanish in light, so a field there
-  // takes the translucent grey that reads on any surface; search always does, as iOS draws it.
-  filledFill: {
-    backgroundColor: colors.translucentFill
-  },
   filledField: {
     minHeight: FIELD_MIN_HEIGHT,
     borderRadius: radii.control,
-    backgroundColor: colors.translucentFill,
+    backgroundColor: colors.composerSurface,
     paddingHorizontal: spacing.md
   },
   fieldText: {
     ...noOwnRing,
+    ...webCaretStyle(colors.accentBlue),
     // On web an unpositioned input paints under TextField's absolute focus backdrop.
     position: 'relative',
     flex: 1,
@@ -233,9 +245,9 @@ export const composerInputStylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.md
   },
   fieldLabel: {
+    ...type.rowTitle,
     minWidth: 72,
-    color: colors.textPrimary,
-    fontSize: 15
+    color: colors.textSecondary
   },
   mono: {
     fontFamily: typography.monoFamily

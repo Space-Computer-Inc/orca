@@ -18,7 +18,7 @@ import { useWorkingSweep } from '../motion/use-working-motion'
 import { MiddleCutFileName } from '../text/MiddleCutFileName'
 import { NAV_BAR_BUTTON_SIZE, NAV_BAR_ICON_SIZE, NavBarButtonOnSheetContext } from './NavBarButton'
 
-export const NAV_BAR_HEIGHT = 52
+export const NAV_BAR_HEIGHT = 48
 const HAIRLINE_FADE_PX = 12
 /** Puts a trailing icon's edge, not its button's, on the page margin. */
 const BAR_INSET = layout.screenInset - (NAV_BAR_BUTTON_SIZE - NAV_BAR_ICON_SIZE) / 2
@@ -90,7 +90,6 @@ type NavBarProps = {
   /** A switcher or filter row under the title; it shares the bar's band, so the list slides under both. */
   accessory?: ReactNode
   style?: StyleProp<ViewStyle>
-  /** On a grouped page (grey under white groups): the bar takes the page's grey, and its buttons a fill that reads on it. */
   grouped?: boolean
   /** Hides the static bottom hairline and fades one in from scroll via useNavBarScrollDivider. */
   dividerOpacity?: Animated.AnimatedInterpolation<number>
@@ -117,14 +116,7 @@ export function NavBar({
   const onSheet = useContext(NavBarButtonOnSheetContext)
   return (
     <NavBarButtonOnSheetContext value={grouped || onSheet}>
-      <View
-        style={[
-          styles.chrome,
-          grouped && styles.chromeGrouped,
-          dividerOpacity && styles.chromeWithoutDivider,
-          style
-        ]}
-      >
+      <View style={[styles.chrome, dividerOpacity && styles.chromeWithoutDivider, style]}>
         <View style={styles.bar}>
           <View style={[styles.side, styles.leading]}>{leading}</View>
           <View style={styles.center}>
@@ -276,12 +268,12 @@ export function NavBarSubtitleText({ children }: { children: ReactNode }) {
 
 const stylesSheet = themedStyleSheet((colors) => ({
   chrome: {
-    backgroundColor: colors.bgBase,
+    backgroundColor: colors.chrome,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.borderSubtle
   },
   bar: {
-    height: NAV_BAR_HEIGHT,
+    minHeight: NAV_BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
@@ -289,9 +281,6 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   accessory: {
     paddingBottom: spacing.sm
-  },
-  chromeGrouped: {
-    backgroundColor: colors.groupedPage
   },
   chromeWithoutDivider: {
     borderBottomColor: 'transparent'
@@ -371,7 +360,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   subtitle: {
     ...type.navSubtitle,
     minHeight: type.navSubtitle.lineHeight,
-    color: colors.textSecondary,
+    color: colors.textMuted,
     flexShrink: 1
   },
   titleButton: {

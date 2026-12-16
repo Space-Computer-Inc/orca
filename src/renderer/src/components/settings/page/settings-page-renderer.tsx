@@ -48,7 +48,10 @@ export function renderSettingsLoading(
       ref={interactions.setSettingsRootNode}
       className="settings-view-shell flex min-h-0 flex-1 overflow-hidden bg-background"
     >
-      <div className="flex flex-1 items-center justify-center text-muted-foreground">
+      <div
+        role="status"
+        className="flex flex-1 items-center justify-center text-sm text-muted-foreground"
+      >
         {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
       </div>
     </div>
@@ -244,7 +247,9 @@ export function renderSettingsPage(
                     <PanelLeft />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>{browseLabel}</TooltipContent>
+                <TooltipContent side="bottom" sideOffset={4}>
+                  {browseLabel}
+                </TooltipContent>
               </Tooltip>
             ) : null
           }
@@ -305,13 +310,13 @@ export function renderSettingsPage(
         >
           <div
             className={cn(
-              'mx-auto flex w-full flex-col gap-6 px-3 pt-6 sm:px-8',
-              view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
+              'mx-auto flex w-full flex-col gap-6 px-4 pt-4 sm:px-8',
+              view.isFocusedShortcutsPane ? 'h-full pb-4' : 'pb-16',
               view.isFocusedSetupGuidePane || view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
             )}
           >
             {navigation.visibleNavSections.length === 0 ? (
-              <div className="flex min-h-[24rem] items-center justify-center rounded-2xl border border-dashed border-border/60 bg-card/30 text-sm text-muted-foreground">
+              <div className="py-12 text-center text-sm wrap-anywhere text-muted-foreground">
                 {t(
                   'auto.components.settings.Settings.noSettingsFoundForQuery',
                   'No settings found for "{{value0}}"',

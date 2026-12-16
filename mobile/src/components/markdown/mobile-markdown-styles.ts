@@ -47,10 +47,9 @@ export const stylesSheet = themedStyleSheet((colors) => ({
   strike: {
     textDecorationLine: 'line-through'
   },
-  // In the text's own colour, told apart by a muted underline rather than the accent.
   link: {
-    textDecorationLine: 'underline',
-    textDecorationColor: colors.textMuted
+    color: colors.accentBlue,
+    textDecorationLine: 'underline'
   },
   // A soft fill without an edge, a step smaller than the text around it; translucent so it reads in
   // your bubble, quotes and tables too.
@@ -75,8 +74,8 @@ export const stylesSheet = themedStyleSheet((colors) => ({
     borderRadius: radii.mark
   },
   inlineCodeLink: {
-    textDecorationLine: 'underline',
-    textDecorationColor: colors.textMuted
+    color: colors.accentBlue,
+    textDecorationLine: 'underline'
   },
   callout: {
     borderLeftWidth: 2,

@@ -347,8 +347,8 @@ export function renderActiveFamilyBackdrops(
         className={cn(
           'pointer-events-none absolute top-0 border-x',
           familyHidden && 'opacity-0',
-          includesTop && 'rounded-t-lg border-t',
-          includesBottom && 'rounded-b-lg border-b',
+          includesTop && 'rounded-t-md border-t',
+          includesBottom && 'rounded-b-md border-b',
           ctx.worktreeDragState.draggingWorktreeId !== null &&
             'transition-transform duration-150 ease-out will-change-transform'
         )}

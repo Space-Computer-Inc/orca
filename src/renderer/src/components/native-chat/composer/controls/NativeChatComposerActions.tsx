@@ -1,8 +1,9 @@
 import { NativeChatComposerDraftNotSavedIcon } from '../../drafts/NativeChatComposerDraftNotSavedIcon'
 import { NativeChatRoomContext } from '../../native-chat-room-context'
 import { memo, useContext } from 'react'
-import { ArrowUp, CircleStop, CornerDownRight, ListEnd, Loader2, Save, Square } from 'lucide-react'
+import { ArrowUp, CircleStop, CornerDownRight, ListEnd, Save, Square } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { getScreenSubmitShortcutLabel } from '@/lib/keyboard/screen-submit-shortcut'
@@ -202,7 +203,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
       {stops ? (
         <Square className="size-3.5 fill-current" />
       ) : sendPending ? (
-        <Loader2 className="size-4 animate-spin" />
+        <LoadingSpinner className="size-4" />
       ) : (
         <ArrowUp className="size-4" />
       )}
@@ -272,9 +273,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
             )
           }
         ]
-      : [])
-  ]
-  const right: NativeChatComposerControl[] = [
+      : []),
     {
       id: 'model',
       content: (
@@ -287,7 +286,9 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
           focusComposer={focusComposer}
         />
       )
-    },
+    }
+  ]
+  const right: NativeChatComposerControl[] = [
     ...(contextUsage
       ? [
           {

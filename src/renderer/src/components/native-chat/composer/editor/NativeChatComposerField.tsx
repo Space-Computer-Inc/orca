@@ -264,14 +264,12 @@ export function NativeChatComposerField({
             data-native-chat-dock-pinned={launch ? undefined : ''}
             className={cn(
               // Use a constant container border so focus changes cannot flash it.
-              'group/composer border p-1.5 shadow-xs',
-              // Inside the queue card, no rounder than the card around it.
-              editSession ? 'rounded-lg' : 'rounded-xl',
+              'group/composer rounded-md border p-1.5 shadow-xs',
               // A joined card above makes the two one shape.
               joinedCard !== null && 'rounded-t-none',
               !launch && 'native-chat-composer-card',
               launch
-                ? 'border-foreground/10 bg-background dark:bg-foreground/[0.04]'
+                ? 'border-border bg-card text-card-foreground'
                 : 'border-chat-composer-border bg-chat-composer-surface',
               // Contain caret-blink repaint to the composer; keep 4px slack around overhanging attachment buttons, while menus use portals.
               '[contain:paint]',
@@ -341,7 +339,7 @@ export function NativeChatComposerField({
                 className={cn(
                   'w-full bg-transparent px-2 py-1 text-sm outline-none',
                   launch
-                    ? 'min-h-7 max-h-[calc(6lh+0.5rem)] text-foreground placeholder:text-muted-foreground [&_p.is-editor-empty:only-child]:before:!h-auto [&_p.is-editor-empty:only-child]:before:w-full [&_p.is-editor-empty:only-child]:before:mr-[-100%]'
+                    ? 'min-h-7 max-h-[calc(6lh+0.5rem)] text-card-foreground [&_p.is-editor-empty:only-child]:before:!text-muted-foreground [&_p.is-editor-empty:only-child]:before:!h-auto [&_p.is-editor-empty:only-child]:before:w-full [&_p.is-editor-empty:only-child]:before:mr-[-100%]'
                     : [
                         editSession
                           ? 'max-h-[calc(8lh+0.5rem)]'

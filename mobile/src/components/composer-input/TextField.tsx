@@ -13,6 +13,7 @@ import {
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { composerInputStylesSheet as stylesSheet } from './composer-input-styles'
 import { useThemedStyles } from '../../theme/themed-styles'
+import { useFieldFocus } from './use-field-focus'
 
 type TextFieldProps = Omit<TextInputProps, 'style' | 'placeholderTextColor' | 'selectionColor'> & {
   inputRef?: Ref<TextInputInstance>
@@ -39,6 +40,7 @@ export function TextField({
 }: TextFieldProps): React.JSX.Element {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
+  const focus = useFieldFocus(inputProps)
   const ownInputRef = useRef<TextInputInstance>(null)
   const bindInputRef = useCallback(
     (node: TextInputInstance | null) => {
@@ -59,7 +61,8 @@ export function TextField({
         styles.field,
         label ? styles.labelledField : null,
         !editable && styles.disabled,
-        style
+        style,
+        editable && focus.focused && styles.focused
       ]}
     >
       {editable ? (
@@ -87,6 +90,7 @@ export function TextField({
         style={[styles.fieldText, monospace && styles.mono]}
         accessibilityLabel={label}
         {...inputProps}
+        {...focus.handlers}
       />
       {trailing}
     </View>

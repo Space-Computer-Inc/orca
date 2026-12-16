@@ -245,8 +245,7 @@ function SessionOptionPopover(props: {
         }}
       />
       <PopoverContent
-        // Why end: the pill's label changes under an open picker; only its right edge stays put.
-        align="end"
+        align="start"
         side="top"
         collisionPadding={8}
         className={

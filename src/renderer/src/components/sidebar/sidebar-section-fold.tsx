@@ -55,28 +55,30 @@ export function animateSidebarSectionFold(control: HTMLElement, toggle: () => vo
   })
 }
 
-/** The fold arrow of a top-level sidebar section header; it lights up with the header's `peer` fold button and shows with collapse-all. */
-export function SidebarSectionFoldChevron({
-  collapsed
-}: {
+export function SidebarSectionFoldChevron(props: {
   collapsed: boolean
+  leading?: boolean
 }): React.JSX.Element {
   return (
     <span
       className={cn(
-        'pointer-events-none flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground/80 transition-[color,background-color,opacity] duration-[150ms,150ms,200ms] ease-out motion-reduce:transition-none peer-hover:bg-accent/50 peer-hover:text-foreground',
-        // Why: an expanded section needs no fold hint at rest; collapsed keeps it so hidden content stays discoverable.
-        !collapsed && SIDEBAR_HEADER_FOLD_REVEAL_CLASS,
-        !collapsed && 'can-hover:group-hover/sidebar-header:duration-[150ms,150ms,300ms]',
-        // Bot panel section headers have no sidebar-header group; their own fold button reveals it.
-        !collapsed &&
-          'can-hover:peer-hover:opacity-100 can-hover:peer-hover:duration-[150ms,150ms,300ms] can-hover:peer-focus-visible:opacity-100'
+        'pointer-events-none flex shrink-0 items-center justify-center motion-reduce:transition-none',
+        props.leading
+          ? '-ml-0.5 size-3.5 text-worktree-sidebar-foreground/60 transition-colors peer-hover:text-worktree-sidebar-foreground peer-focus-visible:text-worktree-sidebar-foreground'
+          : [
+              'size-5 rounded-md text-muted-foreground/80 transition-[color,background-color,opacity] duration-[150ms,150ms,200ms] ease-out peer-hover:bg-accent/50 peer-hover:text-foreground',
+              !props.collapsed && SIDEBAR_HEADER_FOLD_REVEAL_CLASS,
+              !props.collapsed &&
+                'can-hover:group-hover/sidebar-header:duration-[150ms,150ms,300ms] can-hover:peer-hover:opacity-100 can-hover:peer-hover:duration-[150ms,150ms,300ms] can-hover:peer-focus-visible:opacity-100'
+            ]
       )}
     >
       <ChevronDown
+        aria-hidden
         className={cn(
-          'size-3 transition-transform motion-reduce:transition-none',
-          collapsed && '-rotate-90'
+          'transition-transform motion-reduce:transition-none',
+          props.leading ? 'size-3.5' : 'size-3',
+          props.collapsed && '-rotate-90'
         )}
       />
     </span>

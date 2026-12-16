@@ -5,6 +5,7 @@ import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { useSortable } from '@dnd-kit/sortable'
 import { TabRenameInput } from '../strip/TabRenameInput'
 import { TabHoverCard } from '../strip/TabHoverCard'
+import { cn } from '@/lib/class-names'
 import { basename } from '@/lib/path'
 import { getEditorDisplayLabel } from '@/components/editor/panel/header/editor-labels'
 import { renameFileOnDisk } from '@/lib/editor/file-operations/rename-file'
@@ -20,7 +21,7 @@ import { STATUS_LABELS } from '../../../../../shared/git/status/git-status-label
 import { getUntitledFileRoot } from '@/components/editor/panel/untitled-rename/untitled-file-rename-path'
 import { preventMiddleButtonDefault } from '../strip/middle-button-default-guard'
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
-import { getDropIndicatorClasses, getTabRootStateClasses } from '../strip/drop-indicator'
+import { getTabItemClasses } from '../strip/drop-indicator'
 import { canOpenMarkdownPreview } from '@/components/editor/view-mode/markdown-preview-controls'
 import { LazyEditorFileTabContextMenu } from './editor-file-tab-context-menu-lazy'
 import { useTranslate } from '@/i18n/use-translate'
@@ -214,7 +215,7 @@ export default function EditorFileTab({
       data-pinned={isPinned ? 'true' : 'false'}
       {...attributes}
       {...dragListeners}
-      className={`w-full group relative flex items-center h-pill px-2 text-xs cursor-pointer select-none ${getDropIndicatorClasses(dropIndicator ?? null)} ${getTabRootStateClasses(isActive)}`}
+      className={getTabItemClasses(isActive, dropIndicator)}
       style={tabStatusVariables}
       onKeyDown={onKeyDown}
       onPointerDown={(e) => {
@@ -280,7 +281,11 @@ export default function EditorFileTab({
           />
         ) : (
           <span
-            className={`${TAB_LABEL_WIDTH_CLASSES}${isPreviewTab ? ' italic' : ''}${isMissingFileMutation ? ' line-through' : ''}`}
+            className={cn(
+              TAB_LABEL_WIDTH_CLASSES,
+              isPreviewTab && 'italic',
+              isMissingFileMutation && 'line-through'
+            )}
             style={tabStatusStyle}
             onDoubleClick={(e) => {
               if (isPreviewTab && onMakePermanent) {
@@ -301,13 +306,13 @@ export default function EditorFileTab({
           </span>
         )}
         {isMissingFileMutation && !isRenaming && (
-          <span className="shrink-0 text-[10px] leading-none font-semibold tracking-wide text-muted-foreground">
+          <span className="shrink-0 text-3xs leading-none font-semibold tracking-wide text-tab-inactive-foreground">
             {file.externalMutation}
           </span>
         )}
         {tabStatus && !isRenaming && !isMissingFileMutation && (
           <span
-            className="shrink-0 text-[10px] leading-none font-semibold tracking-wide"
+            className="shrink-0 text-3xs leading-none font-semibold tracking-wide"
             style={tabStatusStyle}
           >
             {STATUS_LABELS[tabStatus]}

@@ -1,12 +1,10 @@
 import { View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { useMobileColorScheme, useMobileColors } from '../../theme/use-mobile-color-scheme'
+import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
 /** Rows scroll out under the New tab pill through a fade to the sidebar's ground, as BottomSearchBar's do. */
 export function SidebarFade({ height }: { height: number }) {
-  const scheme = useMobileColorScheme()
-  const colors = useMobileColors()
-  const ground = scheme === 'dark' ? colors.bgPanel : colors.bgRaised
+  const ground = useMobileColors().chrome
   return (
     <View
       pointerEvents="none"

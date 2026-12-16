@@ -110,9 +110,9 @@ export function TabBarQuickCommandsMenu({
     'More quick commands'
   )
   const splitButtonClass =
-    'my-auto flex h-pill shrink-0 items-stretch overflow-hidden rounded-md border border-border/60 text-muted-foreground'
+    'my-auto flex h-pill shrink-0 items-stretch overflow-hidden rounded-md border border-strip-border text-tab-inactive-foreground'
   const innerButtonBase =
-    'flex items-center bg-transparent leading-none text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+    'flex items-center leading-none transition-colors duration-100 enabled:hover:bg-pill-hover-bg enabled:hover:text-tab-active-foreground aria-expanded:bg-pill-hover-bg aria-expanded:text-tab-active-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:opacity-50'
   return (
     <div className={splitButtonClass}>
       <Tooltip>
@@ -137,7 +137,7 @@ export function TabBarQuickCommandsMenu({
           >
             <Play className="size-3 shrink-0" fill="currentColor" strokeWidth={0} />
             {/* Why: keyed to the strip's width, not focus, so narrow split groups stay icon-only without reflowing. */}
-            <span className="max-w-[160px] truncate text-[12px] font-medium @max-[480px]/tab-strip:hidden">
+            <span className="max-w-[160px] truncate text-xs font-medium @max-[480px]/tab-strip:hidden">
               {mostRecent?.command.label ??
                 t('auto.components.tab.bar.TabBarQuickCommandsButton.7b1c9d6ae1', 'Run')}
             </span>
@@ -175,13 +175,13 @@ export function TabBarQuickCommandsMenu({
                 data-quick-commands-trigger=""
                 className={cn(
                   innerButtonBase,
-                  'justify-center rounded-l-none rounded-r-md border-l border-border/60 px-1'
+                  'justify-center rounded-l-none rounded-r-md border-l border-strip-border px-1'
                 )}
                 aria-label={moreCommandsLabel}
                 onPointerEnter={allowMoreCommandsTooltip}
                 onBlur={allowMoreCommandsTooltip}
               >
-                <ChevronDown className="size-3" strokeWidth={2.5} />
+                <ChevronDown className="size-3" />
               </button>
             </DropdownMenuTrigger>
           </TooltipTrigger>

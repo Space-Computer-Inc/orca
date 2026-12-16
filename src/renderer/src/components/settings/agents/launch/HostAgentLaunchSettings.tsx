@@ -183,7 +183,7 @@ export function HostAgentLaunchSettings({
   }
   return (
     <div className="space-y-3">
-      <fieldset className="min-w-0 space-y-10">
+      <fieldset className="min-w-0 space-y-7">
         <AgentLaunchSettingsCatalog
           settings={read.settings}
           mutate={mutate}

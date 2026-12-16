@@ -21,7 +21,6 @@ import type { ActionSheetAction } from '../../components/sheets/ActionSheetModal
 import { mobileBrowserAddressLabel } from './browser-url'
 import { MobileBrowserLoadProgress } from './MobileBrowserLoadProgress'
 
-// BottomSearchBar's 44 pt round buttons and pill, docked under the page instead of floating over a list.
 const BAR_CONTROL_SIZE = 44
 
 type IconProps = { size?: number; color?: string; strokeWidth?: number }
@@ -167,7 +166,7 @@ function AddressPill({
     <View style={styles.pill}>
       <TextField
         inputRef={inputRef}
-        style={[styles.pillField, !addressFocused && styles.pillFieldReading]}
+        style={styles.pillField}
         value={addressValue}
         onChangeText={setAddressValue}
         onFocus={() => setAddressFocused(true)}
@@ -261,7 +260,7 @@ function BarButton({ button, ref }: { button: BarButtonSpec; ref?: Ref<HostInsta
         button.disabled && styles.disabled
       ]}
     >
-      <Icon size={20} color={colors.textPrimary} strokeWidth={2.2} />
+      <Icon size={20} color={colors.textSecondary} />
     </Pressable>
   )
 }
@@ -273,7 +272,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     paddingHorizontal: spacing.md,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.borderSubtle,
-    backgroundColor: colors.chatCanvas
+    backgroundColor: colors.chrome
   },
   row: {
     flexDirection: 'row',
@@ -286,12 +285,9 @@ const stylesSheet = themedStyleSheet((colors) => ({
   button: {
     width: BAR_CONTROL_SIZE,
     height: BAR_CONTROL_SIZE,
-    borderRadius: radii.pill,
+    borderRadius: radii.control,
     alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.bgRaised,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder
+    justifyContent: 'center'
   },
   pressed: {
     opacity: feedback.pressedOpacity
@@ -307,20 +303,14 @@ const stylesSheet = themedStyleSheet((colors) => ({
   pillField: {
     height: BAR_CONTROL_SIZE,
     minHeight: BAR_CONTROL_SIZE,
-    borderRadius: radii.pill,
-    paddingHorizontal: spacing.lg
-  },
-  pillFieldReading: {
-    backgroundColor: colors.bgRaised,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.composerBorder
+    paddingHorizontal: spacing.md
   },
   // Covers the field's own text; the keyboard and reload slots sit over it at each end.
   pillLabel: {
     ...StyleSheet.absoluteFill,
-    margin: StyleSheet.hairlineWidth,
-    borderRadius: radii.pill,
-    backgroundColor: colors.bgRaised,
+    margin: 1,
+    borderRadius: radii.control,
+    backgroundColor: colors.sheetGroup,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -342,7 +332,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     top: 0,
     width: BAR_CONTROL_SIZE,
     height: BAR_CONTROL_SIZE,
-    borderRadius: radii.pill,
+    borderRadius: radii.control,
     alignItems: 'center',
     justifyContent: 'center'
   },

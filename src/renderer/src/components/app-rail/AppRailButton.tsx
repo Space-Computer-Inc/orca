@@ -4,8 +4,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 
 export const APP_RAIL_ITEM_ATTRIBUTE = 'data-app-rail-item'
 
-export const APP_RAIL_ICON_SIZE = 15
-export const APP_RAIL_ICON_STROKE_WIDTH = 1.75
+export const APP_RAIL_ICON_SIZE = 16
+export const APP_RAIL_ICON_STROKE_WIDTH = 2
 
 const APP_RAIL_ITEM_IDS = [
   'workspaces',
@@ -60,17 +60,19 @@ export function AppRailButton({
       tabIndex={tabStop ? 0 : -1}
       aria-label={label}
       aria-current={activePage ? 'page' : undefined}
+      data-current={activePage || undefined}
       aria-pressed={pressed}
       className={cn(
-        'flex size-7 shrink-0 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-muted-foreground focus-visible:ring-offset-1 focus-visible:ring-offset-worktree-sidebar [&>svg]:transition-opacity',
-        // Why svg opacity, not an alpha color: per-stroke alpha brightens where strokes overlap.
+        'relative flex size-7 shrink-0 items-center justify-center rounded-md transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-worktree-sidebar-ring',
         active
-          ? 'text-foreground'
-          : 'text-muted-foreground data-[state=open]:text-foreground [&>svg]:opacity-80 hover:[&>svg]:opacity-100 data-[state=open]:[&>svg]:opacity-100 forced-colors:[&>svg]:opacity-100',
+          ? 'text-worktree-sidebar-foreground forced-colors:outline-1 forced-colors:outline-[Highlight]'
+          : 'text-muted-foreground not-aria-disabled:hover:text-worktree-sidebar-foreground not-aria-disabled:focus-visible:text-worktree-sidebar-foreground data-[state=open]:text-worktree-sidebar-foreground',
+        activePage &&
+          'before:pointer-events-none before:absolute before:inset-y-1.5 before:-left-1.5 before:w-0.5 before:rounded-full before:bg-worktree-sidebar-foreground',
         tile &&
           (active
-            ? 'bg-worktree-sidebar-foreground/10'
-            : 'hover:bg-worktree-sidebar-foreground/6 data-[state=open]:bg-worktree-sidebar-foreground/10'),
+            ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+            : 'hover:bg-worktree-sidebar-foreground/6 data-[state=open]:bg-worktree-sidebar-accent data-[state=open]:text-worktree-sidebar-accent-foreground'),
         className
       )}
     >

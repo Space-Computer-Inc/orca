@@ -206,7 +206,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   heading: { alignItems: 'center', paddingTop: spacing.sm, paddingHorizontal: spacing.md },
   // The sheet's groupInset already sets the edge: its buttons line up with the groups below.
   header: {
-    height: 52,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center'
   },
@@ -223,6 +223,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
   center: {
     flex: 1,
     minWidth: 0,
+    minHeight: 44,
+    justifyContent: 'center',
     alignItems: 'center'
   },
   title: {
@@ -238,7 +240,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
   titleShrink: { flexShrink: 1 },
   subtitle: {
     ...type.navSubtitle,
-    color: colors.textSecondary
+    color: colors.textMuted
   },
   action: {
     minHeight: 44,
@@ -255,9 +257,10 @@ const stylesSheet = themedStyleSheet((colors) => ({
   },
   actionLabel: {
     ...type.navAction,
-    color: colors.textPrimary
+    color: colors.textSecondary
   },
   actionEmphasis: {
+    color: colors.textPrimary,
     fontWeight: '600'
   }
 }))

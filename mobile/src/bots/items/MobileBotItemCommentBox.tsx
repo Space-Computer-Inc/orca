@@ -297,7 +297,7 @@ export function MobileBotItemCommentBox({
         onPick={menu.pick}
         onOpenBotChats={menu.openBotChats}
       />
-      <Animated.View style={[chatStyles.bar, collapse.frame]}>
+      <Animated.View style={[chatStyles.bar, focused && inputStyles.focused, collapse.frame]}>
         <View
           style={[chatStyles.barContent, collapsed && chatStyles.barContentPill]}
           onLayout={collapse.onContentLayout}
@@ -353,7 +353,7 @@ export function MobileBotItemCommentBox({
               }
               placeholder={collapsed ? undefined : placeholderText}
               placeholderTextColor={colors.textMuted}
-              selectionColor={colors.textPrimary}
+              selectionColor={colors.accentBlue}
             />
             {collapsed && !dictationPreview ? (
               <MobileNativeChatComposerPillPlaceholder text={placeholderText} />

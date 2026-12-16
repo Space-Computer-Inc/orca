@@ -1,7 +1,8 @@
 import { createContext, useContext } from 'react'
 import { Text, View } from 'react-native'
-import { NavBarButton } from '../../components/nav-bar/NavBarButton'
+import { NAV_BAR_ICON_SIZE, NavBarButton } from '../../components/nav-bar/NavBarButton'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
+import { radii, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import {
@@ -20,7 +21,6 @@ function TabCountGlyph({ color }: { color?: string }) {
   const resolvedColor = color ?? colors.textPrimary
   return (
     <View style={[styles.box, { borderColor: resolvedColor }]}>
-      {/* Fixed like the icons beside it: scaled digits outgrow the 22 pt square. */}
       <Text
         allowFontScaling={false}
         numberOfLines={1}
@@ -67,17 +67,16 @@ export function MobileSessionTabsButton({
   )
 }
 
-// Fills NavBarButton's icon grid: a 22 pt square with a 2 pt line.
 const stylesSheet = themedStyleSheet(() => ({
   box: {
-    minWidth: 22,
-    height: 22,
+    minWidth: NAV_BAR_ICON_SIZE,
+    height: NAV_BAR_ICON_SIZE,
     paddingHorizontal: 3,
-    borderRadius: 5,
-    borderWidth: 2,
+    borderRadius: radii.mark,
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center'
   },
-  count: { fontSize: 11, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  count: { ...type.badge, fontVariant: ['tabular-nums'] },
   countCompact: { fontSize: 10, letterSpacing: -0.3 }
 }))

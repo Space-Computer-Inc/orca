@@ -4,12 +4,10 @@ import { PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
+import { cn } from '@/lib/class-names'
 import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
 
-export function NativeChatSessionOptionPickerTrigger({
-  triggerRef,
-  ...props
-}: {
+export function NativeChatSessionOptionPickerTrigger(triggerProps: {
   agentIcon?: string | null
   modelLabel: string
   /** The options' values, shown after the model; empty when there are none to show. */
@@ -24,6 +22,7 @@ export function NativeChatSessionOptionPickerTrigger({
   triggerRef: React.Ref<HTMLButtonElement>
   onKeyDown: React.KeyboardEventHandler<HTMLButtonElement>
 }): React.JSX.Element {
+  const { triggerRef, ...props } = triggerProps
   const t = useTranslate()
   return (
     <Tooltip>
@@ -32,12 +31,12 @@ export function NativeChatSessionOptionPickerTrigger({
           <Button
             ref={triggerRef}
             type="button"
-            variant="ghost"
+            variant="outline"
             size="xs"
             aria-label={props.accessibleName}
             aria-description={props.ariaDescription || undefined}
             aria-disabled={props.disabled || undefined}
-            className={props.agentIcon ? 'max-w-72' : 'max-w-64'}
+            className={cn('max-w-64', props.agentIcon && 'max-w-72')}
             onClick={(event) => {
               if (props.disabled) {
                 event.preventDefault()
@@ -63,8 +62,12 @@ export function NativeChatSessionOptionPickerTrigger({
                   <AgentVariantIcon agent={props.agentIcon} size={12} />
                 </span>
               ) : null}
-              <span className="truncate text-chat-foreground">{props.modelLabel}</span>
-              {props.optionsLabel ? <span className="shrink-0">{props.optionsLabel}</span> : null}
+              <span className="truncate">{props.modelLabel}</span>
+              {props.optionsLabel ? (
+                <span className="shrink-0 font-normal text-muted-foreground">
+                  {props.optionsLabel}
+                </span>
+              ) : null}
               <ChevronDown className="size-3 shrink-0" />
             </span>
             <SlidersHorizontal data-composer-compact-icon className="hidden size-3.5" />

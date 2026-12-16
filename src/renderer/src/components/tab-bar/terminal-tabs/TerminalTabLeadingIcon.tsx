@@ -12,6 +12,9 @@ import {
 } from './terminal-tab-activity-status'
 import { useTranslate } from '@/i18n/use-translate'
 
+const INACTIVE_IDENTITY_CLASS =
+  'opacity-85 group-hover:opacity-100 group-focus-visible:opacity-100 forced-colors:opacity-100'
+
 type TerminalTabLeadingIconProps = {
   agent: TerminalAgent | null
   activityStatus: TerminalTabActivityStatus
@@ -37,7 +40,7 @@ function TerminalTabAgentIdentityIcon({
 }: TerminalTabAgentIdentityIconProps): React.JSX.Element {
   return (
     <span
-      className={cn('inline-flex', !isActive && 'opacity-70', className)}
+      className={cn('inline-flex', !isActive && INACTIVE_IDENTITY_CLASS, className)}
       data-agent-icon={agent}
       aria-hidden
     >
@@ -57,7 +60,7 @@ export function TerminalTabLeadingIcon({
 }: TerminalTabLeadingIconProps): React.JSX.Element {
   const t = useTranslate()
   const identityIcon = identity ? (
-    <span className={cn('inline-flex', !isActive && 'opacity-70')} aria-hidden>
+    <span className={cn('inline-flex', !isActive && INACTIVE_IDENTITY_CLASS)} aria-hidden>
       {identity}
     </span>
   ) : agent ? (
@@ -73,7 +76,7 @@ export function TerminalTabLeadingIcon({
         )}
         className="mr-1 inline-flex shrink-0 items-center gap-1"
       >
-        <FilledBellIcon className="size-3 text-amber-500 drop-shadow-sm" />
+        <FilledBellIcon className="size-3 text-unread-bell" />
         {identityIcon}
       </span>
     )
@@ -108,7 +111,7 @@ export function TerminalTabLeadingIcon({
 
   return (
     <span
-      className={`mr-1 inline-flex shrink-0 ${isActive ? '' : 'opacity-70'}`}
+      className={cn('mr-1 inline-flex shrink-0', !isActive && INACTIVE_IDENTITY_CLASS)}
       data-shell-icon={shell ?? 'generic'}
       aria-hidden
     >

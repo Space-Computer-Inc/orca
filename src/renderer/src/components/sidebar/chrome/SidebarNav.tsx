@@ -10,7 +10,12 @@ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { SetupGuideSidebarEntry } from '../../setup-guide/SetupGuideSidebarEntry'
-import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
+import {
+  HideSidebarMenu,
+  SIDEBAR_NAV_BUTTON_CLASS_NAME,
+  SidebarNavDestination,
+  sidebarNavRowClassName
+} from './sidebar-nav-controls'
 import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
@@ -146,12 +151,12 @@ const SidebarNav = React.memo(function SidebarNav({
                   'Search worktrees and browser tabs'
                 )
         }
-        className="group flex w-full items-center gap-2 rounded-md bg-worktree-sidebar-foreground/5 px-2 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/60 transition-colors hover:bg-worktree-sidebar-foreground/8"
+        className={cn(
+          SIDEBAR_NAV_BUTTON_CLASS_NAME,
+          'group @container/search bg-worktree-sidebar-foreground/4 text-[13px] leading-5 text-worktree-sidebar-foreground/70 ring-1 ring-inset ring-worktree-sidebar-border transition-colors duration-100 hover:bg-worktree-sidebar-foreground/8 hover:text-worktree-sidebar-foreground focus-visible:text-worktree-sidebar-foreground'
+        )}
       >
-        <Search
-          className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
-          strokeWidth={1.75}
-        />
+        <Search className="size-4 shrink-0" aria-hidden />
         <span className="min-w-0 flex-1 truncate">
           {projectName
             ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
@@ -159,15 +164,18 @@ const SidebarNav = React.memo(function SidebarNav({
               })
             : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
         </span>
-        <span className="pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-within:flex">
+        <span
+          className={cn(
+            'pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-visible:flex',
+            !projectName && worktreePaletteShortcutCombos.length === 1 && '@min-[13rem]/search:flex'
+          )}
+        >
           {worktreePaletteShortcutCombos.map((combo) => (
             <ShortcutKeyCombo
               key={combo.keys.join('-')}
               keys={combo.keys}
               doubleTap={combo.doubleTap}
-              className="inline-flex gap-0.5"
-              keyCapClassName="min-w-4 border-worktree-sidebar-border/80 bg-worktree-sidebar-foreground/8 px-1 py-px text-[9px] text-worktree-sidebar-foreground/55 shadow-none"
-              separatorClassName="text-[9px] text-worktree-sidebar-foreground/45"
+              size="compact"
             />
           ))}
         </span>
@@ -181,91 +189,31 @@ const SidebarNav = React.memo(function SidebarNav({
             </React.Suspense>
           )}
           {showArtifactsButton && !appRailVisible ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openArtifactsPage}
-                  aria-current={artifactsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    artifactsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
-                >
-                  <Files
-                    className={cn(
-                      'size-4 shrink-0',
-                      !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                    strokeWidth={artifactsActive ? 2.25 : 1.75}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideArtifactsButton} />
-            </ContextMenu>
+            <SidebarNavDestination
+              active={artifactsActive}
+              icon={Files}
+              label={t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
+              onClick={openArtifactsPage}
+              onHide={hideArtifactsButton}
+            />
           ) : null}
           {showSkillsButton && !appRailVisible ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openSkillsPage}
-                  aria-current={skillsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    skillsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
-                >
-                  <BookOpen
-                    className={cn(
-                      'size-4 shrink-0',
-                      !skillsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                    strokeWidth={skillsActive ? 2.25 : 1.75}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.skills', 'Skills')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideSkillsButton} />
-            </ContextMenu>
+            <SidebarNavDestination
+              active={skillsActive}
+              icon={BookOpen}
+              label={t('auto.components.sidebar.SidebarNav.skills', 'Skills')}
+              onClick={openSkillsPage}
+              onHide={hideSkillsButton}
+            />
           ) : null}
           {showAutomationsButton && !appRailVisible ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openAutomationsPage}
-                  aria-current={automationsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    automationsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
-                >
-                  <CalendarClock
-                    className={cn(
-                      'size-4 shrink-0',
-                      !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                    strokeWidth={automationsActive ? 2.25 : 1.75}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideAutomationsButton} />
-            </ContextMenu>
+            <SidebarNavDestination
+              active={automationsActive}
+              icon={CalendarClock}
+              label={t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}
+              onClick={openAutomationsPage}
+              onHide={hideAutomationsButton}
+            />
           ) : null}
           {showAgentDashboardButton ? (
             <React.Suspense fallback={null}>
@@ -275,14 +223,7 @@ const SidebarNav = React.memo(function SidebarNav({
           {showMobileButton && !appRailVisible ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
-                <div
-                  className={cn(
-                    'group flex w-full items-center rounded-md text-[13px] font-medium tracking-tight transition-colors',
-                    mobileActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
-                >
+                <div className={sidebarNavRowClassName(mobileActive)}>
                   <button
                     type="button"
                     onClick={() => {
@@ -290,20 +231,15 @@ const SidebarNav = React.memo(function SidebarNav({
                       openMobilePage()
                     }}
                     aria-current={mobileActive ? 'page' : undefined}
-                    className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left"
+                    data-current={mobileActive || undefined}
+                    className={SIDEBAR_NAV_BUTTON_CLASS_NAME}
                   >
-                    <Smartphone
-                      className={cn(
-                        'size-4 shrink-0',
-                        !mobileActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                      )}
-                      strokeWidth={mobileActive ? 2.25 : 1.75}
-                    />
+                    <Smartphone className="size-4 shrink-0" aria-hidden />
                     <span className="min-w-0 flex-1 truncate">
                       {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')}
                     </span>
                     {mobileOnboardingBadge.visible ? (
-                      <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-[10px] font-semibold text-primary-foreground">
+                      <span className="shrink-0 rounded-full bg-worktree-sidebar-foreground/10 px-1.5 py-px text-3xs leading-4 font-medium">
                         {t('auto.components.sidebar.SidebarNav.c86d83b5c3', 'New')}
                       </span>
                     ) : null}

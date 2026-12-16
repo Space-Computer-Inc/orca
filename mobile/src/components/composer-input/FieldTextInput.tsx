@@ -9,6 +9,7 @@ import {
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { composerInputStylesSheet as stylesSheet } from './composer-input-styles'
 import { useThemedStyles } from '../../theme/themed-styles'
+import { useFieldFocus } from './use-field-focus'
 
 type FieldTextInputProps = Omit<
   TextInputProps,
@@ -23,12 +24,18 @@ type FieldTextInputProps = Omit<
 export function FieldTextInput({ style, ...inputProps }: FieldTextInputProps): React.JSX.Element {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
+  const focus = useFieldFocus(inputProps)
   return (
     <TextInput
       placeholderTextColor={colors.textMuted}
       selectionColor={colors.accentBlue}
       {...inputProps}
-      style={[styles.fieldInput, style]}
+      {...focus.handlers}
+      style={[
+        styles.fieldInput,
+        style,
+        inputProps.editable !== false && focus.focused && styles.focused
+      ]}
     />
   )
 }

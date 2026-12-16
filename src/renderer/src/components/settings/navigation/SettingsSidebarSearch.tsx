@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type RefObject
 } from 'react'
-import { Search, SearchX, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import type { RepoIcon } from '../../../../../shared/repository/appearance/repo-icon'
 import { ellipsizeCodeUnits } from '../../../../../shared/text/surrogate-safe-text-slice'
 import { ShortcutKeyCombo } from '../../ui/ShortcutKeyCombo'
@@ -47,9 +47,12 @@ export function SettingsSearchField({
   const [showFocusRing, setShowFocusRing] = useState(!searchAutoFocus)
 
   return (
-    <div className="px-3 pt-1 pb-3">
+    <div className="shrink-0 px-3 pb-2">
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-muted-foreground"
+        />
         <Input
           ref={searchInputRef}
           autoFocus={searchAutoFocus}
@@ -57,6 +60,7 @@ export function SettingsSearchField({
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={onKeyDown}
           variant="sidebarSearch"
+          surface="background"
           className="h-8"
           inset="sidebarSearchIcon"
           adornment={query === '' ? 'none' : 'clearButton'}
@@ -79,7 +83,7 @@ export function SettingsSearchField({
         {query !== '' ? (
           <Button
             type="button"
-            variant="ghost"
+            variant="ghost-muted-inset"
             size="icon-xs"
             // Keep focus in the field so a click on clear doesn't bring back the keyboard ring.
             onMouseDown={(event) => event.preventDefault()}
@@ -88,7 +92,7 @@ export function SettingsSearchField({
               searchInputRef?.current?.focus()
             }}
             aria-label={t('settings.search.clear', 'Clear search')}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2"
+            className="absolute top-1/2 right-1 -translate-y-1/2"
           >
             <X />
           </Button>
@@ -143,7 +147,7 @@ export function SettingsSearchResultsList({
     [searchResults, searchQuery]
   )
   return (
-    <div className="min-h-0 flex-1 scroll-py-1 overflow-y-auto scrollbar-sleek pt-1 pb-4">
+    <div className="min-h-0 flex-1 scroll-py-2 overflow-y-auto scrollbar-sleek pb-4">
       {searchResults.length > 0 ? (
         <div
           id={listboxId}
@@ -178,9 +182,9 @@ export function SettingsSearchResultsList({
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => onSelect(result)}
                 className={cn(
-                  'flex w-full items-start gap-2 rounded-md px-3 py-1.5 text-left outline-none transition-colors',
+                  'flex w-full items-start gap-2 rounded-md py-2 pr-2 pl-3 text-left outline-none transition-colors',
                   isSelected
-                    ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground inset-ring inset-ring-worktree-sidebar-foreground/20 dark:inset-ring-worktree-sidebar-foreground/15'
+                    ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground inset-ring inset-ring-worktree-sidebar-foreground/15'
                     : 'text-worktree-sidebar-foreground/85 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
                 )}
               >
@@ -192,7 +196,10 @@ export function SettingsSearchResultsList({
                     iconClassName="size-3.5"
                   />
                 ) : (
-                  <Icon className={cn('mt-0.5 size-4 shrink-0', !isSelected && 'opacity-80')} />
+                  <Icon
+                    aria-hidden
+                    className={cn('mt-0.5 size-4 shrink-0', !isSelected && 'opacity-80')}
+                  />
                 )}
                 <span className="min-w-0 flex-1 wrap-anywhere">
                   <span className="block text-[13px] leading-[18px]">
@@ -202,16 +209,14 @@ export function SettingsSearchResultsList({
                       highlightClassName="font-semibold text-worktree-sidebar-foreground"
                     />
                   </span>
-                  <span className="block text-xs leading-4 text-worktree-sidebar-foreground/65">
+                  <span className="mt-0.5 block text-xs leading-4 text-worktree-sidebar-foreground/65">
                     {suffix && result.isPane ? null : contextLabel}
                     {suffix ? <span className="block font-mono text-2xs">{suffix}</span> : null}
                   </span>
                 </span>
-                {isSelected && !pending ? (
-                  <span aria-hidden className="inline-flex self-center">
-                    <ShortcutKeyCombo keys={['↵']} size="compact" />
-                  </span>
-                ) : null}
+                <span aria-hidden className="inline-flex w-5 shrink-0 justify-center self-center">
+                  {isSelected && !pending ? <ShortcutKeyCombo keys={['↵']} size="compact" /> : null}
+                </span>
               </button>
             )
           })}
@@ -225,9 +230,8 @@ export function SettingsSearchResultsList({
         </p>
       ) : null}
       {searchResults.length === 0 && !pending ? (
-        <div className="flex flex-col items-center gap-2 px-3 py-6 text-center text-worktree-sidebar-foreground/75">
-          <SearchX className="size-4" />
-          <p role="status" className="line-clamp-3 text-[13px] wrap-anywhere">
+        <div className="flex flex-col items-start gap-1 px-3 pt-2 text-worktree-sidebar-foreground/75">
+          <p role="status" className="line-clamp-3 px-3 text-[13px] leading-5 wrap-anywhere">
             {t('settings.search.noResults', 'No settings match “{{value0}}”', {
               value0: ellipsizeCodeUnits(searchQuery.trim(), 48)
             })}

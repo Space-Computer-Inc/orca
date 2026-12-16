@@ -16,7 +16,7 @@ export function SectionHeaderCollapseAffordance({
   return (
     <div
       className={cn(
-        'flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground/80 transition-[color,background-color,opacity] hover:bg-accent/50 hover:text-foreground',
+        'flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-colors duration-100 hover:bg-worktree-sidebar-foreground/10 hover:text-worktree-sidebar-foreground group-focus-visible:text-worktree-sidebar-foreground',
         highlightOnRowHover && 'group-hover:bg-accent/50 group-hover:text-foreground',
         // Why: inline chevrons (Pinned) hide while expanded until the row is hovered/focused; a collapsed
         // section keeps it visible so users can still tell content is folded away.
@@ -35,7 +35,7 @@ export function SectionHeaderCollapseAffordance({
     >
       <ChevronDown
         className={cn(
-          'size-3 transition-transform motion-reduce:transition-none',
+          'size-3.5 transition-transform duration-100 motion-reduce:transition-none',
           collapsed && '-rotate-90'
         )}
       />

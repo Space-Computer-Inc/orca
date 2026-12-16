@@ -78,6 +78,7 @@ function TabButton(props: {
       accessibilityRole="tab"
       accessibilityLabel={props.badge > 0 ? `${props.label}, ${props.badge}` : props.label}
       accessibilityState={{ selected: props.selected }}
+      aria-selected={props.selected}
       onPress={props.onPress}
       // A tab is a button, so it dims while held; it never scales.
       style={({ pressed }) => [
@@ -86,10 +87,13 @@ function TabButton(props: {
       ]}
     >
       <View style={styles.icon}>
-        <Icon size={24} color={tint} active={props.selected} />
+        <Icon size={22} color={tint} active={props.selected} />
         <TabBadge count={props.badge} />
       </View>
-      <Text style={[styles.label, { color: tint }]} numberOfLines={1}>
+      <Text
+        style={[styles.label, props.selected && styles.labelSelected, { color: tint }]}
+        numberOfLines={1}
+      >
         {props.label}
       </Text>
     </Pressable>
@@ -137,7 +141,7 @@ function TabBadge({ count }: { count: number }) {
       <NavBarBadge
         count={shown ? count : lastCount}
         color={colors.agentQuestion}
-        ringColor={colors.bgBase}
+        ringColor={colors.chrome}
         style={styles.badge}
       />
     </Animated.View>
@@ -149,7 +153,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flexDirection: 'row',
     paddingTop: 6,
     paddingHorizontal: spacing.xs,
-    backgroundColor: colors.bgBase,
+    backgroundColor: colors.chrome,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.borderSubtle
   },
@@ -157,11 +161,12 @@ const stylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     minHeight: 44,
     alignItems: 'center',
-    gap: 3,
-    paddingTop: 2
+    justifyContent: 'center',
+    gap: spacing.xxs
   },
   icon: { width: 30, height: 26, alignItems: 'center', justifyContent: 'center' },
   label: type.tabLabel,
+  labelSelected: { fontWeight: '600' },
   // Over the glyph's top-right shoulder, with room past the 30 pt icon box so "99+" never wraps.
   badgeAnchor: {
     position: 'absolute',

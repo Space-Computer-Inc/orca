@@ -1,5 +1,5 @@
 import { useRef, useSyncExternalStore } from 'react'
-import { StyleSheet, View, type HostInstance } from 'react-native'
+import { View, type HostInstance } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { GestureDetector } from 'react-native-gesture-handler'
 import { ChevronLeft, MoreHorizontal, PanelLeftOpen } from 'lucide-react-native'
@@ -31,7 +31,6 @@ import type { MobileSessionController } from './use-mobile-session-controller'
 import { useTopChromeSpace } from '../layout/use-top-chrome-space'
 import { useKeyboardPersistingTaps } from '../platform/keyboard/keyboard-persisting-taps'
 
-/** One 52 pt bar: back, the open tab (the workspace under it), ⋯ (a bot's Items), and the tab count that opens the sidebar. */
 export function MobileSessionHeader({
   controller,
   summaries,
@@ -202,7 +201,6 @@ export function MobileSessionHeader({
         <View ref={keepsKeyboard}>
           <SafeAreaView
             style={[
-              // Every tab is one ground from the top: the header sits on the canvas, with no line under it.
               styles.sessionChrome,
               topChrome.space && {
                 paddingLeft: topChrome.space.left,
@@ -212,12 +210,7 @@ export function MobileSessionHeader({
             ]}
             edges={topChrome.space ? [] : ['top']}
           >
-            <NavBar
-              leading={leading}
-              center={title}
-              trailing={trailing}
-              style={barStyles.inChrome}
-            />
+            <NavBar leading={leading} center={title} trailing={trailing} />
             {showRefreshLine ? <NavBarRefreshLine /> : null}
           </SafeAreaView>
         </View>
@@ -230,11 +223,3 @@ export function MobileSessionHeader({
     </View>
   )
 }
-
-const barStyles = StyleSheet.create({
-  // The session chrome already draws the background.
-  inChrome: {
-    backgroundColor: 'transparent',
-    borderBottomWidth: 0
-  }
-})

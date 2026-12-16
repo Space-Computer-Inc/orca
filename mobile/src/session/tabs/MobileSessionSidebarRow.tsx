@@ -180,8 +180,8 @@ export function SidebarLabel({ title, count }: { title: string; count?: number }
 const ROW_RADIUS = radii.control
 export const SIDEBAR_MARK_SIZE = 20
 
-export const sidebarRowStylesSheet = themedStyleSheet((colors, scheme) => {
-  const ground = scheme === 'dark' ? colors.bgPanel : colors.bgRaised
+export const sidebarRowStylesSheet = themedStyleSheet((colors) => {
+  const ground = colors.chrome
   return {
     row: {
       minHeight: 44,
@@ -195,7 +195,7 @@ export const sidebarRowStylesSheet = themedStyleSheet((colors, scheme) => {
     },
     // Indented under its tab's mark, so the corner arrow points into the split.
     paneRow: {
-      minHeight: 40,
+      minHeight: 44,
       paddingVertical: spacing.xs,
       paddingLeft: spacing.md + SIDEBAR_MARK_SIZE + spacing.md
     },
@@ -205,7 +205,7 @@ export const sidebarRowStylesSheet = themedStyleSheet((colors, scheme) => {
       height: 44,
       marginVertical: -10,
       marginRight: -spacing.xs,
-      borderRadius: radii.pill,
+      borderRadius: ROW_RADIUS,
       alignItems: 'center',
       justifyContent: 'center'
     },
@@ -224,26 +224,24 @@ export const sidebarRowStylesSheet = themedStyleSheet((colors, scheme) => {
       borderRadius: radii.pill,
       backgroundColor: ground
     },
-    // Sidebar type has three steps only: 13 pt semibold labels, rowTitle rows, 13 pt secondary text.
-    // Fixed at 13 so a label always sits clearly under the rows, whatever rowTitle is.
     label: {
       flexDirection: 'row',
       alignItems: 'baseline',
       gap: spacing.xsm,
       paddingLeft: spacing.md,
-      paddingTop: spacing.lg + spacing.xs,
+      paddingTop: spacing.md,
       paddingBottom: spacing.xs
     },
-    labelText: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: colors.textMuted },
-    labelCount: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: colors.textMuted },
+    labelText: { ...type.sectionHeader, color: colors.textMuted },
+    labelCount: { ...type.meta, color: colors.textMuted },
     text: { flex: 1, minWidth: 0 },
     // Every row title, place, tab or workspace, at one regular weight; only unread steps up.
     title: { ...type.rowTitle, fontWeight: '400', color: colors.textPrimary },
     titleUnread: { fontWeight: '600' },
-    detail: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: colors.textSecondary },
+    detail: { ...type.rowSubtitle, color: colors.textSecondary },
     // A secondary action in the list ("Close 2 finished tabs", "3 older"): small text on the title rail.
     quietAction: {
-      minHeight: 36,
+      minHeight: 44,
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.xs,
@@ -251,13 +249,11 @@ export const sidebarRowStylesSheet = themedStyleSheet((colors, scheme) => {
       borderRadius: ROW_RADIUS
     },
     quietActionText: {
-      fontSize: 13,
-      lineHeight: 18,
-      fontWeight: '500',
+      ...type.sectionHeader,
       color: colors.textSecondary
     },
     // Trailing meta such as "2m", on the row's right edge.
-    trailingMeta: { ...type.meta, fontSize: 13, color: colors.textMuted },
+    trailingMeta: { ...type.meta, color: colors.textMuted },
     ask: { fontWeight: '600', color: colors.agentQuestionText },
     failed: { fontWeight: '600', color: colors.statusRed }
   }

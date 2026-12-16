@@ -92,7 +92,7 @@ export function AgentDetectionCatalog({
         }
         id={AGENTS_INSTALLED_SECTION_ID}
         tabIndex={-1}
-        className="space-y-10 scroll-mt-8 outline-none"
+        className="space-y-7 scroll-mt-8 outline-none"
       >
         {sections.map(({ agents, installed }) => (
           <SettingsGroup
@@ -128,8 +128,8 @@ export function AgentDetectionCatalog({
               installed ? (
                 <Button
                   type="button"
-                  variant="ghost"
-                  size="xs"
+                  variant="ghost-muted"
+                  size="toolbar"
                   onClick={onRefresh}
                   disabled={isRefreshing}
                   title={
@@ -143,7 +143,6 @@ export function AgentDetectionCatalog({
                           'Re-read your shell PATH and re-detect installed agents'
                         )
                   }
-                  className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                 >
                   <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
                   {isRefreshing
@@ -173,7 +172,10 @@ export function AgentDetectionCatalog({
       </section>
 
       {detectionPending && !detectionFailed && (
-        <div className="flex items-center justify-center rounded-md border border-dashed border-border/50 py-6 text-sm text-muted-foreground">
+        <div
+          role="status"
+          className="flex items-center justify-center py-6 text-sm text-muted-foreground"
+        >
           {t('auto.components.settings.AgentsPane.d83834f5e6', 'Detecting installed agents…')}
         </div>
       )}
@@ -187,13 +189,7 @@ export function AgentDetectionCatalog({
               'Couldn’t detect installed agents. Check the host connection and try again.'
             )}
           </span>
-          <Button
-            type="button"
-            variant="ghost"
-            size="xs"
-            onClick={onRefresh}
-            className="h-6 shrink-0 gap-1.5 px-2 text-destructive hover:text-destructive"
-          >
+          <Button type="button" variant="ghost" size="xs" onClick={onRefresh}>
             <RefreshCw className="size-3" />
             {t('auto.components.settings.AgentsPane.retryDetection', 'Retry')}
           </Button>
@@ -215,10 +211,9 @@ function RefreshButton({
     <Button
       type="button"
       variant="ghost"
-      size="xs"
+      size="toolbar"
       onClick={onRefresh}
       disabled={isRefreshing}
-      className="h-7 shrink-0 gap-1.5 text-xs"
     >
       <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
       {isRefreshing

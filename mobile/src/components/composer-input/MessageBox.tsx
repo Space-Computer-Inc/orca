@@ -19,6 +19,7 @@ import {
   MESSAGE_MIN_HEIGHT
 } from './composer-input-styles'
 import { useThemedStyles } from '../../theme/themed-styles'
+import { useFieldFocus } from './use-field-focus'
 
 type MessageBoxProps = Omit<
   TextInputProps,
@@ -72,6 +73,7 @@ export function MessageBox({
 }: MessageBoxProps): React.JSX.Element {
   const styles = useThemedStyles(stylesSheet)
   const colors = useMobileColors()
+  const focus = useFieldFocus(inputProps)
   const ownRef = useRef<TextInputInstance>(null)
   const ref = inputRef ?? ownRef
   const [fieldHeight, setFieldHeight] = useState(0)
@@ -90,7 +92,8 @@ export function MessageBox({
         // A box with its own controls is the chat composer; a bare one is a grouped row, like TextField.
         !hasActions && styles.formBox,
         inline && styles.inlineBox,
-        style
+        style,
+        editable && focus.focused && styles.focused
       ]}
     >
       <View
@@ -118,6 +121,7 @@ export function MessageBox({
             !editable && styles.disabled
           ]}
           {...inputProps}
+          {...focus.handlers}
         />
         {overlay?.(fieldHeight)}
       </View>

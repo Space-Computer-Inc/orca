@@ -10,7 +10,7 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useResponsiveLayout } from '../layout/responsive-layout'
 import { useBackClaim } from '../navigation/use-back-claim'
 import { openExternalLink } from '../platform/external-links/external-link'
-import { feedback, radii, spacing } from '../theme/mobile-theme'
+import { feedback, radii, spacing, type } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import {
@@ -187,9 +187,9 @@ export function AppMoveScreen() {
           onPress={play ? () => openExternalLink(NEW_APP_PLAY_URL) : download}
         >
           {play ? (
-            <ExternalLink size={18} color={colors.onAccent} strokeWidth={2.2} />
+            <ExternalLink size={18} color={colors.bgBase} />
           ) : (
-            <Download size={18} color={colors.onAccent} strokeWidth={2.2} />
+            <Download size={18} color={colors.bgBase} />
           )}
           <Text style={styles.ctaLabel}>
             {play
@@ -235,16 +235,13 @@ const stylesSheet = themedStyleSheet((colors) => ({
   scrollNoTopBar: { paddingTop: spacing.xl },
   hero: { alignItems: 'center', paddingHorizontal: spacing.sm, marginBottom: spacing.xl },
   title: {
-    fontSize: 28,
-    lineHeight: 34,
-    fontWeight: '700',
-    letterSpacing: -0.4,
+    ...type.pageTitle,
     color: colors.textPrimary,
     textAlign: 'center',
     marginTop: 20,
     marginBottom: 10
   },
-  body: { fontSize: 17, lineHeight: 24, color: colors.textSecondary, textAlign: 'center' },
+  body: { ...type.body, color: colors.textSecondary, textAlign: 'center' },
   reassurance: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -278,15 +275,14 @@ const stylesSheet = themedStyleSheet((colors) => ({
     justifyContent: 'center',
     gap: spacing.sm,
     borderRadius: radii.control,
-    backgroundColor: colors.accentBlue
+    backgroundColor: colors.surfaceBright
   },
-  ctaLabel: { fontSize: 16, fontWeight: '600', color: colors.onAccent },
+  ctaLabel: { ...type.button, color: colors.bgBase },
   secondary: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  secondaryLabel: { fontSize: 16, fontWeight: '500', color: colors.textSecondary },
+  secondaryLabel: { ...type.navAction, color: colors.textSecondary },
   finePrint: {
     marginTop: -6,
-    fontSize: 13,
-    lineHeight: 18,
+    ...type.footnote,
     color: colors.textMuted,
     textAlign: 'center'
   },

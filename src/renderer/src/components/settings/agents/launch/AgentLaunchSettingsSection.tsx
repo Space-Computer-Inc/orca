@@ -45,7 +45,7 @@ export function AgentLaunchSettingsSection({
     environmentId ? state.runtimeEnvironments.find((entry) => entry.id === environmentId) : null
   )
   return (
-    <section className="space-y-10">
+    <section className="space-y-7">
       {!environmentId ? (
         <LocalAgentLaunchSettings
           settings={settings}

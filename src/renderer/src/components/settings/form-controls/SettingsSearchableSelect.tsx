@@ -199,13 +199,14 @@ export function SettingsSearchableSelect({
           aria-label={ariaLabel}
           disabled={disabled}
           onKeyDown={handleTriggerKeyDown}
-          className={
+          className={cn(
+            'min-w-0 max-w-full justify-between',
             compact
-              ? 'w-auto min-w-0 max-w-56 justify-between'
+              ? 'w-auto max-w-[min(14rem,100%)]'
               : fitValue
-                ? 'min-w-32 justify-between'
-                : 'min-w-[220px] justify-between'
-          }
+                ? 'min-w-[min(8rem,100%)]'
+                : 'min-w-[min(220px,100%)]'
+          )}
         >
           <span className="inline-flex min-w-0 flex-1 items-center gap-2">
             {selected?.icon}
@@ -216,7 +217,7 @@ export function SettingsSearchableSelect({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="flex max-h-(--radix-popover-content-available-height) w-[max(var(--radix-popover-trigger-width),18rem)] flex-col"
+        className="flex max-h-(--radix-popover-content-available-height) w-[max(var(--radix-popover-trigger-width),18rem)] max-w-(--radix-popover-content-available-width) flex-col"
         onOpenAutoFocus={(event) => {
           event.preventDefault()
           requestAnimationFrame(() => {
@@ -239,6 +240,7 @@ export function SettingsSearchableSelect({
         >
           <CommandInput
             ref={inputRef}
+            variant="picker"
             value={query}
             onValueChange={setQuery}
             wrapperClassName="shrink-0"
@@ -246,7 +248,7 @@ export function SettingsSearchableSelect({
           />
           <CommandList
             ref={listRef}
-            className={navigableActions ? 'min-h-0 flex-1 scroll-pb-12' : 'min-h-0 flex-1'}
+            className={cn('min-h-0 flex-1', navigableActions && 'scroll-pb-12')}
           >
             {visibleGroups.length === 0 && !status ? (
               <div className="py-6 text-center text-sm text-muted-foreground">
@@ -279,6 +281,8 @@ export function SettingsSearchableSelect({
                       <div key={option.value} className="flex items-center gap-1">
                         <CommandItem
                           value={option.value}
+                          selection="palette"
+                          density="menu"
                           disabled={option.disabled}
                           data-checked={option.value === value}
                           className="min-w-0 flex-1"
@@ -347,6 +351,8 @@ export function SettingsSearchableSelect({
                   {actions.map((action) => (
                     <CommandItem
                       key={action.key}
+                      selection="palette"
+                      density="menu"
                       value={actionCommandValue(action.key)}
                       onSelect={() => {
                         close()

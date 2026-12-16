@@ -3,10 +3,18 @@ import { paletteForScheme, type MobileColorScheme } from './mobile-theme'
 
 function themeFor(scheme: MobileColorScheme): Theme {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme
+  const colors = paletteForScheme(scheme)
   return {
     ...base,
-    // Native stacks paint their container with this; it shows at the rounded corners of iOS push/pop.
-    colors: { ...base.colors, background: paletteForScheme(scheme).bgBase }
+    colors: {
+      ...base.colors,
+      primary: colors.textPrimary,
+      background: colors.bgBase,
+      card: colors.chrome,
+      text: colors.textPrimary,
+      border: colors.borderSubtle,
+      notification: colors.statusRed
+    }
   }
 }
 

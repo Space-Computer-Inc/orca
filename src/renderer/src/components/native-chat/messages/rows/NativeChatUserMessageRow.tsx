@@ -61,13 +61,13 @@ function UserMessageMeta({
     <div
       // Hover-only, so find skips it.
       data-native-chat-find-skip
-      className={cn('mt-0.5 flex h-6 select-none items-center gap-1', USER_META_REVEAL)}
+      className={cn('mt-0.5 flex h-6 select-none items-center gap-0.5', USER_META_REVEAL)}
     >
+      <NativeChatMessageTimestamp timestamp={timestamp} focusable className="not-last:mr-1" />
       {markdown ? <NativeChatCopyButton text={markdown} /> : null}
       {markdown && replyable ? (
         <NativeChatReplyAction source={{ messageId, author: 'user', text: markdown }} />
       ) : null}
-      <NativeChatMessageTimestamp timestamp={timestamp} focusable />
       {rewind ? <NativeChatRewindAction itemId={rewind.itemId} rewind={rewind.surface} /> : null}
     </div>
   )

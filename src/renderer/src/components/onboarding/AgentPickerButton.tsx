@@ -24,12 +24,8 @@ export function AgentSectionHeader({
   )
 }
 
-export function AgentPickerButton({
-  agent,
-  selected,
-  detail,
-  onClick
-}: {
+export function AgentPickerButton(props: {
+  wizard?: boolean
   agent: AgentCatalogEntry
   selected: boolean
   /** Muted second line, e.g. where the agent opens. */
@@ -39,31 +35,52 @@ export function AgentPickerButton({
   return (
     <button
       type="button"
-      aria-pressed={selected}
-      title={agent.label}
+      aria-pressed={props.selected}
+      title={props.agent.label}
       className={cn(
-        'flex min-h-[54px] min-w-0 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors',
+        'flex min-w-0 items-center gap-2.5 rounded-lg border px-3 text-left transition-colors',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        selected ? 'border-foreground/60 bg-accent' : 'border-border hover:bg-accent/60'
+        props.wizard ? 'min-h-12 bg-card py-2 focus-visible:ring-inset' : 'min-h-[54px] py-2.5',
+        props.selected ? 'border-foreground/60 bg-accent' : 'border-border hover:bg-accent/60'
       )}
-      onClick={onClick}
+      onClick={props.onClick}
     >
-      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-foreground">
-        <AgentIcon agent={agent.id} size={16} />
+      <span
+        className={cn(
+          'grid shrink-0 place-items-center text-foreground',
+          props.wizard ? 'size-5' : 'size-7 rounded-md bg-muted'
+        )}
+      >
+        <AgentIcon agent={props.agent.id} size={props.wizard ? 18 : 16} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block wrap-anywhere text-sm font-medium text-foreground">
-          {agent.label}
+          {props.agent.label}
         </span>
-        {detail ? (
-          <span className="mt-0.5 flex min-w-0 items-center gap-1 truncate text-[11px] text-muted-foreground [&_svg]:size-3 [&_svg]:shrink-0">
-            {detail}
+        {props.detail ? (
+          <span
+            className={cn(
+              'mt-0.5 flex min-w-0 items-center gap-1 text-muted-foreground [&_svg]:size-3 [&_svg]:shrink-0',
+              props.wizard ? 'text-2xs wrap-anywhere' : 'truncate text-[11px]'
+            )}
+          >
+            {props.detail}
           </span>
         ) : null}
       </span>
-      {selected ? (
-        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background">
-          <Check className="size-2.5" strokeWidth={3} />
+      {props.selected || props.wizard ? (
+        <span
+          aria-hidden
+          className={cn(
+            'grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background',
+            !props.selected && 'invisible'
+          )}
+        >
+          {props.wizard ? (
+            <Check className="size-3" />
+          ) : (
+            <Check className="size-2.5" strokeWidth={3} />
+          )}
         </span>
       ) : null}
     </button>

@@ -27,7 +27,7 @@ import {
 } from '../../../../../../shared/native-chat/tools/native-chat-diff'
 import { NativeChatExpandable } from '../../messages/disclosure/NativeChatExpandable'
 import { useNativeChatDisclosure } from '../../messages/disclosure/native-chat-disclosure-store'
-import { NativeChatToolOutput } from './NativeChatToolOutput'
+import { NATIVE_CHAT_TOOL_CODE_CLASS, NativeChatToolOutput } from './NativeChatToolOutput'
 
 const TARGET_CLASS =
   'min-w-0 truncate text-chat-foreground transition-colors group-hover/tool-line:text-chat-foreground-strong'
@@ -56,10 +56,7 @@ function ToolLineDetail({
       {results.length > 0 ? <NativeChatSearchResults results={results} /> : null}
       {diff ? <NativeChatDiffView lines={diff} /> : null}
       {!diff && fullCommand ? (
-        <pre
-          data-native-chat-code-content
-          className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-chat-code-border bg-chat-code-surface p-2 font-mono text-chat-code text-chat-foreground scrollbar-sleek"
-        >
+        <pre data-native-chat-code-content className={NATIVE_CHAT_TOOL_CODE_CLASS}>
           {commandLanguage ? (
             <NativeChatHighlightedCode code={fullCommand} language={commandLanguage} />
           ) : (
@@ -117,7 +114,7 @@ export function NativeChatToolLine({
         onClick={() => hasDetail && setExpanded(!expanded)}
         className={cn(
           'group/tool-line flex min-h-6.5 w-full items-center gap-1.5 rounded-md text-left font-sans text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-          hasDetail ? 'cursor-pointer' : 'cursor-default'
+          hasDetail ? 'cursor-pointer transition-colors hover:bg-accent/20' : 'cursor-default'
         )}
         aria-expanded={hasDetail ? expanded : undefined}
       >
@@ -126,7 +123,7 @@ export function NativeChatToolLine({
             mcpIdentity={block.mcpIdentity}
             rowWord={name}
             input={block.input}
-            className={failed ? 'text-destructive/70' : 'text-chat-foreground-faint'}
+            className={cn('text-chat-foreground-faint', failed && 'text-destructive')}
           />
         ) : (
           /* Translated result labels identify no tool category; reserve an empty slot for alignment. */
@@ -156,10 +153,13 @@ export function NativeChatToolLine({
             <NativeChatToolFileTarget
               path={label.filePath}
               label={label.target}
-              className={TARGET_CLASS}
+              className={cn(TARGET_CLASS, 'font-mono text-xs')}
             />
           ) : (label?.target ?? resultPreview) ? (
-            <span className={TARGET_CLASS} title={label?.title ?? resultPreview}>
+            <span
+              className={cn(TARGET_CLASS, label?.command && 'font-mono text-chat-code')}
+              title={label?.title ?? resultPreview}
+            >
               {label?.target ?? resultPreview}
             </span>
           ) : null}

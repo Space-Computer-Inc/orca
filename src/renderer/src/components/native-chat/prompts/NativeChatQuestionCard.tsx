@@ -305,7 +305,7 @@ export function NativeChatQuestionCard({
           className={cn(
             'flex min-h-0 flex-col',
             joinedAbove !== null &&
-              'rounded-xl shadow-sm [&_[data-native-chat-joined-card]]:border-primary/28'
+              'rounded-md shadow-xs [&_[data-native-chat-joined-card]]:border-question-card-border'
           )}
         >
           {joinedAbove}
@@ -313,8 +313,8 @@ export function NativeChatQuestionCard({
             ref={surfaceRef}
             data-native-chat-dock-clip
             className={cn(
-              'native-chat-question-card-surface scrollbar-sleek relative z-[1] flex min-h-0 flex-col overflow-y-auto rounded-xl border border-primary/28 bg-chat-canvas bg-[linear-gradient(var(--chat-composer-surface),var(--chat-composer-surface))]',
-              joinedAbove !== null ? 'rounded-t-none' : 'shadow-sm',
+              'native-chat-question-card-surface scrollbar-sleek relative z-[1] flex min-h-0 flex-col overflow-y-auto rounded-md border border-question-card-border bg-chat-canvas bg-[linear-gradient(var(--chat-composer-surface),var(--chat-composer-surface))]',
+              joinedAbove !== null ? 'rounded-t-none' : 'shadow-xs',
               look?.surfaceClassName
             )}
           >

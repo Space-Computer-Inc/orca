@@ -20,7 +20,7 @@ function SectionMetricsBadge({ count }: { count: number }): React.JSX.Element {
 
   return (
     <span
-      className="inline-flex h-4 shrink-0 overflow-hidden rounded-full border border-worktree-sidebar-border bg-worktree-sidebar-accent text-[9px] font-medium leading-none text-muted-foreground/90"
+      className="inline-flex h-4 shrink-0 items-center rounded-full bg-worktree-sidebar-foreground/8 text-3xs font-medium leading-none text-worktree-sidebar-foreground/75 tabular-nums"
       aria-label={totalLabel}
     >
       <Tooltip>
@@ -106,20 +106,19 @@ export function HostSectionHeader({
   const detail = getHostHeaderDetail(row, t)
   return (
     <div className="px-2 pt-1">
-      {/* Why: outlined card + server glyph marks hosts as machines, not mere groups. */}
       <div
         role="button"
         tabIndex={0}
         data-host-header-drag-id={row.hostId}
         aria-expanded={!row.collapsed}
         className={cn(
-          'group/host-header flex h-8 w-full cursor-pointer items-center gap-2 rounded-md border px-2 text-left transition-all',
+          'group/host-header flex h-8 w-full cursor-pointer items-center gap-1.5 rounded-md border px-1.5 text-left transition-colors duration-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-worktree-sidebar-ring',
           onDragPointerDown && 'cursor-grab active:cursor-grabbing select-none',
           isBlocked
             ? 'border-destructive/40 bg-destructive/10'
             : isDisconnected || isSuspended
-              ? 'border-worktree-sidebar-border/70 bg-worktree-sidebar-accent/35 text-muted-foreground'
-              : 'border-worktree-sidebar-border bg-worktree-sidebar-accent/70',
+              ? 'border-transparent text-muted-foreground hover:bg-worktree-sidebar-foreground/5'
+              : 'border-transparent bg-worktree-sidebar-foreground/4 hover:bg-worktree-sidebar-foreground/8',
           dragging && 'pointer-events-none opacity-0'
         )}
         onPointerDown={onDragPointerDown}
@@ -131,6 +130,13 @@ export function HostSectionHeader({
           }
         }}
       >
+        <ChevronDown
+          aria-hidden
+          className={cn(
+            'size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none',
+            row.collapsed && '-rotate-90'
+          )}
+        />
         {row.vmState ? (
           <VmHostIcon state={row.vmState} muted={isSuspended} />
         ) : isDisconnected ? (
@@ -143,8 +149,10 @@ export function HostSectionHeader({
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
           <span
             className={cn(
-              'min-w-0 truncate text-[12px] font-semibold leading-4',
-              isDisconnected || isSuspended ? 'text-muted-foreground' : 'text-foreground'
+              'min-w-0 truncate text-xs font-semibold leading-4',
+              isDisconnected || isSuspended
+                ? 'text-muted-foreground'
+                : 'text-worktree-sidebar-foreground'
             )}
           >
             {translateHostDisplayLabel(row)}
@@ -152,19 +160,14 @@ export function HostSectionHeader({
           {detail ? (
             <span
               className={cn(
-                'shrink-0 truncate text-[10px] leading-3.5',
-                detail.isWarning ? 'text-destructive' : 'text-muted-foreground/70'
+                'min-w-0 truncate text-3xs leading-3.5',
+                detail.isWarning ? 'text-destructive' : 'text-muted-foreground'
               )}
             >
               {detail.text}
             </span>
           ) : null}
           <SectionMetricsBadge count={row.count} />
-        </div>
-        <div className="flex size-4 shrink-0 items-center justify-center text-muted-foreground/60 can-hover:opacity-0 transition-opacity group-hover/host-header:opacity-100">
-          <ChevronDown
-            className={cn('size-3.5 transition-transform', row.collapsed && '-rotate-90')}
-          />
         </div>
         {/* Why: menu and dialog portals still bubble React events here; keep them from toggling or dragging the row. */}
         <span

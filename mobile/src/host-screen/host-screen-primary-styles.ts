@@ -6,7 +6,7 @@ export const hostScreenPrimaryStylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: colors.bgBase
   },
   topChromeSafeArea: {
-    backgroundColor: colors.bgBase
+    backgroundColor: colors.chrome
   },
   hostPlatformText: {
     marginLeft: 16,

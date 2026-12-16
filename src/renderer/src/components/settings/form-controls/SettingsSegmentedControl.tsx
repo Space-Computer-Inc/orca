@@ -88,8 +88,7 @@ export function SettingsSegmentedControl<T extends string | number>({
       aria-labelledby={ariaLabelledBy}
       aria-describedby={ariaDescribedBy}
       className={cn(
-        'inline-flex items-center rounded-md border border-border bg-background/50 p-0.5',
-        size === 'icon' && 'gap-0.5',
+        'inline-flex items-center gap-0.5 rounded-md border border-border bg-background p-0.5 align-middle',
         equalWidth && 'w-full',
         wrap && 'max-w-full flex-wrap'
       )}
@@ -132,12 +131,12 @@ export function SettingsSegmentedControl<T extends string | number>({
               }
             }}
             className={cn(
-              'rounded-sm text-center outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50',
+              'rounded-sm text-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
               size === 'icon'
-                ? 'grid h-[26px] w-7 place-items-center'
+                ? 'grid h-6 w-7 place-items-center'
                 : size === 'sm'
-                  ? 'px-2.5 py-0.5 text-xs'
-                  : 'px-3 py-1 text-sm',
+                  ? 'min-h-5.5 px-2.5 py-0.5 text-xs'
+                  : 'min-h-6 px-2.5 py-0.5 text-[13px] leading-5',
               equalWidth && 'min-w-0 flex-1 wrap-anywhere',
               wrap && size !== 'icon' && 'grow [overflow-wrap:anywhere]',
               active && opt.disabled && 'cursor-not-allowed',
@@ -145,7 +144,7 @@ export function SettingsSegmentedControl<T extends string | number>({
                 ? 'bg-accent font-medium text-accent-foreground'
                 : opt.disabled
                   ? 'cursor-not-allowed text-muted-foreground/50'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'
             )}
           >
             {opt.label}

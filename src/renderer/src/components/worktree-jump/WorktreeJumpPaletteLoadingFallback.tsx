@@ -3,6 +3,8 @@ import * as DialogPrimitive from 'radix-ui/dialog'
 import { Search } from 'lucide-react'
 import { nonLatinCmdkVimLetter } from '@/components/ui/command-vim-keys'
 import { DialogOverlay } from '@/components/ui/dialog'
+import { commandInputVariants } from '@/components/ui/command-list-variants'
+import { cn } from '@/lib/class-names'
 import { usePortalContainer } from '@/components/ui/portal-container-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { handleImeOverlayEscape } from '@/lib/text-input/ime/ime-overlay-escape'
@@ -171,7 +173,7 @@ export function WorktreeJumpPaletteLoadingFallback(): React.JSX.Element {
         <DialogPrimitive.Content
           data-slot="command-dialog-content"
           // Match CommandDialog's palette geometry and shadow so swapping in the resolved chunk does not jump.
-          className="@container/palette fixed top-[min(10%,4rem)] left-[50%] z-50 w-[900px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] translate-x-[-50%] overflow-hidden rounded-xl border border-floating-border/70 bg-dialog-surface text-foreground shadow-[0_26px_84px_rgba(0,0,0,0.32)] outline-none dark:shadow-[0_24px_72px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-100"
+          className="@container/palette fixed top-[min(10%,4rem)] left-[50%] z-50 w-[740px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] translate-x-[-50%] overflow-hidden rounded-xl border border-floating-border bg-dialog-surface text-foreground shadow-floating outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-100"
           onEscapeKeyDown={(event) => handleImeOverlayEscape(event)}
           onOpenAutoFocus={(event) => {
             event.preventDefault()
@@ -193,8 +195,8 @@ export function WorktreeJumpPaletteLoadingFallback(): React.JSX.Element {
           <DialogPrimitive.Description className="sr-only">
             {placeholder}
           </DialogPrimitive.Description>
-          <div className="mx-3 mt-3 flex items-center rounded-lg border border-border/55 bg-muted/28 px-3 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-            <Search className="mr-3 size-4 shrink-0 text-muted-foreground/60" />
+          <div className={cn(commandInputVariants({ variant: 'palette' }), 'mx-3 mt-3')}>
+            <Search className="mr-2.5 size-4 shrink-0 text-muted-foreground" />
             <input
               ref={inputRef}
               value={query}
@@ -214,10 +216,9 @@ export function WorktreeJumpPaletteLoadingFallback(): React.JSX.Element {
               }}
               placeholder={placeholder}
               aria-label={placeholder}
-              className="flex h-12 min-w-0 flex-1 rounded-md bg-transparent py-3 text-sm text-ellipsis outline-none placeholder:text-muted-foreground"
+              className="flex h-10 min-w-0 flex-1 rounded-md bg-transparent py-3 text-sm text-ellipsis outline-none placeholder:text-muted-foreground"
             />
           </div>
-          <div className="mt-2 h-6 shrink-0" aria-hidden="true" />
           <div
             aria-busy="true"
             className="h-[min(406px,600px,calc(100vh-14rem))] overflow-hidden px-2.5 pb-2.5 pt-2"

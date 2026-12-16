@@ -45,14 +45,13 @@ function AddProjectButton({
       onOpenEntryRequest={handleOpenEntryRequest}
     >
       <Button
-        variant="ghost"
+        variant="ghost-muted-disclosure"
         size="icon-xs"
         type="button"
-        className="text-muted-foreground"
         aria-label={label}
         data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
       >
-        <FolderPlus className="size-3.5" strokeWidth={2.25} />
+        <FolderPlus className="size-3.5" />
       </Button>
     </AddProjectMenu>
   )
@@ -87,16 +86,15 @@ function NewWorkspaceButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          variant="ghost"
+          variant="ghost-muted"
           size="icon-xs"
           type="button"
-          className="text-muted-foreground"
           aria-label={label}
           data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
           data-contextual-tour-target="workspace-create-control"
           onClick={handleCreateWorkspace}
         >
-          <Plus className="size-3.5" strokeWidth={2.25} />
+          <Plus className="size-4" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>

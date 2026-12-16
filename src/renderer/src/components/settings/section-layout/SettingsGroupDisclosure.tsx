@@ -54,51 +54,37 @@ export function SettingsGroupDisclosure({
         // Unsaved edits must remain reachable.
         disabled={forceOpen}
         className={cn(
-          'flex min-h-11 w-full items-center gap-2 text-left text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 disabled:cursor-default',
-          summary ? 'py-[9px]' : 'font-semibold'
+          'group flex min-h-11 w-full items-start gap-1.5 rounded-md text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-default',
+          summary ? 'py-[9px]' : 'py-3'
         )}
       >
-        {summary ? (
-          <span className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-1.5">
-              <span>{label}</span>
-              <ChevronRight
-                aria-hidden="true"
-                className={cn(
-                  'size-3.5 shrink-0 text-muted-foreground transition-transform',
-                  expanded && 'rotate-90'
-                )}
-              />
-            </span>
-            <span className="mt-0.5 block text-settings-detail text-muted-foreground">
-              {summary}
-            </span>
+        <ChevronRight
+          aria-hidden
+          className={cn(
+            'mt-0.75 size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform',
+            expanded && 'rotate-90'
+          )}
+        />
+        <span
+          className={cn(
+            'flex min-w-0 flex-1 gap-x-2 gap-y-0.5 wrap-anywhere',
+            summary ? 'flex-col' : 'flex-wrap items-baseline'
+          )}
+        >
+          <span className="font-medium">
+            {label ??
+              t('auto.components.settings.AppearanceAdvancedDisclosure.advanced', 'Advanced')}
           </span>
-        ) : (
-          // A description too long for the line wraps under the label instead of being cut off.
-          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5 py-1.5">
-            <span className="inline-flex items-center gap-1.5">
-              <span>
-                {label ??
-                  t('auto.components.settings.AppearanceAdvancedDisclosure.advanced', 'Advanced')}
-              </span>
-              <ChevronRight
-                aria-hidden="true"
-                className={cn(
-                  'size-3.5 shrink-0 text-muted-foreground transition-transform',
-                  expanded && 'rotate-90'
-                )}
-              />
+          {summary || description ? (
+            <span className="text-settings-detail text-muted-foreground">
+              {summary || description}
             </span>
-            {description ? (
-              <span className="text-xs font-normal text-muted-foreground">{description}</span>
-            ) : null}
-          </span>
-        )}
+          ) : null}
+        </span>
       </button>
       {/* Stays mounted while collapsed so a settings jump can find and reveal its rows. */}
       <Collapse open={expanded} keepMounted>
-        <div className={flush ? undefined : SETTINGS_GROUP_NESTED_INSET_CLASS}>{children}</div>
+        <div className={cn(!flush && SETTINGS_GROUP_NESTED_INSET_CLASS)}>{children}</div>
       </Collapse>
     </div>
   )

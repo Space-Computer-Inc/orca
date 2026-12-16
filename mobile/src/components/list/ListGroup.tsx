@@ -95,11 +95,9 @@ type SectionHeaderProps = {
   first?: boolean
   /** Cut a long title in the middle, for a path whose end is the part that differs. */
   clipMiddle?: boolean
-  /** Enlarged 16 pt Semibold primary heading used for Bot Items groups. */
   variant?: 'default' | 'prominent'
 }
 
-/** A section's label above a ListGroup: 13 pt by default, or 16 pt Semibold with variant="prominent". */
 export function SectionHeader({
   title,
   count,
@@ -153,7 +151,6 @@ export function SectionHeader({
     )
   }
   const open = expanded === true
-  // Toggle, action and chevron are siblings so a screen reader reaches the action; each fills the 44 pt band.
   const band = [s.band, prominent && s.lgBand, first && s.first]
   return (
     <View style={[s.header, s.row]}>
@@ -175,7 +172,7 @@ export function SectionHeader({
         style={({ pressed }) => [...band, pressed && s.pressed]}
       >
         <DisclosureChevron expanded={open} collapsedDeg={-90} expandedDeg={0}>
-          <ChevronDown size={15} color={colors.textMuted} strokeWidth={2.2} />
+          <ChevronDown size={15} color={colors.textMuted} />
         </DisclosureChevron>
       </Pressable>
     </View>

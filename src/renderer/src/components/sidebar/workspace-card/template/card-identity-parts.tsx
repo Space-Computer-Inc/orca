@@ -74,13 +74,18 @@ function CardTitle({
   const isWindowMarker = Boolean(card.windowMarkerOwnerKey || card.windowMarkerLabel)
   // Bold and the unread dot are one signal: any unread the card speaks for, its own or a hidden one.
   const rolledUpUnread = useWorktreeCardRolledUpUnread()
+  const unread = !isWindowMarker && (card.showUnreadEmphasis || rolledUpUnread)
   return (
     <WorktreeTitleInlineRename
       displayName={card.visibleCardTitle}
       disabled={card.isDeleting || affiliateListMode}
-      showUnreadEmphasis={!isWindowMarker && (card.showUnreadEmphasis || rolledUpUnread)}
+      showUnreadEmphasis={unread}
       dimReadTitle={!isWindowMarker && props.dimWhenRead === true && !card.isActiveSurface}
-      className="text-[13px] leading-5"
+      className={cn(
+        'rounded-sm text-[13px] leading-5 focus-visible:ring-inset',
+        !unread &&
+          'group-data-[worktree-card-active=primary]/workspace:font-medium group-data-[worktree-card-active=primary]/workspace:text-foreground'
+      )}
       editingClassName="flex-1"
       titleWrapper={props.tooltip === false ? withoutTitleTooltip : undefined}
       onEditingChange={affiliateListMode ? undefined : card.setTitleRenaming}

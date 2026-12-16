@@ -202,13 +202,15 @@ export function SettingsSidebar({
     repoSections.length,
     projectTree.length
   ])
-  const navItemClassName = (isActive: boolean): string =>
-    cn(
-      'flex w-full items-center gap-2 min-h-8 rounded-md px-3 py-1 text-left text-[13px] leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring',
+  function navItemClassName(isActive: boolean): string {
+    return cn(
+      'flex min-h-7.5 w-full items-center gap-2 rounded-md px-3 py-1 text-left text-[13px] leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
       isActive
         ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground'
-        : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent/70 hover:text-worktree-sidebar-foreground'
+        : 'text-worktree-sidebar-foreground/85 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
     )
+  }
+  const groupTitleClassName = 'px-3 text-xs font-medium text-worktree-sidebar-foreground/65'
   const installStatusLabel = (status: VisibleInstallStatus): string => {
     switch (status) {
       case 'update-available':
@@ -221,7 +223,7 @@ export function SettingsSidebar({
     }
   }
   const installStatusClassName =
-    'ml-auto shrink-0 rounded-full border border-status-warning-border bg-status-warning-background px-1.5 py-0.5 text-3xs font-medium leading-none text-status-warning-foreground'
+    'ml-auto max-w-1/2 rounded-sm bg-status-warning-background px-1.5 py-0.5 text-2xs font-medium leading-tight wrap-anywhere text-status-warning-foreground'
 
   return (
     <aside
@@ -229,7 +231,7 @@ export function SettingsSidebar({
       aria-label={t('settings.breadcrumb.settings', 'Settings')}
       className={cn(
         '@container relative flex min-h-0 shrink-0 flex-col bg-worktree-sidebar',
-        inSheet ? 'w-full flex-1' : 'w-64 border-r border-worktree-sidebar-border'
+        inSheet ? 'w-full flex-1' : 'w-60 border-r border-worktree-sidebar-border'
       )}
       style={leftSidebarStyle}
     >
@@ -242,7 +244,7 @@ export function SettingsSidebar({
           className="h-8 w-full justify-start"
         >
           <ArrowLeft className="size-4 shrink-0" />
-          <span className="truncate">
+          <span className="truncate text-[13px]">
             {t('auto.components.settings.SettingsSidebar.60f8a673a7', 'Back to app')}
           </span>
         </Button>
@@ -294,16 +296,14 @@ export function SettingsSidebar({
         <div
           ref={navScrollRef}
           className={cn(
-            'min-h-0 flex-1 overflow-y-auto scrollbar-sleek pt-3 pb-4',
+            'min-h-0 flex-1 scroll-py-2 overflow-y-auto scrollbar-sleek pt-2 pb-4',
             inSheet && 'scrollbar-sleek-persistent'
           )}
         >
-          <div className="space-y-5 ps-3 pe-[max(0px,calc(0.75rem_-_100cqi_+_100%))]">
+          <div className="space-y-4 ps-3 pe-[max(0px,calc(0.75rem_-_100cqi_+_100%))]">
             {generalGroups.map((group) => (
               <div key={group.id} className="space-y-1">
-                <p className="px-3 text-xs font-medium text-worktree-sidebar-foreground/65">
-                  {group.title}
-                </p>
+                <p className={groupTitleClassName}>{group.title}</p>
                 <div>
                   {group.sections
                     .filter((section) => section.id !== 'setup-guide')
@@ -322,10 +322,7 @@ export function SettingsSidebar({
                           className={navItemClassName(isActive)}
                         >
                           {section.bot ? (
-                            <BotAvatar
-                              bot={section.bot}
-                              className="size-4 rounded-[4px] text-3xs"
-                            />
+                            <BotAvatar bot={section.bot} className="size-4 rounded-sm text-3xs" />
                           ) : (
                             <Icon
                               className={cn(
@@ -343,7 +340,7 @@ export function SettingsSidebar({
                               {installStatusLabel(section.installStatus)}
                             </span>
                           ) : section.badge ? (
-                            <span className="ml-auto shrink-0 rounded-md bg-worktree-sidebar-foreground/5 px-1.5 text-3xs font-medium leading-4 text-worktree-sidebar-foreground/70">
+                            <span className="ml-auto max-w-1/2 rounded-sm bg-worktree-sidebar-foreground/5 px-1.5 text-2xs font-medium leading-4 wrap-anywhere text-worktree-sidebar-foreground/75">
                               {section.badge}
                             </span>
                           ) : null}
@@ -355,7 +352,7 @@ export function SettingsSidebar({
             ))}
 
             <div className="space-y-1">
-              <p className="px-3 text-xs font-medium text-worktree-sidebar-foreground/65">
+              <p className={groupTitleClassName}>
                 {t('auto.components.settings.SettingsSidebar.5c9669ff9c', 'Projects')}
               </p>
 

@@ -64,13 +64,14 @@ export function NativeChatCodeBlock({
     <div
       dir="ltr"
       data-native-chat-code-block={code ? '' : undefined}
-      className="group/code relative my-3 min-w-0 max-w-full overflow-hidden rounded-lg border border-chat-code-border bg-chat-code-surface"
+      className="group/code relative my-3 min-w-0 max-w-full overflow-hidden rounded-md border border-chat-code-border bg-chat-code-surface"
     >
       {language ? (
         <div
           className={cn(
-            'flex items-center justify-between px-3',
-            htmlDocument ? 'h-8.5 gap-2' : 'h-7.5'
+            'flex items-center justify-between gap-2 pr-1.5',
+            !previewing && 'border-b border-chat-code-border',
+            htmlDocument ? 'h-8.5 pl-3' : 'h-7.5 pl-3.5'
           )}
         >
           {htmlDocument ? (
@@ -84,9 +85,9 @@ export function NativeChatCodeBlock({
               data-code-language={language}
               // Chrome, not the message's words: Find counts what the message says.
               data-native-chat-find-skip
-              className="min-w-0 font-sans text-xs text-chat-foreground-faint"
+              className="min-w-0 truncate font-sans text-xs font-medium text-chat-foreground-faint"
             >
-              <span className="truncate">{getCodeFenceLanguageLabel(language)}</span>
+              {getCodeFenceLanguageLabel(language)}
             </span>
           )}
           {code ? <div className="flex shrink-0 items-center gap-0.5">{actions}</div> : null}
@@ -101,7 +102,7 @@ export function NativeChatCodeBlock({
           'scrollbar-sleek m-0 max-w-full font-mono text-chat-code text-chat-code-foreground',
           wrapped ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : 'overflow-x-auto',
           // Margin, not padding: overflowing text scrolls under padding, so only a margin keeps it out from under the actions.
-          htmlDocument ? 'px-3 pt-0.5 pb-3' : language ? 'px-3.5 pt-0.5 pb-3' : 'mr-17 p-3 pr-1.5'
+          htmlDocument ? 'px-3 py-1.75' : language ? 'px-3.5 py-1.75' : 'mr-17 p-3 pr-1.5'
         )}
       >
         {highlights && language ? (

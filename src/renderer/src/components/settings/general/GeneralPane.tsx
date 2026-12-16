@@ -150,7 +150,7 @@ function GeneralPaneView({
     title: t('auto.components.settings.Settings.7807c11c4d', 'General')
   })
   return (
-    <div className="space-y-10">
+    <div className="space-y-7">
       <GeneralRootSettings
         {...props}
         query={query}

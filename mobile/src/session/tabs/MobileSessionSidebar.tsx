@@ -244,7 +244,7 @@ export function MobileSessionSidebar({
               createDisabled && styles.pillDisabled
             ]}
           >
-            <Plus size={18} color={colors.onCreateActionFill} strokeWidth={2.4} />
+            <Plus size={18} color={colors.onCreateActionFill} />
             <Text style={styles.pillText}>{t('session.sheets.newTab', 'New tab')}</Text>
           </MotionView>
         )}
@@ -254,10 +254,10 @@ export function MobileSessionSidebar({
   )
 }
 
-const stylesSheet = themedStyleSheet((colors, scheme) => ({
+const stylesSheet = themedStyleSheet((colors) => ({
   panel: {
     flex: 1,
-    backgroundColor: scheme === 'dark' ? colors.bgPanel : colors.bgRaised
+    backgroundColor: colors.chrome
   },
   // Row fills run 8 pt in from the panel's left and 4 from its right, so marks sit 20 pt in.
   content: { paddingLeft: spacing.sm, paddingRight: spacing.xs },
@@ -273,7 +273,7 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
   headerScrolled: { borderBottomColor: colors.separator },
   titleText: { ...type.detailTitle, color: colors.textPrimary },
   placeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xsm, minWidth: 0 },
-  placeText: { fontSize: 13, lineHeight: 18, flexShrink: 1, color: colors.textMuted },
+  placeText: { ...type.footnote, flexShrink: 1, color: colors.textMuted },
   pillAnchor: { position: 'absolute', right: spacing.lg },
   // Home's create button, as a labelled pill: the app's one create colour.
   pill: {
@@ -281,15 +281,9 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    paddingLeft: spacing.lg,
-    paddingRight: spacing.lgx,
-    borderRadius: radii.pill,
-    backgroundColor: colors.createActionFill,
-    shadowColor: '#000',
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 6
+    paddingHorizontal: spacing.lg,
+    borderRadius: radii.control,
+    backgroundColor: colors.createActionFill
   },
   pillDisabled: { opacity: feedback.disabledOpacity },
   pillText: { ...type.button, color: colors.onCreateActionFill }

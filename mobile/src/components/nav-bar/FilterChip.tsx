@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { ChevronDown } from 'lucide-react-native'
-import { feedback, radii, spacing } from '../../theme/mobile-theme'
+import { feedback, radii, spacing, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 
@@ -21,7 +21,6 @@ type FilterChipProps = {
   variant?: 'filter' | 'answer' | 'quiet'
 }
 
-// A 32 pt pill inside a 44 pt touch box, for filters, scopes and menu triggers in a toolbar row.
 // Chips share a row's spare width when they fit; once the row scrolls they keep their own size.
 export function FilterChip({
   label,
@@ -61,14 +60,14 @@ export function FilterChip({
           variant === 'quiet' && styles.quiet
         ]}
       >
-        {Icon ? <Icon size={15} color={color} strokeWidth={2.2} /> : null}
+        {Icon ? <Icon size={15} color={color} /> : null}
         <Text
           style={[styles.label, variant !== 'filter' && styles.wrap, { color }]}
           numberOfLines={variant === 'filter' ? 1 : undefined}
         >
           {label}
         </Text>
-        {menu ? <ChevronDown size={14} color={colors.textMuted} strokeWidth={2.2} /> : null}
+        {menu ? <ChevronDown size={14} color={colors.textMuted} /> : null}
       </View>
     </Pressable>
   )
@@ -77,6 +76,7 @@ export function FilterChip({
 const stylesSheet = themedStyleSheet((colors) => ({
   touch: {
     flexGrow: 1,
+    minWidth: 44,
     minHeight: 44,
     justifyContent: 'center'
   },
@@ -91,16 +91,15 @@ const stylesSheet = themedStyleSheet((colors) => ({
     opacity: feedback.disabledOpacity
   },
   chip: {
-    height: 32,
+    minHeight: 32,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.xs,
     paddingHorizontal: spacing.md,
-    borderRadius: radii.pill,
+    borderRadius: radii.control,
     borderWidth: 1,
-    borderColor: 'transparent',
-    backgroundColor: colors.bgRaised
+    borderColor: 'transparent'
   },
   withIcon: {
     paddingLeft: spacing.sm
@@ -109,20 +108,13 @@ const stylesSheet = themedStyleSheet((colors) => ({
     paddingRight: spacing.sm
   },
   active: {
-    borderColor: colors.textSecondary
+    backgroundColor: colors.translucentFill
   },
-  // bgRaised would match a grouped row in dark.
   answer: {
-    height: 'auto',
-    minHeight: 32,
     paddingVertical: spacing.xsm,
-    // Half the one-line height: still a pill on one line, a rounded box once it wraps.
-    borderRadius: radii.surface,
     backgroundColor: colors.translucentFill
   },
   quiet: {
-    height: 'auto',
-    minHeight: 32,
     backgroundColor: 'transparent',
     paddingHorizontal: 0
   },
@@ -132,8 +124,5 @@ const stylesSheet = themedStyleSheet((colors) => ({
   wrap: {
     flexShrink: 1
   },
-  label: {
-    fontSize: 14,
-    fontWeight: '500'
-  }
+  label: type.buttonCompact
 }))

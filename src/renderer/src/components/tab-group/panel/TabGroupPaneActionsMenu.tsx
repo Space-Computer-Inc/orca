@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Ellipsis, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -149,18 +150,20 @@ export function TabGroupPaneActionsMenu({
         <DropdownMenu modal={false} open={open} onOpenChange={handleOpenChange}>
           <TooltipTrigger asChild>
             <DropdownMenuTrigger asChild>
-              <button
+              <Button
                 ref={triggerRef}
                 type="button"
+                variant="strip-icon"
+                size="icon-xs"
                 data-pane-actions-menu-trigger=""
                 aria-label={t('auto.components.tab.group.TabGroupPanel.9acaf92093', 'Pane Actions')}
                 onClick={(event) => {
                   event.stopPropagation()
                 }}
-                className="my-auto flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="my-auto"
               >
                 <Ellipsis className="size-4" />
-              </button>
+              </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
           <DropdownMenuContent

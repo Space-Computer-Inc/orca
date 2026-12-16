@@ -1,10 +1,10 @@
 import { ChevronDown } from 'lucide-react-native'
 import { useState, type ReactNode } from 'react'
-import { Pressable, StyleSheet } from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 import { NavBarSubtitleText } from '../../components/nav-bar/NavBar'
 import { StatusDot } from '../../components/feedback/StatusDot'
 import { PickerModal, type PickerOption } from '../../components/sheets/PickerModal'
-import { pressedStyle, spacing } from '../../theme/mobile-theme'
+import { pressedStyle, spacing, type } from '../../theme/mobile-theme'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import type { ConnectionState } from '../../transport/connection/connection-state'
 
@@ -50,32 +50,27 @@ export function useHomeTabComputer(props: {
   }
 }
 
-// Grows the 16 pt line into PageTitle's own room around it: the 3 pt gap above (never into the
-// title) and its 12 pt bottom padding, so the target is 31 pt without moving anything.
-const LINE_HIT_SLOP = { top: 3, bottom: spacing.md, left: spacing.sm, right: spacing.sm } as const
+const TITLE_HEIGHT = type.homeTabTitle.lineHeight + spacing.xxs
 
 /** The page title's line under a tab's name, as a computer page's status line: dot, name, and a chevron to choose. */
-export function MobileHomeTabComputerLine({ computer }: { computer: HomeTabComputer }) {
+export function MobileHomeTabComputerLine(props: { computer: HomeTabComputer }) {
   const colors = useMobileColors()
   const content = (
     <>
-      {computer.state ? <StatusDot state={computer.state} /> : null}
-      <NavBarSubtitleText>{computer.label}</NavBarSubtitleText>
-      {computer.choose ? (
-        <ChevronDown size={12} color={colors.textSecondary} strokeWidth={2.2} />
-      ) : null}
+      {props.computer.state ? <StatusDot state={props.computer.state} /> : null}
+      <NavBarSubtitleText>{props.computer.label}</NavBarSubtitleText>
+      {props.computer.choose ? <ChevronDown size={12} color={colors.textMuted} /> : null}
     </>
   )
-  if (!computer.choose) {
-    return content
+  if (!props.computer.choose) {
+    return <View style={styles.line}>{content}</View>
   }
   return (
     <Pressable
-      onPress={computer.choose}
-      hitSlop={LINE_HIT_SLOP}
+      onPress={props.computer.choose}
       accessibilityRole="button"
-      accessibilityLabel={computer.accessibilityLabel}
-      style={({ pressed }) => [styles.line, pressed && pressedStyle]}
+      accessibilityLabel={props.computer.accessibilityLabel}
+      style={({ pressed }) => [styles.line, styles.target, pressed && pressedStyle]}
     >
       {content}
     </Pressable>
@@ -83,6 +78,6 @@ export function MobileHomeTabComputerLine({ computer }: { computer: HomeTabCompu
 }
 
 const styles = StyleSheet.create({
-  // PageTitle's subtitle row: the same gap between dot, name and chevron.
-  line: { flexDirection: 'row', alignItems: 'center', gap: 5, minWidth: 0, flexShrink: 1 }
+  line: { flexDirection: 'row', alignItems: 'center', gap: spacing.xsm, minWidth: 0 },
+  target: { minHeight: 44, paddingTop: TITLE_HEIGHT, marginTop: -TITLE_HEIGHT }
 })

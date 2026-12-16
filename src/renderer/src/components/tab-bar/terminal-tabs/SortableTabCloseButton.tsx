@@ -1,7 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { keepFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
-import { INACTIVE_TAB_CLOSE_BUTTON_CLASSES } from '../strip/drop-indicator'
+import { getTabActionClasses } from '../strip/drop-indicator'
 import { TabCloseGlyph } from '../strip/TabCloseGlyph'
 
 export function SortableTabCloseButton({
@@ -18,13 +18,7 @@ export function SortableTabCloseButton({
   const t = useTranslate()
   return (
     <button
-      className={cn(
-        'relative z-10 flex items-center justify-center w-4 h-4 rounded-sm shrink-0',
-        // A pinned tab's pin stays visible at rest, active or not.
-        isActive || isPinned
-          ? 'text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:text-foreground focus-visible:bg-muted'
-          : INACTIVE_TAB_CLOSE_BUTTON_CLASSES
-      )}
+      className={cn(getTabActionClasses(isActive || isPinned), 'relative z-10')}
       // Why: stable accessible name lets E2E drive the real close path instead of calling the store.
       aria-label={t('auto.components.tab.bar.SortableTab.6df69d9388', 'Close tab {{value0}}', {
         value0: tabTitle

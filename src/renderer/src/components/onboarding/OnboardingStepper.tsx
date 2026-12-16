@@ -16,27 +16,21 @@ type OnboardingStepperProps = {
 }
 
 /** The onboarding progress bars; each one jumps to its step. */
-export function OnboardingStepper({
-  progressSteps,
-  stepIndex,
-  progressStepIndex,
-  bare,
-  onJump
-}: OnboardingStepperProps): React.JSX.Element {
+export function OnboardingStepper(props: OnboardingStepperProps): React.JSX.Element {
   const t = useTranslate()
   // Controlled, so a bare bar's tooltip never opens and never points aria-describedby at missing content.
   const [openStepId, setOpenStepId] = useState<string | null>(null)
   return (
     <>
-      {progressSteps.map(({ step, index: realStepIndex }, progressIdx) => {
-        const isActive = realStepIndex === stepIndex
-        const isDone = realStepIndex < stepIndex
+      {props.progressSteps.map(({ step, index: realStepIndex }, progressIdx) => {
+        const isActive = realStepIndex === props.stepIndex
+        const isDone = realStepIndex < props.stepIndex
         const stepTooltipLabel = stepTooltipLabels[step.id].value
         // One shape on every page: swapping in a bare button would remount the focused bar.
         return (
           <Tooltip
             key={step.id}
-            open={!bare && openStepId === step.id}
+            open={!props.bare && openStepId === step.id}
             onOpenChange={(open) =>
               setOpenStepId((current) => (open ? step.id : current === step.id ? null : current))
             }
@@ -44,37 +38,40 @@ export function OnboardingStepper({
             <TooltipTrigger asChild>
               <button
                 type="button"
-                className={cn(
-                  // Expand the invisible hit area while keeping the stepper bars 4px tall.
-                  'relative h-1 rounded-full outline-none transition-all duration-300 before:absolute before:-inset-y-2 before:-inset-x-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card',
-                  isActive
-                    ? 'w-10 bg-foreground'
-                    : isDone
-                      ? 'w-6 bg-muted-foreground/70 hover:bg-foreground/80'
-                      : 'w-6 bg-muted-foreground/25 hover:bg-muted-foreground/45'
-                )}
+                className="group flex h-6 w-7 min-w-0 items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={t(
                   'auto.components.onboarding.OnboardingFlow.adaa0aa627',
                   'Go to onboarding step {{value0}}: {{value1}}',
                   { value0: progressIdx + 1, value1: stepTooltipLabel }
                 )}
                 aria-current={isActive ? 'step' : undefined}
-                onClick={() => onJump(realStepIndex)}
-              />
+                onClick={() => props.onJump(realStepIndex)}
+              >
+                <span
+                  className={cn(
+                    'h-1 w-full rounded-full transition-colors',
+                    isActive
+                      ? 'bg-foreground'
+                      : isDone
+                        ? 'bg-muted-foreground/70 group-hover:bg-foreground/80'
+                        : 'bg-muted-foreground/25 group-hover:bg-muted-foreground/50'
+                  )}
+                />
+              </button>
             </TooltipTrigger>
-            {bare ? null : (
-              <TooltipContent side="top" sideOffset={8} style={{ zIndex: 110 }}>
+            {props.bare ? null : (
+              <TooltipContent side="top" sideOffset={4} style={{ zIndex: 110 }}>
                 {stepTooltipLabel}
               </TooltipContent>
             )}
           </Tooltip>
         )
       })}
-      {!bare && (
-        <span className="ml-3 text-xs font-medium text-muted-foreground">
+      {!props.bare && (
+        <span className="ml-1.5 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {t('auto.components.onboarding.OnboardingFlow.stepOfTotal', '{{current}} of {{total}}', {
-            current: progressStepIndex + 1,
-            total: progressSteps.length
+            current: props.progressStepIndex + 1,
+            total: props.progressSteps.length
           })}
         </span>
       )}

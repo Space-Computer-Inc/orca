@@ -13,7 +13,7 @@ import { radii, spacing } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { TextField } from '../composer-input/TextField'
-import { composerInputStylesSheet } from '../composer-input/composer-input-styles'
+import { composerInputStylesSheet, FIELD_MIN_HEIGHT } from '../composer-input/composer-input-styles'
 import { runAfterInteractions } from '../../platform/after-interactions'
 
 // Delay focus until opening chrome settles; native autoFocus alone often shows caret without iOS/Android keyboard.
@@ -114,9 +114,8 @@ export function MobileSearchField({
             }
             style={({ pressed }) => [styles.clearButton, pressed && styles.clearButtonPressed]}
           >
-            {/* Use chip and large hit target: bare 14px X looked decorative and was hard to tap. */}
             <View style={styles.clearChip}>
-              <X size={12} color={colors.surfaceBright} strokeWidth={2.6} />
+              <X size={12} color={colors.bgBase} />
             </View>
           </Pressable>
         ) : undefined
@@ -143,10 +142,10 @@ export function MobileSearchField({
 
 const stylesSheet = themedStyleSheet((colors) => ({
   clearButton: {
-    // Pull the 36pt target into the field's end padding so the chip sits near the edge.
-    marginRight: -spacing.sm,
-    minWidth: 36,
-    minHeight: 36,
+    marginRight: -spacing.md,
+    marginVertical: -1,
+    minWidth: FIELD_MIN_HEIGHT,
+    minHeight: FIELD_MIN_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -154,8 +153,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
     opacity: 0.7
   },
   clearChip: {
-    width: 24,
-    height: 24,
+    width: 18,
+    height: 18,
     borderRadius: radii.pill,
     alignItems: 'center',
     justifyContent: 'center',

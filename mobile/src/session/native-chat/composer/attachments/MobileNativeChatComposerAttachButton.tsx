@@ -75,12 +75,17 @@ export function MobileNativeChatComposerAttachButton({
   return (
     <>
       <Pressable
+        accessibilityRole="button"
         accessibilityLabel={
           sheet
             ? t('chat.composer.addToMessage', 'Add to message')
             : t('chat.composer.attachImage', 'Attach image')
         }
-        style={({ pressed }) => [inputStyles.controlButton, pressed && inputStyles.pressed]}
+        style={({ pressed }) => [
+          inputStyles.ghostButton,
+          pressed && inputStyles.pressed,
+          disabled && !isAttaching && inputStyles.disabled
+        ]}
         onPress={attachPress}
         disabled={isAttaching || disabled}
         hitSlop={COMPOSER_CONTROL_HIT_SLOP}
@@ -88,7 +93,7 @@ export function MobileNativeChatComposerAttachButton({
         {isAttaching ? (
           <ActivityIndicator size="small" color={colors.textSecondary} />
         ) : (
-          <Plus size={19} color={colors.textPrimary} strokeWidth={2} />
+          <Plus size={19} color={colors.textSecondary} />
         )}
       </Pressable>
       {sheet ? (

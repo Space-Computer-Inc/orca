@@ -46,6 +46,7 @@ function featuredRank(id: TuiAgent): number {
 }
 
 type AgentStepProps = {
+  wizard?: boolean
   /** Omitted: a plain default-agent picker without Chat UI labels. */
   agentSurface?: AgentSurface
   onAgentSurfaceChange?: (surface: AgentSurface) => void
@@ -67,6 +68,7 @@ const agentGridClass =
   'grid gap-2.5 @min-[290px]/agent-grid:grid-cols-2 @min-[520px]/agent-grid:grid-cols-3'
 
 export function AgentStep({
+  wizard,
   agentSurface,
   onAgentSurfaceChange,
   agentSurfaceSwitchable = false,
@@ -194,20 +196,53 @@ export function AgentStep({
         defaultValue_one: 'Show {{count}} more agent →'
       })
   const useTerminal = (): void => onAgentSurfaceChange?.('terminal')
-  const renderTile = (agent: AgentCatalogEntry, fromCollapsedSection: boolean) => (
-    <AgentPickerButton
-      key={agent.id}
-      agent={agent}
-      selected={selectedAgent === agent.id}
-      detail={
-        !noChatAgents && chatMode && !opensAsChat(agent.id) ? opensInTerminalDetail(t) : undefined
-      }
-      onClick={() => onSelect(agent.id, fromCollapsedSection)}
-    />
-  )
+  function renderGrid(agents: readonly AgentCatalogEntry[], fromCollapsedSection = false) {
+    return (
+      <div className={agentGridClass}>
+        {agents.map((agent) => (
+          <AgentPickerButton
+            key={agent.id}
+            wizard={wizard}
+            agent={agent}
+            selected={selectedAgent === agent.id}
+            detail={
+              !noChatAgents && chatMode && !opensAsChat(agent.id)
+                ? opensInTerminalDetail(t)
+                : undefined
+            }
+            onClick={() => onSelect(agent.id, fromCollapsedSection)}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  function renderOtherAgents(): React.JSX.Element {
+    return (
+      <div className="space-y-5">
+        {featuredHidden.length > 0 && renderGrid(featuredHidden, moreFolds)}
+        {fallbackRest.length > 0 && (
+          <div className="space-y-3">
+            {hasDetected && (
+              <AgentSectionHeader
+                label={t('components.onboarding.agentStep.notInstalled', 'Not installed')}
+                count={fallbackRest.length}
+              />
+            )}
+            {renderGrid(fallbackRest, moreFolds)}
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
-    <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
+    <div
+      className={cn(
+        'scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-y-auto',
+        wizard ? 'gap-4' : 'gap-5'
+      )}
+    >
       {/* Onboarding chose the surface one page earlier; repeating it read-only only adds noise. */}
       {agentSurface && agentSurfaceSwitchable && (
         <AgentSurfaceModeRow surface={agentSurface} onChange={onAgentSurfaceChange} />
@@ -233,8 +268,13 @@ export function AgentStep({
         <TerminalFitNotice agentLabel={selectedTerminalOnly.label} onUseTerminal={useTerminal} />
       )}
       {selectedEntry && (
-        <div className="flex shrink-0 items-center justify-between gap-3 rounded-lg border border-status-warning-border px-4 py-2.5 text-xs text-muted-foreground">
-          <span>
+        <div
+          className={cn(
+            'flex shrink-0 items-center justify-between gap-3 rounded-lg border border-status-warning-border px-4 py-2.5 text-xs text-muted-foreground',
+            wizard && 'flex-wrap'
+          )}
+        >
+          <span className={cn(wizard && 'min-w-0 grow basis-56')}>
             <Trans
               i18n={i18n}
               defaults={t(
@@ -263,7 +303,8 @@ export function AgentStep({
         ref={gridFades.ref}
         data-agent-grid-scroll
         className={cn(
-          '@container/agent-grid scrollbar-sleek space-y-5 overflow-y-auto pr-1',
+          '@container/agent-grid scrollbar-sleek overflow-y-auto pr-1',
+          wizard ? 'space-y-3 scroll-py-2' : 'space-y-5',
           // Floor keeps ~2 tile rows visible; the outer scroller absorbs short bodies.
           showSkeleton ? 'shrink-0' : 'min-h-[7.5rem]',
           gridFades.className
@@ -274,7 +315,10 @@ export function AgentStep({
             {[0, 1, 2].map((key) => (
               <div
                 key={key}
-                className="h-[54px] animate-pulse rounded-lg border border-border bg-muted/50"
+                className={cn(
+                  'animate-pulse rounded-lg border border-border',
+                  wizard ? 'h-12 bg-card motion-reduce:animate-none' : 'h-[54px] bg-muted/50'
+                )}
               />
             ))}
           </div>
@@ -288,9 +332,7 @@ export function AgentStep({
                       label={t('components.onboarding.agentStep.worksInChat', 'Works in Chat UI')}
                       count={chatSection.length}
                     />
-                    <div className={agentGridClass}>
-                      {chatSection.map((agent) => renderTile(agent, false))}
-                    </div>
+                    {renderGrid(chatSection)}
                   </div>
                 )}
                 {terminalSection.length > 0 && (
@@ -302,9 +344,7 @@ export function AgentStep({
                       )}
                       count={terminalSection.length}
                     />
-                    <div className={agentGridClass}>
-                      {terminalSection.map((agent) => renderTile(agent, false))}
-                    </div>
+                    {renderGrid(terminalSection)}
                   </div>
                 )}
               </>
@@ -324,64 +364,26 @@ export function AgentStep({
                       count={featuredShown.length}
                     />
                   )}
-                  <div className={agentGridClass}>
-                    {featuredShown.map((agent) => renderTile(agent, false))}
-                  </div>
+                  {renderGrid(featuredShown)}
                 </div>
               )
             )}
-            {moreCount > 0 && !moreFolds && (
-              <div className="space-y-5">
-                {featuredHidden.length > 0 && (
-                  <div className={agentGridClass}>
-                    {featuredHidden.map((agent) => renderTile(agent, false))}
-                  </div>
-                )}
-                {fallbackRest.length > 0 && (
-                  <div className="space-y-3">
-                    {hasDetected && (
-                      <AgentSectionHeader
-                        label={t('components.onboarding.agentStep.notInstalled', 'Not installed')}
-                        count={fallbackRest.length}
-                      />
-                    )}
-                    <div className={agentGridClass}>
-                      {fallbackRest.map((agent) => renderTile(agent, false))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+            {moreCount > 0 && !moreFolds && renderOtherAgents()}
             {moreFolds && (
               <Collapsible open={openState} onOpenChange={handleDisclosureOpenChange}>
-                <CollapsibleTrigger className="cursor-pointer text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:mb-3">
-                  {fallbackRestLabel}
+                <CollapsibleTrigger asChild>
+                  <button
+                    type="button"
+                    className={cn(
+                      'cursor-pointer text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:mb-3',
+                      wizard &&
+                        'min-h-6 rounded-sm focus-visible:ring-inset focus-visible:ring-ring'
+                    )}
+                  >
+                    {fallbackRestLabel}
+                  </button>
                 </CollapsibleTrigger>
-                <CollapsibleContent className="collapsible-height-content">
-                  <div className="space-y-5">
-                    {featuredHidden.length > 0 && (
-                      <div className={agentGridClass}>
-                        {featuredHidden.map((agent) => renderTile(agent, true))}
-                      </div>
-                    )}
-                    {fallbackRest.length > 0 && (
-                      <div className="space-y-3">
-                        {hasDetected && (
-                          <AgentSectionHeader
-                            label={t(
-                              'components.onboarding.agentStep.notInstalled',
-                              'Not installed'
-                            )}
-                            count={fallbackRest.length}
-                          />
-                        )}
-                        <div className={agentGridClass}>
-                          {fallbackRest.map((agent) => renderTile(agent, true))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </CollapsibleContent>
+                <CollapsibleContent animation="height">{renderOtherAgents()}</CollapsibleContent>
               </Collapsible>
             )}
           </>

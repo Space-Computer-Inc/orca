@@ -1,20 +1,12 @@
-import {
-  ArrowLeftRight,
-  ArrowUp,
-  Check,
-  FilePen,
-  MessagesSquare,
-  SquareTerminal,
-  type LucideIcon
-} from 'lucide-react'
+import { ArrowLeftRight, ArrowUp, FilePen, MessagesSquare, SquareTerminal } from 'lucide-react'
 import { Trans } from 'react-i18next'
 import { cn } from '@/lib/class-names'
-import { Badge } from '@/components/ui/badge'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { RadioGroup } from '@/components/ui/radio-group'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { nativeChatToolRowVerb } from '@/components/native-chat/tools/lines/native-chat-tool-line-label'
 import { DiffLineCounts } from '@/components/right-sidebar/source-control/listing/diff-line-counts'
+import { AgentSurfaceCard } from './AgentSurfaceCard'
 import type { AgentSurface } from './use-onboarding-flow-types'
 
 type AgentSurfaceStepProps = {
@@ -31,8 +23,9 @@ export function AgentSurfaceStep({
 }: AgentSurfaceStepProps) {
   const t = useTranslate()
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <RadioGroup
+        aria-label={t('components.onboarding.flow.stepTooltip.agentSurface', 'Chat or Terminal')}
         value={agentSurface}
         onValueChange={(value) => {
           if (value === 'chat' || value === 'terminal') {
@@ -41,7 +34,7 @@ export function AgentSurfaceStep({
         }}
         layout="cards"
       >
-        <SurfaceOption
+        <AgentSurfaceCard
           value="chat"
           icon={MessagesSquare}
           label={t('components.onboarding.agentSurface.chat.label', 'Chat UI')}
@@ -65,7 +58,7 @@ export function AgentSurfaceStep({
           preview={<ChatPreview />}
           selected={agentSurface === 'chat'}
         />
-        <SurfaceOption
+        <AgentSurfaceCard
           value="terminal"
           icon={SquareTerminal}
           label={t('components.onboarding.agentSurface.terminal.label', 'Terminal')}
@@ -77,7 +70,7 @@ export function AgentSurfaceStep({
           selected={agentSurface === 'terminal'}
         />
       </RadioGroup>
-      <p className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
+      <p className="flex items-center gap-2 text-settings-detail text-muted-foreground">
         <ArrowLeftRight className="size-3.5 shrink-0" />
         <span>
           <Trans
@@ -93,59 +86,6 @@ export function AgentSurfaceStep({
         </span>
       </p>
     </div>
-  )
-}
-
-function SurfaceOption({
-  value,
-  icon: Icon,
-  label,
-  badge,
-  description,
-  note,
-  warning,
-  preview,
-  selected
-}: {
-  value: AgentSurface
-  icon: LucideIcon
-  label: string
-  badge?: string
-  description: string
-  note?: string
-  warning?: string
-  preview: React.ReactNode
-  selected: boolean
-}) {
-  return (
-    <RadioGroupItem value={value} variant="media">
-      <div
-        aria-hidden
-        className="h-52 border-b border-border bg-muted/40 p-5 transition-colors group-data-[state=checked]:bg-muted/70"
-      >
-        <div className="size-full overflow-hidden rounded-lg border border-border shadow-lg">
-          {preview}
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col gap-1.5 px-5 pt-4 pb-5">
-        <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Icon className="size-4 text-muted-foreground" />
-          {label}
-          {badge ? <Badge variant="secondary">{badge}</Badge> : null}
-          <span
-            className={cn(
-              'ml-auto grid size-4 shrink-0 place-items-center rounded-full border transition-colors',
-              selected ? 'border-foreground bg-foreground text-background' : 'border-input'
-            )}
-          >
-            {selected ? <Check className="size-2.5" strokeWidth={3.5} /> : null}
-          </span>
-        </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
-        {note ? <p className="text-xs leading-relaxed text-muted-foreground/70">{note}</p> : null}
-        {warning ? <p className="text-xs text-status-warning-text">{warning}</p> : null}
-      </div>
-    </RadioGroupItem>
   )
 }
 

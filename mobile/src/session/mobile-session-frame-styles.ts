@@ -20,7 +20,7 @@ export const mobileSessionFrameStylesSheet = themedStyleSheet((colors) => ({
     minWidth: 0
   },
   sessionChrome: {
-    backgroundColor: colors.chatCanvas
+    backgroundColor: colors.chrome
   },
   contentFrame: {
     flex: 1,

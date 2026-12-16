@@ -20,8 +20,10 @@ import {
 } from '@/components/notifications/mac-notification-permission-card'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 
 type NotificationStepProps = {
+  wizard?: boolean
   settings: GlobalSettings | null
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void> | void
 }
@@ -29,6 +31,7 @@ type NotificationStepProps = {
 const CHOOSE_CUSTOM_SOUND_VALUE = 'choose-custom-file'
 
 export function NotificationStep({
+  wizard,
   settings,
   updateSettings
 }: NotificationStepProps): React.JSX.Element {
@@ -174,12 +177,23 @@ export function NotificationStep({
     <div ref={setSelectPortalHost} className="space-y-6">
       <MacNotificationPermissionCard state={macPermissionState} />
 
-      <section className="space-y-3">
-        <div className="space-y-1">
+      <section
+        className={cn(
+          wizard
+            ? 'flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card px-5 py-4 text-card-foreground'
+            : 'space-y-3'
+        )}
+      >
+        <div className={cn('space-y-1', wizard && 'min-w-0 grow basis-64')}>
           <h2 id={soundLabelId} className="text-sm font-semibold text-foreground">
             {t('auto.components.onboarding.NotificationStep.0af746e41f', 'Choose a sound')}
           </h2>
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
+          <p
+            className={cn(
+              'text-muted-foreground',
+              wizard ? 'text-settings-detail' : 'text-[13px] leading-relaxed'
+            )}
+          >
             {t(
               'auto.components.onboarding.NotificationStep.0fe570690c',
               'Pick the alert Orca plays after a desktop notification is delivered.'
@@ -187,7 +201,7 @@ export function NotificationStep({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={cn('flex flex-wrap items-center gap-2', wizard && 'min-w-0 max-w-full')}>
           <Select
             value={selectedSoundId}
             disabled={isPickingSound}
@@ -236,11 +250,15 @@ export function NotificationStep({
             type="button"
             variant="outline"
             size="sm"
-            className="gap-2"
             onClick={() => void handleSendTestNotification()}
           >
-            <BellRing className="size-3.5" />
-            {t('auto.components.onboarding.NotificationStep.3bede04483', 'Send test notification')}
+            <span className="inline-flex items-center gap-2">
+              <BellRing className="size-3.5" />
+              {t(
+                'auto.components.onboarding.NotificationStep.3bede04483',
+                'Send test notification'
+              )}
+            </span>
           </Button>
         </div>
       </section>

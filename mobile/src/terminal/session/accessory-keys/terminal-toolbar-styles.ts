@@ -66,7 +66,7 @@ export const terminalToolbarStylesSheet = themedStyleSheet((colors) => ({
   },
   smartKey: {
     height: COMPOSER_CONTROL_SIZE,
-    borderRadius: radii.pill,
+    borderRadius: radii.control,
     paddingHorizontal: spacing.sm
   },
   trailing: {
@@ -74,19 +74,17 @@ export const terminalToolbarStylesSheet = themedStyleSheet((colors) => ({
     alignItems: 'center',
     flexShrink: 0
   },
-  // Every item is a round composer control; a word grows it into a capsule.
   item: {
     height: COMPOSER_CONTROL_SIZE,
     minWidth: COMPOSER_CONTROL_SIZE,
     paddingHorizontal: spacing.xsm,
-    borderRadius: radii.pill,
+    borderRadius: radii.control,
     alignItems: 'center',
     justifyContent: 'center'
   },
   itemText: {
-    color: colors.textPrimary,
-    fontSize: 15,
-    fontFamily: typography.monoFamily
+    ...type.code,
+    color: colors.textPrimary
   },
   customItemText: {
     maxWidth: 120
@@ -134,8 +132,8 @@ export const terminalToolbarStylesSheet = themedStyleSheet((colors) => ({
     flex: 1,
     borderWidth: TOOLBAR_EDGE,
     borderColor: colors.composerBorder,
-    backgroundColor: colors.composerSurface,
-    borderRadius: radii.floating,
+    backgroundColor: colors.menuSurface,
+    borderRadius: radii.surface,
     overflow: 'hidden'
   },
   panelContent: {

@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import { cn } from '@/lib/class-names'
 import { menuSeparatorVariants } from './menu-item'
 
 export const commandGroupVariants = cva(
@@ -37,7 +38,7 @@ export const commandItemVariants = cva('', {
     shape: {
       default: '',
       'palette-row':
-        'group mx-0.5 flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left transition-[background-color,border-color,box-shadow] data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-foreground'
+        'group mx-0.5 flex cursor-pointer items-center gap-2.5 rounded-md border border-transparent px-3 py-2 text-left data-[selected=true]:bg-accent data-[selected=true]:text-foreground'
     },
     emphasis: { default: '', pinned: 'bg-muted/35' }
   },
@@ -48,13 +49,13 @@ export function getCommandDialogContentMotionClass(
   surface: 'default' | 'palette',
   skipOpenAnimation: boolean
 ): string {
-  const openFade = skipOpenAnimation
-    ? ''
-    : 'data-[state=open]:animate-in data-[state=open]:fade-in-0'
-  if (surface === 'palette') {
-    return `${openFade} rounded-xl border-floating-border/70 shadow-[0_26px_84px_rgba(0,0,0,0.32)]${skipOpenAnimation ? '' : ' data-[state=open]:duration-100'}`
+  if (skipOpenAnimation) {
+    return ''
   }
-  return `${openFade}${skipOpenAnimation ? '' : ' data-[state=open]:zoom-in-95'}`
+  return cn(
+    'data-[state=open]:animate-in data-[state=open]:fade-in-0',
+    surface === 'palette' && 'data-[state=open]:duration-100'
+  )
 }
 
 export const commandSeparatorVariants = cva('', {
@@ -73,8 +74,7 @@ export const commandInputVariants = cva('flex items-center bg-muted/30 px-3 py-1
       pill: 'h-9 rounded-md border border-transparent bg-muted/70 px-2.5 py-0 transition-[background-color,border-color] focus-within:border-border focus-within:bg-background',
       // 36px search over `picker` rows; px-2.5 puts the icon on the rows' check column.
       picker: 'h-9 border-b border-border px-2.5 py-0',
-      palette:
-        'rounded-lg border border-border/55 bg-muted/28 px-3 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+      palette: 'rounded-md border border-input bg-background px-3 py-0 focus-within:border-ring/70'
     }
   },
   defaultVariants: { variant: 'default' }
@@ -92,6 +92,8 @@ export const commandVariants = cva(
       },
       density: {
         default: '',
+        dialog:
+          '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input]]:h-10 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-2',
         // Why: matches DropdownMenuItem type so a searchable picker reads like its sibling menus.
         menu: '[&_[cmdk-item]]:py-[4px] [&_[cmdk-item]]:text-[12px]',
         // Why: the agent picker's compact list: inset pill search over rounded 32px model rows.

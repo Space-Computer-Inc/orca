@@ -1,10 +1,11 @@
 import { StyleSheet } from 'react-native'
-import { feedback, radii, spacing, typography } from '../../theme/mobile-theme'
+import { feedback, radii, spacing, type, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 import { WORKTREE_ROW_LAYOUT } from './worktree-list-row-layout'
 
 export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   worktreeRow: {
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'flex-start',
     paddingVertical: spacing.md,
@@ -23,9 +24,9 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   worktreeRowPressed: {
     backgroundColor: colors.bgRaised
   },
-  // The active row already wears bgPanel, so its press needs a wash that reads over it.
   worktreeRowActivePressed: {
-    backgroundColor: colors.translucentFill
+    backgroundColor: colors.bgRaised,
+    borderLeftColor: colors.textPrimary
   },
   // Match desktop focused-worktree card with raised fill and left accent.
   worktreeRowActive: {
@@ -44,7 +45,8 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     marginTop: 2
   },
   worktreeMain: {
-    flex: 1
+    flex: 1,
+    minWidth: 0
   },
   worktreeNameRow: {
     flexDirection: 'row',
@@ -52,13 +54,13 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.sm
   },
   worktreeName: {
-    fontSize: 14,
-    fontWeight: '600',
+    ...type.rowTitle,
+    fontWeight: '500',
     color: colors.textPrimary,
     flexShrink: 1
   },
   worktreeNameUnread: {
-    fontWeight: '700'
+    fontWeight: '600'
   },
   textReadOnly: {
     opacity: 0.5
@@ -73,7 +75,8 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     borderRadius: radii.pill
   },
   prNumber: {
-    fontSize: 10,
+    ...type.badge,
+    fontWeight: '500',
     color: colors.textSecondary
   },
   // Why: matches the desktop's compact repo chip, a small framed icon ahead of the title.
@@ -94,7 +97,8 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     borderRadius: radii.pill
   },
   folderBadgeText: {
-    fontSize: 10,
+    ...type.badge,
+    fontWeight: '500',
     color: colors.textSecondary
   },
   worktreeMetaRow: {
@@ -104,12 +108,12 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.xs
   },
   repoName: {
-    fontSize: 11,
+    ...type.meta,
     color: colors.textSecondary,
     maxWidth: 100
   },
   branchName: {
-    fontSize: 11,
+    ...type.meta,
     color: colors.textMuted,
     fontFamily: typography.monoFamily,
     // Why: path takes only leftover space so badges truncate last.
@@ -125,7 +129,8 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
     borderRadius: radii.pill
   },
   childBadgeText: {
-    fontSize: 10,
+    ...type.badge,
+    fontWeight: '500',
     color: colors.textMuted
   },
   // Why the cap is on the name, not the badge: a health word after a long name must stay readable.
@@ -160,7 +165,7 @@ export const worktreeListRowStylesSheet = themedStyleSheet((colors) => ({
   },
   terminalCount: {
     marginLeft: 'auto',
-    fontSize: typography.metaSize,
+    ...type.meta,
     color: colors.textMuted
   }
 }))

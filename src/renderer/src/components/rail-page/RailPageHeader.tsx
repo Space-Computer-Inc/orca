@@ -31,7 +31,7 @@ export function RailPageBand({
     <header
       data-rail-page-header=""
       className={cn(
-        'flex h-13 shrink-0 items-center gap-3 border-b border-border',
+        'flex h-13 shrink-0 items-center gap-3 border-b border-border bg-background',
         RAIL_PAGE_GUTTER_X,
         className
       )}
@@ -72,7 +72,7 @@ export function RailPageHeader({
   const railVisible = useAppStore(selectAppRailVisible)
   return (
     <RailPageBand className={className}>
-      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         {close && !railVisible ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -94,7 +94,7 @@ export function RailPageHeader({
         <h1
           {...headingProps}
           className={cn(
-            'min-w-0 truncate text-[15px] font-semibold tracking-tight outline-none',
+            'min-w-0 truncate text-base font-semibold outline-none',
             headingProps?.className
           )}
         >
@@ -130,7 +130,7 @@ export function RailPageCount({ value }: { value: number }): React.JSX.Element {
   return (
     <span
       data-rail-page-count=""
-      className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 text-2xs font-medium tabular-nums text-muted-foreground"
+      className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-sm bg-secondary px-1.5 text-2xs font-medium tabular-nums text-muted-foreground"
     >
       {value}
     </span>

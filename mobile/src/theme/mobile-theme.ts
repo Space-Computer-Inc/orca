@@ -5,69 +5,83 @@ import { codeFontFamily } from './mobile-code-font'
 
 export type MobileColorScheme = 'light' | 'dark'
 
+function sharedColors(palette: {
+  canvas: string
+  chrome: string
+  panel: string
+  menu: string
+  grouped: string
+  card: string
+  border: string
+  foreground: string
+  muted: string
+  focus: string
+}) {
+  return {
+    bgBase: palette.canvas,
+    chrome: palette.chrome,
+    bgPanel: palette.panel,
+    menuSurface: palette.menu,
+    editorSurface: palette.canvas,
+    borderSubtle: palette.border,
+    separator: palette.border,
+    groupedPage: palette.grouped,
+    sheetSurface: palette.grouped,
+    sheetGroup: palette.card,
+    composerSurface: palette.card,
+    composerBorder: palette.border,
+    skillToken: palette.focus,
+    chatCanvas: palette.canvas,
+    chatPanel: palette.panel,
+    chatUserBorder: palette.border,
+    chatForegroundStrong: palette.foreground,
+    textPrimary: palette.foreground,
+    textMuted: palette.muted,
+    surfaceBright: palette.foreground,
+    createActionFill: palette.foreground,
+    onCreateActionFill: palette.canvas,
+    accentBlue: palette.focus,
+    onAccent: palette.canvas,
+    onMedia: '#ffffff'
+  }
+}
+
 const darkColors = {
-  // --background, --sidebar, --secondary, --border
-  bgBase: '#0a0a0a',
-  bgPanel: '#171717',
-  bgRaised: '#262626',
-  borderSubtle: 'rgba(255, 255, 255, 0.07)',
-  // Hairlines between rows; borderSubtle stays for card edges.
-  separator: 'rgba(255, 255, 255, 0.07)',
-  editorSurface: '#1e1e1e',
-  // Sheets sit a step above the screen, their groups a step above the sheet (the desktop's sidebar and secondary).
-  sheetSurface: '#171717',
-  sheetGroup: '#262626',
-  // A page of grouped rows (Settings): the screen's own black in dark.
-  groupedPage: '#0a0a0a',
-  // A translucent grey that reads on any surface: off switches, and chips or picked segments on a sheet group.
-  translucentFill: 'rgba(120, 120, 128, 0.36)',
-  // --chat-composer-surface painted over --chat-canvas, and --chat-composer-border.
-  composerSurface: '#1f1f1f',
-  composerBorder: 'rgba(250, 250, 250, 0.09)',
-  composerControl: '#262626',
+  ...sharedColors({
+    canvas: '#181818',
+    chrome: '#141414',
+    panel: '#202020',
+    menu: '#252525',
+    grouped: '#181818',
+    card: '#202020',
+    border: '#2d2d2d',
+    foreground: '#dedede',
+    muted: '#a1a1a1',
+    focus: '#88b8f8'
+  }),
+  bgRaised: '#252525',
+  translucentFill: 'rgba(255, 255, 255, 0.1)',
+  composerControl: '#2d2d2d',
   // A floating card's hairline edge (the answer card), a step stronger than the composer's.
   floatingCardBorder: 'rgba(250, 250, 250, 0.16)',
   // The approval card: a surface clearly off the chat, an inset for the command, filled answer rows,
   // its quieter text, and a Deny label that keeps 4.5:1 on the row fill.
-  answerCardSurface: '#2e2e2e',
-  answerCardBorder: '#4d4d4d',
-  answerCardInset: '#1f1f1f',
-  answerCardRow: '#3c3c3c',
+  answerCardSurface: '#252525',
+  answerCardBorder: '#414141',
+  answerCardInset: '#181818',
+  answerCardRow: '#343434',
   answerCardTextSecondary: '#cdcdcd',
   answerCardDestructiveText: '#ff8080',
   // An unfilled choice's edge on a card, 3:1 against it (WCAG 1.4.11), and the faint fill of the picked one.
   choiceBorder: 'rgba(255, 255, 255, 0.34)',
-  choiceSelectedFill: 'rgba(134, 239, 172, 0.08)',
+  choiceSelectedFill: 'rgba(255, 255, 255, 0.08)',
   // A small filled pill on a card (a queued row's Steer): light needs more than bgRaised to read on white.
-  cardPillFill: '#262626',
+  cardPillFill: '#2d2d2d',
   // A text field's edge, 3:1 on the screen, a sheet and a sheet group (WCAG 1.4.11): desktop's dark --ring.
   inputBorder: '#737373',
-  skillToken: '#8ab4f8',
-  skillTokenSurface: 'rgba(59, 130, 246, 0.2)',
-  // Your own message: --chat-user-surface and --chat-user-border over --chat-canvas, text in --chat-foreground-strong.
-  chatUserSurface: '#262626',
-  chatUserBorder: 'rgba(250, 250, 250, 0.06)',
-  chatForegroundStrong: '#e3e3e3',
-  // --chat-canvas: the chat's one ground, under its header, tabs, transcript and composer.
-  chatCanvas: '#151515',
-  // A box inside a chat or rendered Markdown: bgPanel would vanish on chatCanvas, so dark lifts it to bgRaised.
-  chatPanel: '#262626',
-
-  // --foreground, --muted-foreground, --chat-foreground-faint
-  textPrimary: '#fafafa',
-  textSecondary: '#acacac',
-  // 4.5:1 on sheetGroup, bgRaised and chatPanel.
-  textMuted: '#8f8f8f',
-
-  // --primary: the filled primary-action surface.
-  surfaceBright: '#e5e5e5',
-  // A list screen's floating create (+) button: the accent, as on Home, since a pale disc glares on the dark page.
-  createActionFill: '#3276f2',
-  onCreateActionFill: '#ffffff',
-
-  accentBlue: '#3276f2',
-  // White text preserves contrast on saturated accent fills.
-  onAccent: '#ffffff',
+  skillTokenSurface: 'rgba(136, 184, 248, 0.12)',
+  chatUserSurface: '#252525',
+  textSecondary: '#b8b8b8',
 
   // --status-success, --status-warning, --destructive
   statusGreen: '#86efac',
@@ -130,21 +144,21 @@ const darkColors = {
 export type MobilePalette = { readonly [K in keyof typeof darkColors]: string }
 
 const lightColors: MobilePalette = {
-  bgBase: '#ffffff',
-  bgPanel: '#fafafa',
-  bgRaised: '#f5f5f5',
-  borderSubtle: '#e5e5e5',
-  separator: '#d4d4d4',
-  editorSurface: '#ffffff',
-  // Light inverts it: a grey sheet under white groups, as iOS does.
-  sheetSurface: '#f5f5f5',
-  sheetGroup: '#ffffff',
-  // Grey under white groups, as iOS does; on white the groups vanish.
-  groupedPage: '#f5f5f5',
-  translucentFill: 'rgba(120, 120, 128, 0.16)',
-  composerSurface: '#ffffff',
-  composerBorder: 'rgba(10, 10, 10, 0.11)',
-  composerControl: '#f5f5f5',
+  ...sharedColors({
+    canvas: '#ffffff',
+    chrome: '#f7f7f7',
+    panel: '#f7f7f7',
+    menu: '#ffffff',
+    grouped: '#f7f7f7',
+    card: '#ffffff',
+    border: '#e5e5e5',
+    foreground: '#242424',
+    muted: '#666666',
+    focus: '#2266b1'
+  }),
+  bgRaised: '#f0f0f0',
+  translucentFill: 'rgba(0, 0, 0, 0.08)',
+  composerControl: '#f0f0f0',
   floatingCardBorder: 'rgba(10, 10, 10, 0.14)',
   answerCardSurface: '#ffffff',
   answerCardBorder: 'rgba(10, 10, 10, 0.22)',
@@ -153,28 +167,12 @@ const lightColors: MobilePalette = {
   answerCardTextSecondary: '#404040',
   answerCardDestructiveText: '#c10012',
   choiceBorder: 'rgba(0, 0, 0, 0.44)',
-  choiceSelectedFill: 'rgba(20, 118, 56, 0.06)',
-  cardPillFill: 'rgba(120, 120, 128, 0.16)',
-  // Desktop's light --ring (#a1a1a1) is under 3:1 on white, so both schemes share the dark one.
+  choiceSelectedFill: 'rgba(0, 0, 0, 0.06)',
+  cardPillFill: 'rgba(0, 0, 0, 0.08)',
   inputBorder: '#737373',
-  skillToken: '#1d4ed8',
-  skillTokenSurface: 'rgba(59, 130, 246, 0.12)',
-  chatUserSurface: '#f5f5f5',
-  chatUserBorder: 'rgba(10, 10, 10, 0.07)',
-  chatForegroundStrong: '#1e1e1e',
-  chatCanvas: '#ffffff',
-  chatPanel: '#fafafa',
-
-  textPrimary: '#0a0a0a',
+  skillTokenSurface: 'rgba(34, 102, 177, 0.08)',
+  chatUserSurface: '#f7f7f7',
   textSecondary: '#525252',
-  textMuted: '#696969',
-
-  surfaceBright: '#171717',
-  createActionFill: '#171717',
-  onCreateActionFill: '#ffffff',
-
-  accentBlue: '#225be3',
-  onAccent: '#ffffff',
 
   statusGreen: '#147638',
   statusAmber: '#ca8a04',
@@ -278,15 +276,15 @@ export const layout = {
 // Three shape types: one radius for what you tap, one for what holds content, and concentric nesting.
 export const radii = {
   /** Everything you tap: buttons, icon buttons, text fields, pickers, segmented controls, key caps. */
-  control: 12,
+  control: 6,
   /** Labels and round buttons: badges, chips, status pills, dots, avatars, and the composer's own buttons. */
   pill: 999,
   /** Everything that holds content: cards, groups, sheets, banners, code boxes, multi-line boxes, menus. */
-  surface: 16,
+  surface: 10,
   /** Layers floating over content: the composer box and dialogs. */
-  floating: 24,
+  floating: 14,
   /** Square icon tiles. */
-  tile: 10,
+  tile: 6,
   /** Inline code, check squares and tiny icons. */
   mark: 4
 } as const
@@ -298,47 +296,47 @@ export function concentricRadius(parentRadius: number, inset: number): number {
 
 // One size, leading and weight per text role; colour stays at the call site. rowTitle's weight comes from the row.
 export const type = {
-  pageTitle: { fontSize: 25, lineHeight: 31, fontWeight: '700', letterSpacing: -0.3 },
-  homeTabTitle: { fontSize: 23, lineHeight: 27, fontWeight: '600', letterSpacing: -0.35 },
-  detailTitle: { fontSize: 19, lineHeight: 25, fontWeight: '600', letterSpacing: -0.2 },
-  navTitle: { fontSize: 17, lineHeight: 21, fontWeight: '600' },
-  navSubtitle: { fontSize: 13, lineHeight: 17, fontWeight: '400' },
+  pageTitle: { fontSize: 22, lineHeight: 28, fontWeight: '600', letterSpacing: -0.3 },
+  homeTabTitle: { fontSize: 20, lineHeight: 25, fontWeight: '600', letterSpacing: -0.3 },
+  detailTitle: { fontSize: 18, lineHeight: 24, fontWeight: '600', letterSpacing: -0.2 },
+  navTitle: { fontSize: 16, lineHeight: 20, fontWeight: '600' },
+  navSubtitle: { fontSize: 12, lineHeight: 16, fontWeight: '400' },
   /** Done takes fontWeight 600. */
-  navAction: { fontSize: 17, lineHeight: 21, fontWeight: '400' },
+  navAction: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
   sectionHeader: { fontSize: 14, lineHeight: 19, fontWeight: '500' },
   sectionHeaderProminent: { fontSize: 17, lineHeight: 23, fontWeight: '600' },
-  rowTitle: { fontSize: 16, lineHeight: 21 },
-  rowSubtitle: { fontSize: 14, lineHeight: 19, fontWeight: '400' },
-  rowValue: { fontSize: 16, lineHeight: 21, fontWeight: '400' },
-  meta: { fontSize: 13, lineHeight: 17, fontWeight: '400', fontVariant: ['tabular-nums'] },
-  body: { fontSize: 16, lineHeight: 23, fontWeight: '400' },
-  chatBody: { fontSize: 17, lineHeight: 24, fontWeight: '400' },
+  rowTitle: { fontSize: 15, lineHeight: 20 },
+  rowSubtitle: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
+  rowValue: { fontSize: 14, lineHeight: 20, fontWeight: '400' },
+  meta: { fontSize: 12, lineHeight: 16, fontWeight: '400', fontVariant: ['tabular-nums'] },
+  body: { fontSize: 15, lineHeight: 22, fontWeight: '400' },
+  chatBody: { fontSize: 16, lineHeight: 23, fontWeight: '400' },
   /** Update, mail, tool and working rows in a chat. */
-  chatRow: { fontSize: 15, lineHeight: 21, fontWeight: '400' },
-  chatMeta: { fontSize: 14, lineHeight: 19, fontWeight: '400' },
+  chatRow: { fontSize: 14, lineHeight: 20, fontWeight: '400' },
+  chatMeta: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
   /** Chat Markdown headings; `##` is detailTitle. */
-  chatHeading1: { fontSize: 21, lineHeight: 27, fontWeight: '600', letterSpacing: -0.2 },
-  chatHeading3: { fontSize: 17, lineHeight: 23, fontWeight: '600' },
+  chatHeading1: { fontSize: 20, lineHeight: 26, fontWeight: '600', letterSpacing: -0.2 },
+  chatHeading3: { fontSize: 16, lineHeight: 23, fontWeight: '600' },
   /** Who spoke, on a turn's header line; the status beside it is chatMeta. */
-  chatAuthor: { fontSize: 14, lineHeight: 19, fontWeight: '600' },
-  footnote: { fontSize: 14, lineHeight: 19, fontWeight: '400' },
+  chatAuthor: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  footnote: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
   badge: { fontSize: 11, lineHeight: 13, fontWeight: '600', letterSpacing: 0.1 },
   tabLabel: { fontSize: 11, lineHeight: 13, fontWeight: '500' },
-  button: { fontSize: 16, lineHeight: 21, fontWeight: '600' },
-  buttonCompact: { fontSize: 14, lineHeight: 19, fontWeight: '600' },
+  button: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
+  buttonCompact: { fontSize: 14, lineHeight: 20, fontWeight: '500' },
   /** Placeholders take the same role. */
-  field: { fontSize: 17, lineHeight: 23, fontWeight: '400' },
-  code: { fontSize: 15, lineHeight: 21, fontFamily: codeFontFamily },
+  field: { fontSize: 16, lineHeight: 22, fontWeight: '400' },
+  code: { fontSize: 14, lineHeight: 20, fontFamily: codeFontFamily },
   codeDense: { fontSize: 13, lineHeight: 19, fontFamily: codeFontFamily },
-  emptyTitle: { fontSize: 18, lineHeight: 23, fontWeight: '600', letterSpacing: -0.2 },
-  emptyBody: { fontSize: 16, lineHeight: 21, fontWeight: '400' }
+  emptyTitle: { fontSize: 17, lineHeight: 22, fontWeight: '600', letterSpacing: -0.2 },
+  emptyBody: { fontSize: 15, lineHeight: 21, fontWeight: '400' }
 } as const satisfies Record<string, TextStyle>
 
 /** @deprecated use type.* */
 export const typography = {
-  titleSize: 19,
-  bodySize: 15,
-  metaSize: 13,
+  titleSize: type.detailTitle.fontSize,
+  bodySize: type.body.fontSize,
+  metaSize: type.footnote.fontSize,
   monoFamily: codeFontFamily
 } as const
 

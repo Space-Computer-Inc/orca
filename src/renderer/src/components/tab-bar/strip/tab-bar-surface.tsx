@@ -4,6 +4,7 @@ import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/class-names'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TabStripScrollIndicator } from './TabStripScrollIndicator'
@@ -32,6 +33,8 @@ import {
   type RenderedTabStrip,
   stripSizeClassName
 } from './rendered-tab-strip'
+
+const SCROLL_BUTTON_CLASS = 'mx-0.5 my-auto w-5 @max-[260px]/tab-strip:hidden'
 
 function TabBarNewTabMenuContentHost(
   menuProps: TabBarNewTabMenuContentProps
@@ -87,6 +90,7 @@ export function renderTabBarSurface(
   const { worktreeId } = props
   const { resolvedGroupId } = runtime
   const { newTabMenuOpen, setNewTabMenuOpen } = createMenu
+  const newTabLabel = t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')
   const { activeVisibleTabId } = itemProjection
   const {
     orderedItems,
@@ -124,9 +128,9 @@ export function renderTabBarSurface(
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
-              variant="ghost"
-              size="icon-xs"
-              className="mx-0.5 my-auto h-pill w-5 @max-[260px]/tab-strip:hidden"
+              variant="strip-icon"
+              size="strip-icon"
+              className={SCROLL_BUTTON_CLASS}
               style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
               aria-label={t('auto.components.tab.bar.TabBar.7a9b4af2af', 'Scroll tabs left')}
               aria-disabled={!tabStripOverflowState.canScrollStart}
@@ -155,15 +159,19 @@ export function renderTabBarSurface(
           // Why pills own no-drag instead of this full-height wrapper: the gaps above and below the pills stay window-draggable.
           <div
             // Why: tabs are the only drag source, so a narrow pane clips the "+" before the last tab sliver.
-            className={`group/tab-strip relative flex min-h-0 w-max max-w-full ${stripSizeClassName(strip)}`}
+            className={cn(
+              'group/tab-strip relative flex min-h-0 w-max max-w-full',
+              stripSizeClassName(strip)
+            )}
           >
             <div
               ref={tabStripRef}
               // Tab drags clip drop targets to this box (tab-drag-collision.ts).
               data-tab-strip-scroller=""
-              className={`terminal-tab-strip flex h-full min-w-0 max-w-full flex-1 items-center gap-tab-strip-gap overflow-x-auto overflow-y-hidden ${
-                strip.stripHasTabs ? 'px-tab-strip-inset' : ''
-              }`}
+              className={cn(
+                'terminal-tab-strip flex h-full min-w-0 max-w-full flex-1 items-center gap-tab-strip-gap overflow-x-auto overflow-y-hidden',
+                strip.stripHasTabs && 'px-tab-strip-inset'
+              )}
             >
               <TabStripTooltipProvider>
                 {renderItems(segments)}
@@ -192,9 +200,9 @@ export function renderTabBarSurface(
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
-              variant="ghost"
-              size="icon-xs"
-              className="mx-0.5 my-auto h-pill w-5 @max-[260px]/tab-strip:hidden"
+              variant="strip-icon"
+              size="strip-icon"
+              className={SCROLL_BUTTON_CLASS}
               style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
               aria-label={t('auto.components.tab.bar.TabBar.232e075b07', 'Scroll tabs right')}
               aria-disabled={!tabStripOverflowState.canScrollEnd}
@@ -217,36 +225,46 @@ export function renderTabBarSurface(
         // Why: modal would disable body pointer events, making the Mobile Emulator "Hide" re-enable toast unclickable.
         modal={false}
       >
-        <DropdownMenuTrigger asChild>
-          {/* Why: "+" hides whole rather than clip, so Tab never lands on it (rendered-tab-strip.ts). */}
-          <button
-            className={`my-auto flex h-pill w-pill shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-pill-hover-bg hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring forced-colors:focus-visible:outline-solid! forced-colors:focus-visible:outline-2! forced-colors:focus-visible:outline-offset-1! forced-colors:focus-visible:outline-[Highlight]! ${
-              !strip.stripHasTabs
-                ? 'ml-tab-strip-inset'
-                : tabStripOverflowState.hasOverflow
-                  ? 'ml-0.5'
-                  : ''
-            } ${newTabButtonHideClassName(strip)}`}
-            style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
-            title={t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')}
-            aria-label={t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')}
-            data-contextual-tour-target="tab-create-menu"
-            onPointerEnter={() =>
-              warmTabBarNewTabMenu({
-                worktreeId: props.worktreeId,
-                showAgentLaunchItems: props.showAgentLaunchItems
-              })
-            }
-            onFocus={() =>
-              warmTabBarNewTabMenu({
-                worktreeId: props.worktreeId,
-                showAgentLaunchItems: props.showAgentLaunchItems
-              })
-            }
-          >
-            <Plus className="w-3.5 h-3.5" />
-          </button>
-        </DropdownMenuTrigger>
+        <div
+          className={cn(
+            'my-auto flex shrink-0',
+            !strip.stripHasTabs
+              ? 'ml-tab-strip-inset'
+              : tabStripOverflowState.hasOverflow && 'ml-0.5',
+            newTabButtonHideClassName(strip)
+          )}
+        >
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="strip-icon"
+                  size="strip-icon"
+                  aria-label={newTabLabel}
+                  data-contextual-tour-target="tab-create-menu"
+                  onPointerEnter={() =>
+                    warmTabBarNewTabMenu({
+                      worktreeId: props.worktreeId,
+                      showAgentLaunchItems: props.showAgentLaunchItems
+                    })
+                  }
+                  onFocus={() =>
+                    warmTabBarNewTabMenu({
+                      worktreeId: props.worktreeId,
+                      showAgentLaunchItems: props.showAgentLaunchItems
+                    })
+                  }
+                >
+                  <Plus className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={6}>
+              {newTabLabel}
+            </TooltipContent>
+          </Tooltip>
+        </div>
         <TabBarNewTabMenuContentHost
           props={props}
           runtime={runtime}

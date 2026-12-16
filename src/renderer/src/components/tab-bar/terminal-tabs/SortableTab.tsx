@@ -5,13 +5,14 @@ import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { Minimize2 } from 'lucide-react'
 import { stripLeadingAgentTitleDecoration } from '../../../../../shared/agent-status/title/agent-title-decoration'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
+import { cn } from '@/lib/class-names'
 import { basename } from '@/lib/path'
 import { TabRenameInput } from '../strip/TabRenameInput'
 import { TabHoverCard } from '../strip/TabHoverCard'
 import type { SortableTabProps } from './sortable-tab-props'
 
 import { useAppStoreFields } from '@/store/use-app-store-keys'
-import { getDropIndicatorClasses, getTabRootStateClasses } from '../strip/drop-indicator'
+import { getTabActionClasses, getTabItemClasses } from '../strip/drop-indicator'
 import { preventMiddleButtonDefault } from '../strip/middle-button-default-guard'
 import { useSortableTabRename } from './use-sortable-tab-rename'
 import { useTabRenameReturnFocus } from './use-tab-rename-return-focus'
@@ -205,7 +206,7 @@ export default function SortableTab({
       aria-label={identityDetail ? `${tabTitle}, ${identityDetail}` : undefined}
       {...attributes}
       {...dragListeners}
-      className={`w-full group relative flex items-center h-pill px-2 text-xs cursor-pointer select-none ${getDropIndicatorClasses(dropIndicator ?? null)} ${getTabRootStateClasses(isActive)}`}
+      className={getTabItemClasses(isActive, dropIndicator)}
       onDoubleClick={(e) => {
         if (isEditing) {
           return
@@ -267,7 +268,7 @@ export default function SortableTab({
           onAuxClick={(event) => event.stopPropagation()}
         />
       ) : (
-        <span className={`${TAB_LABEL_WIDTH_CLASSES} mr-1 ${isBotHome ? 'font-semibold' : ''}`}>
+        <span className={cn(TAB_LABEL_WIDTH_CLASSES, 'mr-1', isBotHome && 'font-semibold')}>
           {titleNode}
         </span>
       )}
@@ -280,11 +281,8 @@ export default function SortableTab({
       )}
       {isExpanded && !isEditing && (
         <button
-          className={`mr-1 flex items-center justify-center w-4 h-4 rounded-sm shrink-0 ${
-            isActive
-              ? 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              : 'text-transparent group-hover:text-muted-foreground hover:!text-foreground hover:!bg-muted'
-          }`}
+          type="button"
+          className={cn(getTabActionClasses(isActive), 'mr-1')}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation()
@@ -293,7 +291,7 @@ export default function SortableTab({
           title={t('auto.components.tab.bar.SortableTab.fdb2691425', 'Collapse pane')}
           aria-label={t('auto.components.tab.bar.SortableTab.fdb2691425', 'Collapse pane')}
         >
-          <Minimize2 className="w-3 h-3" />
+          <Minimize2 className="size-3" />
         </button>
       )}
       {!isEditing && closable && (

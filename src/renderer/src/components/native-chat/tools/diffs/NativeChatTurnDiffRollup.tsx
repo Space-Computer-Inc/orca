@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import { NATIVE_CHAT_TURN_DIFF_SETTING_SECTION_ID } from '../../../settings/chat/native-chat-turn-diff-setting-target'
 import { DiffLineCounts } from '../../../right-sidebar/source-control/listing/diff-line-counts'
 import { NativeChatDiffCard } from './NativeChatDiffCard'
@@ -86,7 +87,7 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
           onPointerEnter={() => warmNativeChatDiffCard(file.path)}
           onFocus={() => warmNativeChatDiffCard(file.path)}
         >
-          <ChevronRight aria-hidden className={open ? 'size-3.5 rotate-90' : 'size-3.5'} />
+          <ChevronRight aria-hidden className={cn('size-3.5', open && 'rotate-90')} />
         </Button>
       </div>
       <NativeChatExpandable open={open}>
@@ -112,11 +113,14 @@ export function NativeChatTurnDiffRollup({
   )
   return (
     <div
-      className={`${NATIVE_CHAT_HIDEABLE_CARD_CLASS} rounded-lg border border-chat-code-border p-2 text-xs text-chat-foreground-faint`}
+      className={cn(
+        NATIVE_CHAT_HIDEABLE_CARD_CLASS,
+        'rounded-md border border-chat-code-border bg-chat-sheet p-2 text-xs text-chat-foreground-faint'
+      )}
     >
       <div className="flex min-w-0 items-center gap-1.5 px-1 pb-1">
         <span className="flex min-w-0 items-baseline gap-1.5 overflow-x-clip">
-          <span className="min-w-0 truncate">
+          <span className="min-w-0 truncate font-medium text-chat-foreground">
             {t('components.native-chat.turnDiff.changedFiles', '{{count}} changed files', {
               count: diff.files.length,
               defaultValue_one: '{{count}} changed file'

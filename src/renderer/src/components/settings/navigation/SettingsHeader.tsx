@@ -39,12 +39,14 @@ export function SettingsHeader({
   const scrolled = useIsScrolledPastTop(scrollElement)
   const closeLabel = t('settings.breadcrumb.close', 'Close settings')
   const rootLabel = t('settings.breadcrumb.settings', 'Settings')
-  const separator = <ChevronRight aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+  const separator = (
+    <ChevronRight aria-hidden className="size-3 shrink-0 text-muted-foreground/75" />
+  )
   return (
     <header
       className={cn(
         // A border and padding round differently at fractional zoom.
-        '@container/header relative flex h-12 shrink-0 items-center gap-2 border-b border-transparent px-4 text-[13px] transition-colors',
+        '@container/header relative flex h-12 shrink-0 items-center gap-2 border-b border-transparent pr-3 pl-5 text-[13px]',
         // Start the divider layer at 40px so it lands on a device pixel at 125%, 150% and 175% scale.
         'after:pointer-events-none after:absolute after:inset-x-0 after:top-10 after:h-2 after:border-b after:border-border after:transition-opacity after:will-change-[opacity]',
         navigationToggle && 'px-3',
@@ -54,11 +56,11 @@ export function SettingsHeader({
       {navigationToggle}
       <nav
         aria-label={t('settings.breadcrumb.label', 'Settings breadcrumb')}
-        className="flex min-w-0 items-center gap-2"
+        className="flex min-w-0 items-center gap-1.5"
       >
         <span
           className={cn(
-            'flex shrink-0 items-center gap-2',
+            'flex shrink-0 items-center gap-1.5',
             (subPageTitle || groupTitle) && '@max-2xl/header:hidden'
           )}
         >
@@ -72,7 +74,7 @@ export function SettingsHeader({
         {groupTitle ? (
           <span
             className={cn(
-              'flex min-w-0 items-center gap-2',
+              'flex min-w-0 items-center gap-1.5',
               subPageTitle && '@max-3xl/header:hidden'
             )}
           >
@@ -103,7 +105,9 @@ export function SettingsHeader({
             <X />
           </Button>
         </TooltipTrigger>
-        <TooltipContent>{closeLabel}</TooltipContent>
+        <TooltipContent side="bottom" sideOffset={4}>
+          {closeLabel}
+        </TooltipContent>
       </Tooltip>
     </header>
   )

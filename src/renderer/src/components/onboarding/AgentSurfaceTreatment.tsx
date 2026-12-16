@@ -1,10 +1,9 @@
-import { Check } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import * as RadioGroupPrimitive from 'radix-ui/radio-group'
-import { RadioGroupItemSlot } from '@/components/ui/radio-group'
+import { RadioGroup } from '@/components/ui/radio-group'
 import { useTranslate } from '@/i18n/use-translate'
+import { AgentSurfaceCard } from './AgentSurfaceCard'
+import chatPreview from './assets/agent-surface-chat-dark.webp'
+import terminalPreview from './assets/agent-surface-term-dark.webp'
 import type { AgentSurface } from './use-onboarding-flow-types'
-import './agent-surface-treatment.css'
 
 type AgentSurfaceTreatmentProps = {
   agentSurface: AgentSurface
@@ -12,15 +11,12 @@ type AgentSurfaceTreatmentProps = {
   noChatAgentDetected: boolean
 }
 
-export function AgentSurfaceTreatment({
-  agentSurface,
-  onSelect,
-  noChatAgentDetected
-}: AgentSurfaceTreatmentProps): React.JSX.Element {
+export function AgentSurfaceTreatment(props: AgentSurfaceTreatmentProps): React.JSX.Element {
   const t = useTranslate()
   const options = [
     {
       value: 'chat',
+      preview: chatPreview,
       label: t('components.onboarding.agentSurface.chat.shortLabel', 'Chat'),
       description: t(
         'components.onboarding.agentSurface.chat.shortDescription',
@@ -29,6 +25,7 @@ export function AgentSurfaceTreatment({
     },
     {
       value: 'terminal',
+      preview: terminalPreview,
       label: t('components.onboarding.agentSurface.terminal.label', 'Terminal'),
       description: t(
         'components.onboarding.agentSurface.terminal.shortDescription',
@@ -39,59 +36,42 @@ export function AgentSurfaceTreatment({
 
   return (
     <div className="space-y-3">
-      {/* A radio group: one Tab stop and arrow keys, like the control step's cards. The primitive root
-          keeps this page's own grid spacing. */}
-      <RadioGroupPrimitive.Root
-        value={agentSurface}
+      <RadioGroup
+        layout="cards"
+        value={props.agentSurface}
         onValueChange={(value) => {
           if (value === 'chat' || value === 'terminal') {
-            onSelect(value)
+            props.onSelect(value)
           }
         }}
         aria-label={t('components.onboarding.flow.stepTooltip.agentSurface', 'Chat or Terminal')}
-        className="grid grid-cols-2 gap-3 sm:gap-4"
       >
-        {options.map(({ value, label, description }) => (
-          <RadioGroupItemSlot key={value} value={value}>
-            <button
-              type="button"
-              data-agent-surface-card
-              // Why: Radix skips onValueChange for the checked card, but a replay's click on it still
-              // picks that surface (Chat then selects a Chat agent).
-              onClick={() => {
-                if (value === agentSurface) {
-                  onSelect(value)
-                }
-              }}
-              className="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card text-left text-card-foreground hover:border-foreground/30"
-            >
-              <span data-agent-surface-preview className="block w-full" aria-hidden="true">
-                <span data-agent-surface-shot={value} />
-              </span>
-              <span className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5 px-3 py-3 sm:px-4">
-                <span className="flex min-h-6 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium">
-                  {label}
-                  {value === 'chat' && (
-                    <Badge variant="secondary">
-                      {t('components.onboarding.agentSurface.chat.recommended', 'Recommended')}
-                    </Badge>
-                  )}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="grid size-4 place-items-center rounded-full border border-input group-aria-checked:border-foreground group-aria-checked:bg-foreground group-aria-checked:text-background"
-                >
-                  {agentSurface === value && <Check className="size-2.5" strokeWidth={3.5} />}
-                </span>
-                <span className="col-span-full text-xs leading-relaxed font-normal text-muted-foreground">
-                  {description}
-                </span>
-              </span>
-            </button>
-          </RadioGroupItemSlot>
+        {options.map((option) => (
+          <AgentSurfaceCard
+            key={option.value}
+            value={option.value}
+            label={option.label}
+            description={option.description}
+            selected={option.value === props.agentSurface}
+            onReselect={props.onSelect}
+            badge={
+              option.value === 'chat'
+                ? t('components.onboarding.agentSurface.chat.recommended', 'Recommended')
+                : undefined
+            }
+            preview={
+              <img
+                data-agent-surface-shot={option.value}
+                src={option.preview}
+                alt=""
+                draggable={false}
+                className="size-full object-cover object-top"
+              />
+            }
+          />
         ))}
-      </RadioGroupPrimitive.Root>
-      {noChatAgentDetected && (
+      </RadioGroup>
+      {props.noChatAgentDetected && (
         <p className="text-xs text-status-warning-text">
           {t(
             'components.onboarding.agentSurface.chat.noneDetected',

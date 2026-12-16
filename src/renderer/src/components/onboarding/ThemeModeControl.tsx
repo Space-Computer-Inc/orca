@@ -44,12 +44,11 @@ export function ThemeModeControl({
       value={value}
       onChange={onChange}
       size="sm"
-      wrap={false}
       overlayTooltip
       options={themes.map(({ id, label, hint, icon: Icon }) => ({
         value: id,
         label: (
-          <span className="flex items-center gap-1.5 whitespace-nowrap">
+          <span className="flex items-center justify-center gap-1.5">
             <Icon className="size-3.5 shrink-0" />
             <span>{label}</span>
           </span>

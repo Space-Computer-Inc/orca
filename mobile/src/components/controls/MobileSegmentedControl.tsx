@@ -86,7 +86,6 @@ export function MobileSegmentedControl<Value extends string>(props: Props<Value>
   const minSegmentWidth = props.largeTargets ? Math.max(equalShareWidth, 44) : equalShareWidth
   const segmentWidth = minSegmentWidth > 0 ? { minWidth: minSegmentWidth } : undefined
   const accessibilityRole = props.tabs ? 'tablist' : 'radiogroup'
-  const activeFill = props.onSheet ? styles.segmentActiveOnSheet : styles.segmentActive
   const segments = props.segments.map((segment) => {
     const active = segment.value === props.selected
     return (
@@ -125,7 +124,7 @@ export function MobileSegmentedControl<Value extends string>(props: Props<Value>
           segmentWidth,
           props.largeTargets && styles.largeTarget,
           // The sliding thumb draws the selection once it knows where the segment is.
-          active && !thumbSpan && activeFill,
+          active && !thumbSpan && styles.segmentActive,
           pressed && !active && styles.segmentPressed
         ]}
       >
@@ -156,7 +155,7 @@ export function MobileSegmentedControl<Value extends string>(props: Props<Value>
       pointerEvents="none"
       style={[
         styles.thumb,
-        activeFill,
+        styles.segmentActive,
         { width: thumbSpan.tabWidth, transform: [{ translateX: thumbSpan.tabX }] },
         cssTransition(['transform', 'width'], reduceMotion ? 0 : THUMB_SLIDE_MS, EASE_OUT)
       ]}
@@ -250,10 +249,8 @@ const stylesSheet = themedStyleSheet((colors) => ({
   scrollTrack: { flexGrow: 0, backgroundColor: colors.bgBase, borderRadius: radii.control },
   scrollContent: { flexGrow: 1, alignItems: 'center', padding: TRACK_INSET },
   segmentedOnSheet: { backgroundColor: colors.sheetGroup },
-  segmentActive: { backgroundColor: colors.bgRaised },
-  // bgRaised is the sheet group's own color in dark; the switch's grey fill lifts off it in both themes.
-  segmentActiveOnSheet: { backgroundColor: colors.translucentFill },
-  segmentText: { ...type.buttonCompact, color: colors.textSecondary },
+  segmentActive: { backgroundColor: colors.translucentFill },
+  segmentText: { ...type.buttonCompact, color: colors.textMuted },
   segmentTextActive: { color: colors.textPrimary },
   segmentPressed: { opacity: feedback.pressedOpacity }
 }))

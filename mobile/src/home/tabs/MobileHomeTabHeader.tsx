@@ -20,7 +20,6 @@ export function useMobileHomeTabTitle() {
   return useNavBarScrollDivider()
 }
 
-/** Single-row Home tab header: left-aligned 22pt title vertically centered with trailing actions. */
 export function MobileHomeTabHeader(props: {
   title: string
   tabTitle: MobileHomeTabTitleState
@@ -33,16 +32,14 @@ export function MobileHomeTabHeader(props: {
     <NavBarButtonOnSheetContext value={true}>
       <View style={styles.chrome}>
         <View style={styles.row}>
-          <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
-            {props.title}
-          </Text>
+          <View style={styles.heading}>
+            <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
+              {props.title}
+            </Text>
+            {props.computer ? <MobileHomeTabComputerLine computer={props.computer} /> : null}
+          </View>
           {props.trailing ? <View style={styles.trailing}>{props.trailing}</View> : null}
         </View>
-        {props.computer ? (
-          <View style={styles.subtitleRow}>
-            <MobileHomeTabComputerLine computer={props.computer} />
-          </View>
-        ) : null}
         <Animated.View
           pointerEvents="none"
           style={[styles.divider, { opacity: props.tabTitle.dividerOpacity }]}
@@ -54,23 +51,25 @@ export function MobileHomeTabHeader(props: {
 
 const stylesSheet = themedStyleSheet((colors) => ({
   chrome: {
-    backgroundColor: colors.groupedPage,
-    paddingTop: spacing.xs,
+    backgroundColor: colors.chrome,
     paddingHorizontal: layout.screenInset,
-    paddingBottom: spacing.xsm
+    paddingVertical: spacing.xs
   },
   row: {
-    height: NAV_BAR_HEIGHT,
+    minHeight: NAV_BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.sm
   },
+  heading: {
+    flex: 1,
+    minWidth: 0,
+    gap: spacing.xxs
+  },
   title: {
     ...type.homeTabTitle,
-    color: colors.textPrimary,
-    flex: 1,
-    minWidth: 0
+    color: colors.textPrimary
   },
   trailing: {
     flexDirection: 'row',
@@ -78,14 +77,6 @@ const stylesSheet = themedStyleSheet((colors) => ({
     gap: spacing.sm,
     flexShrink: 0,
     marginRight: TRAILING_EDGE_OFFSET
-  },
-  subtitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    minWidth: 0,
-    marginTop: -spacing.xs,
-    paddingBottom: spacing.xxs
   },
   divider: {
     position: 'absolute',

@@ -184,9 +184,7 @@ function SettingsProjectGroupRow({
   const paddingInlineStart = getSettingsProjectNavPaddingStart(node.depth)
   const headerContent = (
     <>
-      <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
-        <FolderTree className="size-3" aria-hidden />
-      </span>
+      <FolderTree className="size-4 shrink-0 text-worktree-sidebar-foreground/65" aria-hidden />
       <span className="min-w-0 flex-1 truncate">
         {node.group.name}
         {remoteHostLabel ? (
@@ -200,7 +198,7 @@ function SettingsProjectGroupRow({
     return (
       <div
         style={{ paddingInlineStart }}
-        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] font-semibold text-worktree-sidebar-foreground"
+        className="flex min-h-7.5 w-full items-center gap-2 px-3 py-1 text-left text-[13px] leading-5 font-medium text-worktree-sidebar-foreground"
         title={groupTitle}
       >
         {headerContent}
@@ -216,35 +214,33 @@ function SettingsProjectGroupRow({
           style={{ paddingInlineStart }}
           className={cn(
             shared.navItemClassName(false),
-            'pe-0 font-semibold text-worktree-sidebar-foreground'
+            'pe-0 font-medium text-worktree-sidebar-foreground'
           )}
           title={groupTitle}
         >
           {headerContent}
           <span className="flex h-5 w-6 shrink-0 items-center justify-center text-muted-foreground">
             <ChevronRight
-              className={cn('size-3 transition-transform duration-150', open && 'rotate-90')}
+              className={cn('size-3.5 motion-safe:transition-transform', open && 'rotate-90')}
               aria-hidden
             />
           </span>
         </button>
       </CollapsibleTrigger>
       {open ? (
-        <CollapsibleContent className="mt-1">
-          <div className="space-y-1">
-            {node.scriptsEntries.map((entry) => (
-              <SettingsProjectGroupScriptsRow
-                key={entry.sectionId}
-                entry={entry}
-                showHostSuffix={node.scriptsEntries.length > 1}
-                depth={node.depth + 1}
-                active={shared.activeSectionId === entry.sectionId}
-                navItemClassName={shared.navItemClassName}
-                onSelectSection={shared.onSelectSection}
-              />
-            ))}
-            <SettingsProjectGroupNav nodes={node.children} {...shared} />
-          </div>
+        <CollapsibleContent>
+          {node.scriptsEntries.map((entry) => (
+            <SettingsProjectGroupScriptsRow
+              key={entry.sectionId}
+              entry={entry}
+              showHostSuffix={node.scriptsEntries.length > 1}
+              depth={node.depth + 1}
+              active={shared.activeSectionId === entry.sectionId}
+              navItemClassName={shared.navItemClassName}
+              onSelectSection={shared.onSelectSection}
+            />
+          ))}
+          <SettingsProjectGroupNav nodes={node.children} {...shared} />
         </CollapsibleContent>
       ) : null}
     </Collapsible>

@@ -147,8 +147,8 @@ export function FileExplorerRow({
           data-file-explorer-row=""
           data-selected={isSelected ? 'true' : undefined}
           className={cn(
-            'flex h-[26px] w-full items-center gap-1 rounded-sm px-2 py-1 text-left text-xs transition-colors',
-            !isSelected && 'hover:bg-accent hover:text-foreground',
+            'flex h-[26px] w-full items-center gap-1.5 rounded-sm px-2 py-1 text-left text-[13px] outline-none focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring',
+            !isSelected && 'hover:bg-accent/60 hover:text-foreground',
             isSelected && 'text-accent-foreground',
             isFlashing && 'bg-amber-400/20 ring-1 ring-inset ring-amber-400/70'
           )}
@@ -205,19 +205,19 @@ export function FileExplorerRow({
             <>
               <ChevronRight
                 className={cn(
-                  'size-3 shrink-0 text-muted-foreground transition-transform',
+                  'size-3 shrink-0 text-muted-foreground transition-transform duration-100 motion-reduce:transition-none',
                   isExpanded && 'rotate-90'
                 )}
               />
               {isLoading ? (
-                <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
+                <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none" />
               ) : showLoadError ? (
-                <CircleAlert className="size-3 shrink-0 text-destructive" />
+                <CircleAlert className="size-3.5 shrink-0 text-destructive" />
               ) : (
                 <FolderIcon
                   folderPath={node.name}
                   open={isExpanded}
-                  className="size-3 shrink-0 text-muted-foreground"
+                  className="size-3.5 shrink-0 text-muted-foreground"
                 />
               )}
             </>
@@ -225,11 +225,11 @@ export function FileExplorerRow({
             <>
               <span className="size-3 shrink-0" />
               {node.isSymlink ? (
-                <Link className="size-3 shrink-0 text-muted-foreground" />
+                <Link className="size-3.5 shrink-0 text-muted-foreground" />
               ) : (
                 React.createElement(FileTypeIcon, {
                   filePath: node.relativePath || node.name,
-                  className: 'size-3 shrink-0 text-muted-foreground'
+                  className: 'size-3.5 shrink-0 text-muted-foreground'
                 })
               )}
             </>

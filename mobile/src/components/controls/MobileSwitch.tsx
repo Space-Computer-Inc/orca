@@ -28,8 +28,7 @@ const THUMB = 27
 const INSET = 2
 const TRAVEL = TRACK_WIDTH - THUMB - INSET * 2
 const TOGGLE_MS = 260
-// Reaches a 44 pt target without making the row taller than its siblings.
-const HIT_SLOP = { top: (44 - TRACK_HEIGHT) / 2, bottom: (44 - TRACK_HEIGHT) / 2 } as const
+const TARGET_PAD = (44 - TRACK_HEIGHT) / 2
 
 /** The shared switch pairs the theme's foreground track with its canvas thumb. */
 export function MobileSwitch({
@@ -44,7 +43,7 @@ export function MobileSwitch({
   const scheme = useMobileColorScheme()
   const reducedMotion = useReduceMotion()
   const progress = useSharedValue(value ? 1 : 0)
-  const offColor = colors.translucentFill
+  const offColor = colors.choiceBorder
   const onColor = colors.textPrimary
   const thumbOff = scheme === 'dark' ? colors.textPrimary : colors.bgBase
   const thumbOn = colors.bgBase
@@ -83,7 +82,6 @@ export function MobileSwitch({
       accessibilityState={{ checked: value, disabled }}
       aria-checked={value}
       testID={testID}
-      hitSlop={HIT_SLOP}
       style={({ pressed }) => [
         styles.touch,
         disabled && styles.disabled,
@@ -98,7 +96,12 @@ export function MobileSwitch({
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  touch: { justifyContent: 'center', flexShrink: 0 },
+  touch: {
+    justifyContent: 'center',
+    flexShrink: 0,
+    paddingVertical: TARGET_PAD,
+    marginVertical: -TARGET_PAD
+  },
   disabled: { opacity: feedback.disabledOpacity },
   pressed: { opacity: feedback.pressedOpacity },
   track: {

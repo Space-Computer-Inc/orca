@@ -238,7 +238,7 @@ export function MobileHomeScreen() {
     // Agent rows swipe; no gesture root sits above Home.
     <GestureHandlerRootView style={styles.fill}>
       <SafeAreaView style={styles.container} edges={['top']}>
-        <View style={styles.fill}>
+        <View style={styles.page}>
           {HOME_TABS.map((id) =>
             visitedTabs.has(id) ? (
               <HomeTabPane key={id} visible={id === tab} spinnerActive={focused && id === tab}>
@@ -421,8 +421,8 @@ function HomeTabBarUnderKeyboard(props: { focused: boolean; children: ReactNode 
 }
 
 const stylesSheet = themedStyleSheet((colors) => ({
-  // Settings' grouped grey, so Home's white groups read in light.
-  container: { flex: 1, backgroundColor: colors.groupedPage },
+  container: { flex: 1, backgroundColor: colors.chrome },
+  page: { flex: 1, backgroundColor: colors.groupedPage },
   fill: { flex: 1 },
   hidden: { display: 'none' }
 }))

@@ -23,7 +23,7 @@ export function SettingsSidebarFooter({
   const projectsActive = activeSectionId === PROJECT_SETTINGS_SECTION_ID
   const setupActive = activeSectionId === 'setup-guide'
   return (
-    <div className="shrink-0 border-t border-worktree-sidebar-border px-3 py-2">
+    <div className="mx-3 shrink-0 border-t border-worktree-sidebar-border py-2">
       <button
         type="button"
         aria-current={projectsActive ? 'page' : undefined}
@@ -33,11 +33,11 @@ export function SettingsSidebarFooter({
         onClick={() => onSelect(PROJECT_SETTINGS_SECTION_ID)}
         className={navItemClassName(projectsActive)}
       >
-        <Folders className="size-4 shrink-0" />
-        <span className="wrap-anywhere">
+        <Folders aria-hidden className="size-4 shrink-0 text-worktree-sidebar-foreground/70" />
+        <span className="min-w-0 flex-1 wrap-anywhere">
           {t('settings.breadcrumb.projectSettings', 'Project Settings')}
         </span>
-        <span className="ml-auto text-xs tabular-nums text-worktree-sidebar-foreground/65">
+        <span className="shrink-0 text-xs font-normal tabular-nums text-worktree-sidebar-foreground/65">
           {count}
         </span>
       </button>
@@ -64,10 +64,10 @@ export function SettingsSidebarFooter({
               { value0: progress.doneCount, value1: progress.total }
             )}
           />
-          <span className="min-w-0 flex-1 wrap-anywhere text-[13px] leading-5">
+          <span className="min-w-0 flex-1 wrap-anywhere">
             {t('auto.components.settings.SettingsSidebar.6503182299', 'Onboarding checklist')}
           </span>
-          <span className="text-xs tabular-nums text-worktree-sidebar-foreground/65">
+          <span className="shrink-0 text-xs font-normal tabular-nums text-worktree-sidebar-foreground/65">
             {progress.doneCount}/{progress.total}
           </span>
         </button>

@@ -1,5 +1,13 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, ExternalLink, FolderPlus, GitBranchPlus, Star, X } from 'lucide-react'
+import {
+  AlertTriangle,
+  ExternalLink,
+  FolderOpen,
+  GitBranchPlus,
+  Search,
+  Star,
+  X
+} from 'lucide-react'
 import { cn } from '../../../lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
@@ -19,12 +27,9 @@ import { useLandingOrcaStarState, type LandingStarState } from './landing-github
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { openProjectWindowCreateComposer } from '@/lib/workspace/creation/project-window-create-target'
 import { isProjectWindow } from '@/lib/workspace/ownership/window-ownership-client'
-import {
-  LANDING_ACTION_BUTTON_CLASS,
-  LandingBrand,
-  LandingShortcutList,
-  type LandingShortcutItem
-} from './landing-layout'
+import { Button } from '@/components/ui/button'
+import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
+import { LandingBrand, LandingShortcut } from './landing-layout'
 import { appStoreActions } from '@/store/actions'
 
 // Do not deep-link to /stargazers: GitHub 404s that page for users without repo write access.
@@ -89,15 +94,10 @@ function GitHubStarButton({
 
   return (
     <div ref={wrapperRef} className="relative inline-block">
-      <button
-        className={cn(
-          'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all duration-300',
-          state === 'loading' && 'pointer-events-none opacity-0',
-          state !== 'starred' &&
-            'cursor-pointer border-amber-500/60 text-amber-700 hover:border-amber-500/80 hover:bg-amber-400/10 dark:border-amber-400/30 dark:text-amber-300/90 dark:hover:border-amber-400/50 dark:hover:bg-amber-400/[0.08]',
-          state === 'starred' &&
-            'cursor-pointer border-amber-500/50 bg-amber-400/10 text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/[0.06] dark:text-amber-400/60'
-        )}
+      <Button
+        variant="ghost-muted"
+        size="toolbar"
+        className={cn(state === 'loading' && 'invisible')}
         onClick={handleClick}
         onContextMenu={(event) => {
           if (state === 'starred') {
@@ -108,23 +108,16 @@ function GitHubStarButton({
         disabled={state === 'loading'}
       >
         {state === 'web-fallback' ? (
-          <ExternalLink className="size-3.5 text-amber-600 transition-all duration-300 dark:text-amber-400/80" />
+          <ExternalLink className="size-3.5" />
         ) : (
-          <Star
-            className={cn(
-              'size-3.5 transition-all duration-300',
-              state === 'starred'
-                ? 'fill-amber-500/70 text-amber-500/70 dark:fill-amber-400/60 dark:text-amber-400/60'
-                : 'text-amber-600 dark:text-amber-400/80'
-            )}
-          />
+          <Star className={cn('size-3.5', state === 'starred' && 'fill-current')} />
         )}
         {state === 'starred'
           ? t('auto.components.Landing.ec43b38ba7', 'Starred on GitHub')
           : state === 'web-fallback'
             ? t('auto.components.Landing.157bb5ecbb', 'Open GitHub')
             : t('auto.components.Landing.0d0ace8861', 'Star on GitHub')}
-      </button>
+      </Button>
       {state === 'starred' && menuOpen && (
         <div className="absolute right-0 bottom-[calc(100%+4px)] z-10 min-w-[100px] rounded-md border border-border bg-popover py-1 shadow-floating">
           <button
@@ -184,7 +177,7 @@ function PreflightBanner({
 
   return (
     // Keep setup nudges narrow and muted; the styleguide reserves warning/error framing for actual problems.
-    <div className="w-full max-w-sm space-y-1.5 rounded-lg border border-border bg-muted/40 p-3">
+    <div className="mt-5 w-full space-y-1.5 rounded-lg border border-border bg-muted/40 p-3">
       {visibleIssues.map((issue) => (
         <div
           key={issue.id}
@@ -237,25 +230,15 @@ export default function Landing(): React.JSX.Element {
   const [starState, setStarState] = useLandingOrcaStarState()
 
   const createWorktreeShortcut = useShortcutKeyDetails('workspace.create')
+  const jumpShortcut = useShortcutKeyDetails('worktree.palette')
   const previousWorktreeShortcut = useShortcutKeyDetails('worktree.navigateUp')
   const nextWorktreeShortcut = useShortcutKeyDetails('worktree.navigateDown')
-  const shortcuts = useMemo<LandingShortcutItem[]>(() => {
-    return [
-      { id: 'create', shortcut: createWorktreeShortcut, action: createActionLabel },
-      { id: 'up', shortcut: previousWorktreeShortcut, action: moveUpLabel },
-      { id: 'down', shortcut: nextWorktreeShortcut, action: moveDownLabel }
-    ]
-  }, [
-    createActionLabel,
-    moveUpLabel,
-    moveDownLabel,
-    createWorktreeShortcut,
-    nextWorktreeShortcut,
-    previousWorktreeShortcut
-  ])
-
+  const navigation = [
+    { label: moveUpLabel, shortcut: previousWorktreeShortcut },
+    { label: moveDownLabel, shortcut: nextWorktreeShortcut }
+  ].filter((item) => item.shortcut.keys.length > 0)
   const projectScoped = isProjectWindow()
-  const handleCreateWorkspace = (): void => {
+  function handleCreateWorkspace(): void {
     if (projectScoped && openProjectWindowCreateComposer('unknown')) {
       return
     }
@@ -263,47 +246,74 @@ export default function Landing(): React.JSX.Element {
   }
 
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-background">
-      <div className="w-full max-w-lg px-6">
-        <div className="flex flex-col items-center gap-4 py-8">
-          <LandingBrand />
-
-          {preflightIssues.length > 0 && <PreflightBanner issues={preflightIssues} repos={repos} />}
-
-          <p className="text-sm text-muted-foreground text-center">
-            {hasProjects
-              ? t(
-                  'auto.components.Landing.9c00bd4adf',
-                  'Select a workspace from the sidebar to begin.'
-                )
-              : t('auto.components.Landing.cd21242762', 'Add a project to get started.')}
-          </p>
-
-          <div className="flex items-center justify-center gap-2.5 flex-wrap">
-            {!projectScoped && (
-              <button className={LANDING_ACTION_BUTTON_CLASS} onClick={() => openModal('add-repo')}>
-                <FolderPlus className="size-3.5" />
-                {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
-              </button>
-            )}
-
-            <button
-              className={LANDING_ACTION_BUTTON_CLASS}
-              onClick={handleCreateWorkspace}
-              onPointerEnter={NewWorkspaceComposerModal.preload}
-              onFocus={NewWorkspaceComposerModal.preload}
+    <div className="scrollbar-sleek absolute inset-0 flex flex-col items-center overflow-y-auto bg-background px-5">
+      <div className="my-auto w-full max-w-sm py-12">
+        <LandingBrand />
+        <p className="mt-3 text-center text-[13px] text-muted-foreground">
+          {hasProjects
+            ? t(
+                'auto.components.Landing.9c00bd4adf',
+                'Select a workspace from the sidebar to begin.'
+              )
+            : t('auto.components.Landing.cd21242762', 'Add a project to get started.')}
+        </p>
+        <div className="mt-6 flex flex-col gap-1.5">
+          {!projectScoped && (
+            <Button
+              variant={hasProjects ? 'outline' : 'default'}
+              size="launcher"
+              onClick={() => openModal('add-repo')}
             >
-              <GitBranchPlus className="size-3.5" />
-              {createActionLabel}
-            </button>
-          </div>
-
-          <LandingShortcutList shortcuts={shortcuts} />
+              <FolderOpen />
+              {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
+            </Button>
+          )}
+          <Button
+            variant={hasProjects || projectScoped ? 'default' : 'outline'}
+            size="launcher"
+            onClick={handleCreateWorkspace}
+            onPointerEnter={NewWorkspaceComposerModal.preload}
+            onFocus={NewWorkspaceComposerModal.preload}
+          >
+            <GitBranchPlus />
+            <span className="truncate">{createActionLabel}</span>
+            <LandingShortcut
+              shortcut={createWorktreeShortcut}
+              onFill={hasProjects || projectScoped}
+            />
+          </Button>
+          <Button
+            variant="ghost-muted"
+            size="launcher"
+            onClick={() => openModal('worktree-palette')}
+            onPointerEnter={WorktreeJumpPalette.preload}
+            onFocus={WorktreeJumpPalette.preload}
+          >
+            <Search />
+            <span className="truncate">
+              {t('auto.components.WorktreeJumpPalette.4ee378034d', 'Jump to...')}
+            </span>
+            <LandingShortcut shortcut={jumpShortcut} />
+          </Button>
         </div>
+        {hasProjects && navigation.length > 0 && (
+          <div className="mt-4 space-y-2 border-t border-border px-3 pt-4">
+            {navigation.map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center gap-2 text-xs text-muted-foreground"
+              >
+                <span className="truncate">{item.label}</span>
+                <LandingShortcut shortcut={item.shortcut} />
+              </div>
+            ))}
+          </div>
+        )}
+        {preflightIssues.length > 0 && <PreflightBanner issues={preflightIssues} repos={repos} />}
       </div>
 
       {showGitHubSupportFooter && (
-        <div className="absolute bottom-6 left-0 right-0 flex justify-center">
+        <div className="flex h-12 shrink-0 justify-center">
           <GitHubStarButton hasRepos={repos.length > 0} state={starState} setState={setStarState} />
         </div>
       )}

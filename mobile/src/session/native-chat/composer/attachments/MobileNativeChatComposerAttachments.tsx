@@ -92,7 +92,7 @@ function ComposerImageThumb({
           pointerEvents="none"
           accessibilityLabel={t('chat.composerAttachments.uploadingImage', 'Uploading image')}
         >
-          <ActivityIndicator size="small" color={colors.onAccent} />
+          <ActivityIndicator size="small" color={colors.onMedia} />
         </View>
       )}
       {numbered ? (
@@ -207,7 +207,7 @@ export function MobileNativeChatComposerAttachments({
                   { name: chatTextAttachmentName(file.name, pastedText) }
                 )}
               >
-                <ActivityIndicator size="small" color={colors.onAccent} />
+                <ActivityIndicator size="small" color={colors.onMedia} />
               </View>
             ) : null}
             {onRemoveFile ? (
@@ -340,7 +340,7 @@ const stylesSheet = themedStyleSheet((colors) => ({
     backgroundColor: 'rgba(0, 0, 0, 0.6)'
   },
   numberText: {
-    color: colors.onAccent,
+    color: colors.onMedia,
     fontSize: 10,
     fontWeight: '600',
     fontVariant: ['tabular-nums']

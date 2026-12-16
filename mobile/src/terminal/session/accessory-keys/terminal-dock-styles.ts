@@ -41,12 +41,11 @@ const key = {
   gap: 5
 } as const
 
-// The chat composer's bottom on the session ground: the keys sit above the same pill, with no bar.
 export const terminalDockStylesSheet = themedStyleSheet((colors, scheme) => ({
   dock: {
     zIndex: 20,
     paddingTop: spacing.xsm,
-    backgroundColor: colors.chatCanvas
+    backgroundColor: colors.chrome
   },
   inputBar: {
     ...composerInputStylesSheet.resolve(scheme).pillBox,

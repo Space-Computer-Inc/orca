@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -115,8 +116,9 @@ export function NativeChatUserMessageFold({
         <div className="-mr-1.5 -mb-1 mt-1 flex select-none justify-end">
           <Button
             type="button"
-            variant="ghost"
+            variant="ghost-muted-inset"
             size="xs"
+            className="max-w-full"
             aria-expanded={open}
             aria-controls={clipId}
             onClick={() => {
@@ -124,9 +126,12 @@ export function NativeChatUserMessageFold({
               setOpen(!open)
             }}
           >
-            {open
-              ? t('components.native-chat.userMessage.showLess', 'Show less')
-              : t('components.native-chat.userMessage.showFull', 'Show full message')}
+            <ChevronDown aria-hidden className={cn('size-3.5', open && 'rotate-180')} />
+            <span className="truncate">
+              {open
+                ? t('components.native-chat.userMessage.showLess', 'Show less')
+                : t('components.native-chat.userMessage.showFull', 'Show full message')}
+            </span>
           </Button>
         </div>
       ) : null}

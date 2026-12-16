@@ -88,7 +88,7 @@ export function NativeChatDiffCard({
             {file.oldPath ? (
               <>
                 <span
-                  className="min-w-0 truncate text-chat-foreground-faint line-through"
+                  className="min-w-0 truncate font-mono text-xs text-chat-foreground-faint line-through"
                   title={file.oldPath}
                   aria-hidden="true"
                 >
@@ -101,7 +101,7 @@ export function NativeChatDiffCard({
             <NativeChatToolFileTarget
               path={file.path}
               label={nativeChatEditFileBaseName(file.path)}
-              className="min-w-0 truncate text-chat-foreground"
+              className="min-w-0 truncate font-mono text-xs text-chat-foreground"
               // A deleted file has nothing left to open.
               openable={file.changeKind !== 'deleted'}
             />

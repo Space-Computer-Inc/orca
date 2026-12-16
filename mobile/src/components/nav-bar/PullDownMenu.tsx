@@ -20,7 +20,7 @@ import {
 import { Check } from 'lucide-react-native'
 import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion'
 import { useBackClaim } from '../../navigation/use-back-claim'
-import { radii, spacing, type, typography } from '../../theme/mobile-theme'
+import { radii, spacing, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
@@ -60,7 +60,6 @@ type PullDownMenuProps = {
   visible: boolean
   /** The button the menu drops from. */
   anchorRef: RefObject<HostInstance | null>
-  /** Groups are separated by a thicker divider, like an iOS menu's sections; a builder runs only while placed. */
   groups: PullDownMenuGroups | (() => PullDownMenuGroups)
   /** Optional read-only caption below the last group; on a top-anchored menu, late updates never shift rows. */
   footer?: string | null
@@ -175,17 +174,8 @@ export function PullDownMenu({
           <View style={styles.menuClip}>
             <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
               {shown.map((group, groupIndex) => (
-                <View
-                  key={groupIndex}
-                  style={
-                    groupIndex > 0 &&
-                    // Two single items read as one list: a hairline, not the band.
-                    (group.length === 1 && shown[groupIndex - 1].length === 1
-                      ? styles.itemDivider
-                      : styles.groupGap)
-                  }
-                >
-                  {group.map((action, index) => {
+                <View key={groupIndex} style={[styles.group, groupIndex > 0 && styles.divider]}>
+                  {group.map((action) => {
                     const Icon = action.icon
                     const tint = action.destructive ? colors.statusRed : colors.textPrimary
                     return (
@@ -206,7 +196,6 @@ export function PullDownMenu({
                           <MotionView
                             style={[
                               styles.item,
-                              index > 0 && styles.itemDivider,
                               pressFeedbackStyle('row', pressed, {
                                 fill: colors.translucentFill,
                                 reduceMotion
@@ -237,7 +226,12 @@ export function PullDownMenu({
                             ) : 'renderIcon' in action && action.renderIcon ? (
                               action.renderIcon()
                             ) : (
-                              Icon && <Icon size={17} color={tint} strokeWidth={2} />
+                              Icon && (
+                                <Icon
+                                  size={16}
+                                  color={action.destructive ? tint : colors.textMuted}
+                                />
+                              )
                             )}
                           </MotionView>
                         )}
@@ -247,7 +241,7 @@ export function PullDownMenu({
                 </View>
               ))}
               {shownFooter ? (
-                <View style={[styles.footer, shown.length > 0 && styles.footerDivider]}>
+                <View style={[styles.footer, shown.length > 0 && styles.divider]}>
                   <Text style={styles.footerText} numberOfLines={1} accessibilityRole="text">
                     {shownFooter}
                   </Text>
@@ -319,12 +313,12 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
   // Casts the shadow without overflow: 'hidden', which clips CALayer shadows on iOS.
   menu: {
     borderRadius: radii.surface,
-    backgroundColor: colors.sheetGroup,
+    backgroundColor: colors.menuSurface,
     shadowColor: '#000',
-    shadowOpacity: scheme === 'dark' ? 0.45 : 0.18,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 10 },
-    elevation: 12
+    shadowOpacity: scheme === 'dark' ? 0.35 : 0.12,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 8
   },
   // Clips pressed-row highlights and scroll content to the continuous rounded border.
   menuClip: {
@@ -332,23 +326,22 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     borderRadius: radii.surface,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: colors.floatingCardBorder
+    borderColor: colors.borderSubtle
   },
-  groupGap: {
-    borderTopWidth: spacing.xsm,
-    borderTopColor: colors.sheetSurface
+  group: {
+    paddingVertical: spacing.xs
   },
   footer: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm
   },
-  footerDivider: {
+  divider: {
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.separator
   },
   footerText: {
-    ...type.sectionHeader,
-    color: colors.textSecondary
+    ...type.footnote,
+    color: colors.textMuted
   },
   item: {
     minHeight: 44,
@@ -356,11 +349,10 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.md,
-    paddingHorizontal: spacing.lg
-  },
-  itemDivider: {
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.separator
+    marginHorizontal: spacing.xs,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: radii.control
   },
   itemDisabled: {
     opacity: 0.4
@@ -374,14 +366,13 @@ const stylesSheet = themedStyleSheet((colors, scheme) => ({
     flexShrink: 1
   },
   hint: {
-    color: colors.textSecondary,
-    fontSize: typography.metaSize
+    ...type.footnote,
+    color: colors.textMuted
   },
   status: {
+    ...type.meta,
     marginLeft: 'auto',
     flexShrink: 0,
-    color: colors.textSecondary,
-    fontSize: typography.metaSize,
-    fontVariant: ['tabular-nums']
+    color: colors.textMuted
   }
 }))

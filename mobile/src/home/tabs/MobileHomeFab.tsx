@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { pressFeedbackStyle } from '../../components/controls/press-feedback'
 import { useReduceMotion } from '../../platform/accessibility/use-reduced-motion'
-import { radii } from '../../theme/mobile-theme'
+import { layout, radii } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { HOME_EASE_OUT } from './home-tabs'
@@ -68,7 +68,7 @@ export function MobileHomeFab(props: {
               })
             ]}
           >
-            <Plus size={26} strokeWidth={2.4} color={colors.onCreateActionFill} />
+            <Plus size={24} color={colors.onCreateActionFill} />
           </Animated.View>
         </Pressable>
       </Animated.View>
@@ -79,12 +79,12 @@ export function MobileHomeFab(props: {
 const stylesSheet = themedStyleSheet((colors) => ({
   anchor: {
     position: 'absolute',
-    right: 18
+    right: layout.screenInset
   },
   button: {
     width: SIZE,
     height: SIZE,
-    borderRadius: radii.pill,
+    borderRadius: radii.floating,
     alignItems: 'center',
     justifyContent: 'center',
     // The page's + and every list's floating create share this fill.

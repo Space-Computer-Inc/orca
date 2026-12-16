@@ -56,7 +56,7 @@ export function RailPageToolbar({
     <div
       data-rail-page-toolbar=""
       className={cn(
-        'relative flex h-10.5 shrink-0 items-stretch justify-between gap-3 border-b border-border',
+        'relative flex h-10.5 shrink-0 items-stretch justify-between gap-3 border-b border-border bg-muted/40',
         RAIL_PAGE_GUTTER_X,
         className
       )}

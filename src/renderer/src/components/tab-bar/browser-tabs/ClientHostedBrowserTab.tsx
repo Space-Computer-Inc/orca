@@ -1,8 +1,10 @@
-import { Laptop, Loader2, X } from 'lucide-react'
+import { Laptop, Loader2 } from 'lucide-react'
+import { cn } from '@/lib/class-names'
+import { TabCloseGlyph } from '../strip/TabCloseGlyph'
 import { TabHoverCard } from '../strip/TabHoverCard'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ClientHostedBrowserRow } from '../../../../../shared/browser/client-hosting/client-hosted-browser-rows'
-import { getTabRootStateClasses, INACTIVE_TAB_CLOSE_BUTTON_CLASSES } from '../strip/drop-indicator'
+import { getTabActionClasses, getTabItemClasses } from '../strip/drop-indicator'
 import {
   describeClientHostedBrowserRowHost,
   getClientHostedBrowserRowLabel
@@ -40,7 +42,7 @@ export default function ClientHostedBrowserTab({
       >
         <div
           data-client-hosted-browser-row-id={row.browserPageId}
-          className={`w-full group relative flex h-pill cursor-pointer select-none items-center px-2 text-xs ${getTabRootStateClasses(isActive)}`}
+          className={getTabItemClasses(isActive)}
           onPointerDown={onActivate}
           onMouseDown={(event) => {
             if (event.button === 1) {
@@ -57,25 +59,25 @@ export default function ClientHostedBrowserTab({
           }}
         >
           <PageIcon
-            className={`mr-1 size-3 shrink-0 ${loading ? 'motion-safe:animate-spin' : ''} ${row.hostAbsent ? 'text-muted-foreground' : 'text-blue-500'}`}
+            className={cn(
+              'mr-1 size-3 shrink-0',
+              loading && 'motion-safe:animate-spin',
+              row.hostAbsent && 'opacity-60'
+            )}
             aria-hidden
           />
           <span className={`${TAB_LABEL_WIDTH_CLASSES} mr-1`}>{label}</span>
           <button
             type="button"
             aria-label={t('browser.clientHosted.hostRowClose', 'Close hosted page')}
-            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm ${
-              isActive
-                ? 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                : INACTIVE_TAB_CLOSE_BUTTON_CLASSES
-            }`}
+            className={getTabActionClasses(isActive)}
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => {
               event.stopPropagation()
               onClose()
             }}
           >
-            <X className="h-3 w-3" />
+            <TabCloseGlyph isPinned={false} />
           </button>
         </div>
       </TabHoverCard>
