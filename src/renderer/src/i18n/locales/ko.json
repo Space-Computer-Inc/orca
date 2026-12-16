@@ -4105,8 +4105,6 @@
         "ec43b38ba7": "GitHub에 별표 표시됨",
         "157bb5ecbb": "GitHub 열기",
         "preflightDismiss": "닫기",
-        "moveUpWorkspace": "이전 워크스페이스 선택",
-        "moveDownWorkspace": "다음 워크스페이스 선택",
         "installGit": "Git 설치",
         "installGitHubCli": "GitHub CLI 설치",
         "learnMore": "자세히 알아보기"

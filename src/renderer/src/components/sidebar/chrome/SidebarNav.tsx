@@ -1,9 +1,9 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone, SquarePen } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
+import { useShortcutKeyComboDetails, useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { useMobileSidebarOnboardingBadge } from './mobile-sidebar-onboarding-badge'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
@@ -23,7 +23,11 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 import { useBotsEnabled } from '@/lib/bot-catalog'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
-import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
+import {
+  findProjectWindowRepo,
+  openProjectWindowCreateComposer
+} from '@/lib/workspace/creation/project-window-create-target'
+import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
 import { appStoreActions } from '@/store/actions'
 
 export function shouldShowMobileButton(
@@ -84,6 +88,13 @@ const SidebarNav = React.memo(function SidebarNav({
     return findProjectWindowRepo(repos, projectClaim)?.displayName ?? projectClaim.repoId
   }, [projectClaim, projectScoped, repos])
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
+  const createWorkspaceShortcut = useShortcutKeyDetails('workspace.create')
+  function handleCreateWorkspace(): void {
+    if (projectScoped && openProjectWindowCreateComposer('sidebar')) {
+      return
+    }
+    openWorkspaceCreationComposerWithTourHandoff()
+  }
   const openAutomationsPage = appStoreActions.openAutomationsPage
   const openMobilePage = appStoreActions.openMobilePage
   const openArtifactsPage = appStoreActions.openArtifactsPage
@@ -136,6 +147,24 @@ const SidebarNav = React.memo(function SidebarNav({
     >
       <button
         type="button"
+        onClick={handleCreateWorkspace}
+        className={cn(sidebarNavRowClassName(false), SIDEBAR_NAV_BUTTON_CLASS_NAME)}
+      >
+        <SquarePen className="size-4 shrink-0" aria-hidden />
+        <span className="min-w-0 flex-1 truncate">
+          {t('auto.components.sidebar.SidebarHeader.92154beb7e', 'New workspace')}
+        </span>
+        {createWorkspaceShortcut.keys.length > 0 ? (
+          <ShortcutKeyCombo
+            keys={createWorkspaceShortcut.keys}
+            doubleTap={createWorkspaceShortcut.doubleTap}
+            size="compact"
+            className="pointer-events-none hidden group-hover:flex group-focus-visible:flex"
+          />
+        ) : null}
+      </button>
+      <button
+        type="button"
         onClick={() => openModal('worktree-palette')}
         onPointerEnter={WorktreeJumpPalette.preload}
         onFocus={WorktreeJumpPalette.preload}
@@ -151,10 +180,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   'Search worktrees and browser tabs'
                 )
         }
-        className={cn(
-          SIDEBAR_NAV_BUTTON_CLASS_NAME,
-          'group @container/search bg-worktree-sidebar-foreground/4 text-[13px] leading-5 text-worktree-sidebar-foreground/70 ring-1 ring-inset ring-worktree-sidebar-border transition-colors duration-100 hover:bg-worktree-sidebar-foreground/8 hover:text-worktree-sidebar-foreground focus-visible:text-worktree-sidebar-foreground'
-        )}
+        className={cn(sidebarNavRowClassName(false), SIDEBAR_NAV_BUTTON_CLASS_NAME)}
       >
         <Search className="size-4 shrink-0" aria-hidden />
         <span className="min-w-0 flex-1 truncate">
@@ -164,12 +190,7 @@ const SidebarNav = React.memo(function SidebarNav({
               })
             : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
         </span>
-        <span
-          className={cn(
-            'pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-visible:flex',
-            !projectName && worktreePaletteShortcutCombos.length === 1 && '@min-[13rem]/search:flex'
-          )}
-        >
+        <span className="pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-visible:flex">
           {worktreePaletteShortcutCombos.map((combo) => (
             <ShortcutKeyCombo
               key={combo.keys.join('-')}

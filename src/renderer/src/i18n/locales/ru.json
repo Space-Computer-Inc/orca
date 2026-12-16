@@ -5366,8 +5366,6 @@
         "ec43b38ba7": "Звезда на GitHub поставлена",
         "157bb5ecbb": "Открыть GitHub",
         "preflightDismiss": "Скрыть",
-        "moveUpWorkspace": "Выбрать предыдущее рабочее пространство",
-        "moveDownWorkspace": "Выбрать следующее рабочее пространство",
         "installGit": "Установить Git",
         "installGitHubCli": "Установить GitHub CLI",
         "learnMore": "Подробнее"

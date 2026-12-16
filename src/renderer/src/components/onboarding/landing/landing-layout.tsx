@@ -6,15 +6,13 @@ import { useTranslate } from '@/i18n/use-translate'
 export function LandingBrand(): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex items-center justify-center gap-3">
+    <div className="flex justify-center">
       <img
         src={logo}
         alt={t('auto.components.Landing.520304a067', 'Orca logo')}
-        className="w-12 invert dark:invert-0"
+        className="w-10 opacity-80 invert dark:invert-0"
       />
-      <h1 className="text-2xl font-semibold text-foreground">
-        {t('auto.components.Landing.6ca6ff404e', 'ORCA')}
-      </h1>
+      <h1 className="sr-only">{t('auto.components.Landing.6ca6ff404e', 'ORCA')}</h1>
     </div>
   )
 }

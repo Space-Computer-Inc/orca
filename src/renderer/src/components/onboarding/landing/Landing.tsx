@@ -219,8 +219,6 @@ export default function Landing(): React.JSX.Element {
     repos.length > 0 && repos.every((repo) => isGitRepoKind(repo))
       ? t('auto.components.NewWorkspaceComposerModal.createWorktree', 'Create worktree')
       : t('auto.components.NewWorkspaceComposerModal.createWorkspace', 'Create workspace')
-  const moveUpLabel = t('auto.components.Landing.moveUpWorkspace', 'Move up workspace')
-  const moveDownLabel = t('auto.components.Landing.moveDownWorkspace', 'Move down workspace')
   const hasProjects = repos.length > 0
   const hasGitHubProject = useMemo(() => hasGitHubBackedProject(repos), [repos])
   const showGitHubSupportFooter = repos.length === 0 || hasGitHubProject
@@ -231,12 +229,6 @@ export default function Landing(): React.JSX.Element {
 
   const createWorktreeShortcut = useShortcutKeyDetails('workspace.create')
   const jumpShortcut = useShortcutKeyDetails('worktree.palette')
-  const previousWorktreeShortcut = useShortcutKeyDetails('worktree.navigateUp')
-  const nextWorktreeShortcut = useShortcutKeyDetails('worktree.navigateDown')
-  const navigation = [
-    { label: moveUpLabel, shortcut: previousWorktreeShortcut },
-    { label: moveDownLabel, shortcut: nextWorktreeShortcut }
-  ].filter((item) => item.shortcut.keys.length > 0)
   const projectScoped = isProjectWindow()
   function handleCreateWorkspace(): void {
     if (projectScoped && openProjectWindowCreateComposer('unknown')) {
@@ -257,19 +249,9 @@ export default function Landing(): React.JSX.Element {
               )
             : t('auto.components.Landing.cd21242762', 'Add a project to get started.')}
         </p>
-        <div className="mt-6 flex flex-col gap-1.5">
-          {!projectScoped && (
-            <Button
-              variant={hasProjects ? 'outline' : 'default'}
-              size="launcher"
-              onClick={() => openModal('add-repo')}
-            >
-              <FolderOpen />
-              {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
-            </Button>
-          )}
+        <div className="mt-8 flex flex-col gap-0.5">
           <Button
-            variant={hasProjects || projectScoped ? 'default' : 'outline'}
+            variant="ghost-muted"
             size="launcher"
             onClick={handleCreateWorkspace}
             onPointerEnter={NewWorkspaceComposerModal.preload}
@@ -277,11 +259,14 @@ export default function Landing(): React.JSX.Element {
           >
             <GitBranchPlus />
             <span className="truncate">{createActionLabel}</span>
-            <LandingShortcut
-              shortcut={createWorktreeShortcut}
-              onFill={hasProjects || projectScoped}
-            />
+            <LandingShortcut shortcut={createWorktreeShortcut} />
           </Button>
+          {!projectScoped && (
+            <Button variant="ghost-muted" size="launcher" onClick={() => openModal('add-repo')}>
+              <FolderOpen />
+              {t('auto.components.Landing.f9eaa9e12d', 'Add project')}
+            </Button>
+          )}
           <Button
             variant="ghost-muted"
             size="launcher"
@@ -296,19 +281,6 @@ export default function Landing(): React.JSX.Element {
             <LandingShortcut shortcut={jumpShortcut} />
           </Button>
         </div>
-        {hasProjects && navigation.length > 0 && (
-          <div className="mt-4 space-y-2 border-t border-border px-3 pt-4">
-            {navigation.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-center gap-2 text-xs text-muted-foreground"
-              >
-                <span className="truncate">{item.label}</span>
-                <LandingShortcut shortcut={item.shortcut} />
-              </div>
-            ))}
-          </div>
-        )}
         {preflightIssues.length > 0 && <PreflightBanner issues={preflightIssues} repos={repos} />}
       </div>
 

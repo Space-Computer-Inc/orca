@@ -6,6 +6,7 @@ import { useFloatingWorkspacePanel } from '@/components/floating-terminal/worksp
 import { NewWorkspaceComposerModal } from '@/components/new-workspace/composer/new-workspace-composer-modal-preload'
 import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
+import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useAppChromeLayout } from './chrome/use-app-chrome-layout'
 import { AppWorkspaceShell } from './AppWorkspaceShell'
@@ -62,7 +63,12 @@ function homeFixture(names: string[]) {
       worktreesByRepo: { [repo.id]: workspaces },
       showSleepingWorkspaces: true
     },
-    setup: () => stubBots([]),
+    setup: () => {
+      stubBots([])
+      useAppStore.setState((state) =>
+        state.settings ? { settings: { ...state.settings, experimentalAppRail: false } } : {}
+      )
+    },
     async interact(frame) {
       const deadline = performance.now() + 15000
       while (

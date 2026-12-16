@@ -4808,8 +4808,6 @@
         "ec43b38ba7": "Étoile ajoutée sur GitHub",
         "157bb5ecbb": "Ouvrir GitHub",
         "preflightDismiss": "Ignorer",
-        "moveUpWorkspace": "Sélectionner l’espace de travail précédent",
-        "moveDownWorkspace": "Sélectionner l’espace de travail suivant",
         "installGit": "Installer Git",
         "installGitHubCli": "Installer GitHub CLI",
         "learnMore": "En savoir plus"

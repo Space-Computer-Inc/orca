@@ -64,7 +64,11 @@ export function SidebarSectionFoldChevron(props: {
       className={cn(
         'pointer-events-none flex shrink-0 items-center justify-center motion-reduce:transition-none',
         props.leading
-          ? '-ml-0.5 size-3.5 text-worktree-sidebar-foreground/60 transition-colors peer-hover:text-worktree-sidebar-foreground peer-focus-visible:text-worktree-sidebar-foreground'
+          ? [
+              'size-3.5 text-worktree-sidebar-foreground/50 transition-[color,opacity] peer-hover:text-worktree-sidebar-foreground peer-focus-visible:text-worktree-sidebar-foreground peer-focus-visible:opacity-100',
+              !props.collapsed &&
+                'can-hover:opacity-0 can-hover:group-hover/sidebar-header:opacity-100'
+            ]
           : [
               'size-5 rounded-md text-muted-foreground/80 transition-[color,background-color,opacity] duration-[150ms,150ms,200ms] ease-out peer-hover:bg-accent/50 peer-hover:text-foreground',
               !props.collapsed && SIDEBAR_HEADER_FOLD_REVEAL_CLASS,

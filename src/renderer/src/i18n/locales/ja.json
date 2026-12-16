@@ -4105,8 +4105,6 @@
         "ec43b38ba7": "GitHub でスター済み",
         "157bb5ecbb": "GitHub を開く",
         "preflightDismiss": "閉じる",
-        "moveUpWorkspace": "前のワークスペースを選択",
-        "moveDownWorkspace": "次のワークスペースを選択",
         "installGit": "Git をインストール",
         "installGitHubCli": "GitHub CLI をインストール",
         "learnMore": "詳しく見る"

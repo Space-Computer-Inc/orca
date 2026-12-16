@@ -104,13 +104,10 @@ export function SidebarSectionHeader({
             </TooltipContent>
           </Tooltip>
         ) : null}
-        {showChevron ? <SidebarSectionFoldChevron collapsed={fold.collapsed} leading /> : null}
         <span
           // Truncate localized titles because fixed-width actions cannot shrink inside the short header row.
           className={cn(
-            'min-w-0 truncate pr-0.5 text-2xs font-semibold tracking-wider text-worktree-sidebar-foreground/70 uppercase select-none',
-            !fold && 'pl-2',
-            fold && !showChevron && 'pl-4',
+            'min-w-0 truncate pl-2 pr-0.5 text-xs font-medium text-worktree-sidebar-foreground/50 select-none',
             fold && 'pointer-events-none',
             showChevron &&
               'transition-colors peer-hover:text-worktree-sidebar-foreground peer-focus-visible:text-worktree-sidebar-foreground'
@@ -119,6 +116,7 @@ export function SidebarSectionHeader({
         >
           {title}
         </span>
+        {showChevron ? <SidebarSectionFoldChevron collapsed={fold.collapsed} leading /> : null}
         {titleAccessory}
         {summary}
       </div>
