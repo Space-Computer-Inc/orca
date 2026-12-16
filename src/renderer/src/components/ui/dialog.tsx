@@ -70,7 +70,7 @@ function DialogOverlay({
           ? 'bg-media-scrim backdrop-blur-md'
           : scrim === 'dark'
             ? 'bg-black/80'
-            : 'bg-black/25 dark:bg-black/45',
+            : 'bg-black/15 dark:bg-black/35',
         className
       )}
       {...props}
@@ -202,7 +202,7 @@ function DialogContent({
         data-size={size}
         // Match dropdown surface/border/shadow tokens for dark-mode contrast; minmax(0,1fr) prevents long tokens from widening the grid and pushing footers outside.
         className={cn(
-          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] grid-cols-[minmax(0,1fr)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border border-floating-border bg-dialog-surface p-5 text-foreground shadow-floating duration-150 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:max-w-lg data-[size=compact]:sm:max-w-sm data-[size=flush]:gap-0 data-[size=flush]:p-0',
+          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] grid-cols-[minmax(0,1fr)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border border-floating-border bg-dialog-surface p-5 text-foreground shadow-floating backdrop-blur-2xl backdrop-saturate-150 duration-150 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:max-w-lg data-[size=compact]:sm:max-w-sm data-[size=flush]:gap-0 data-[size=flush]:p-0',
           insidePopover && 'z-[65]',
           unified &&
             cn(

@@ -130,12 +130,12 @@ export function WorktreeJumpPaletteWorktreeRow({
                 </span>
               ) : null}
               {isCurrentWorktree && (
-                <span className="shrink-0 self-center rounded-[6px] border border-border/60 bg-background/45 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground/88">
+                <span className="shrink-0 self-center rounded bg-foreground/[0.06] px-1.5 py-px text-[10px] font-medium leading-normal text-muted-foreground">
                   {t('auto.components.WorktreeJumpPalette.556e7232ca', 'Current')}
                 </span>
               )}
               {worktree.isMainWorktree && (
-                <span className="shrink-0 self-center rounded border border-muted-foreground/30 bg-muted-foreground/5 px-1.5 py-px text-[9px] font-medium leading-normal text-muted-foreground">
+                <span className="shrink-0 self-center rounded bg-foreground/[0.06] px-1.5 py-px text-[10px] font-medium leading-normal text-muted-foreground">
                   {t('auto.components.WorktreeJumpPalette.739bda980c', 'primary')}
                 </span>
               )}
@@ -150,7 +150,7 @@ export function WorktreeJumpPaletteWorktreeRow({
             </div>
             {entry.match.supportingText && (
               <div className="mt-1.5 flex min-w-0 items-center gap-2 text-[12px] leading-5 text-muted-foreground/88">
-                <span className="inline-flex h-[18px] shrink-0 items-center rounded border border-border bg-foreground/[0.04] px-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <span className="inline-flex h-[18px] shrink-0 items-center rounded bg-foreground/[0.06] px-1.5 text-[11px] font-medium text-muted-foreground">
                   {getPaletteSupportingTextLabel(entry.match.supportingText.labelKind, t)}
                 </span>
                 <span className="truncate">
@@ -166,7 +166,7 @@ export function WorktreeJumpPaletteWorktreeRow({
             {markerWindowKey ? <WindowMarkerBadge windowKey={markerWindowKey} /> : null}
             <PaletteHostBadgeChip badge={hostBadge} />
             {repoName && (
-              <span className="inline-flex max-w-[180px] items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-[11px] font-semibold leading-none text-foreground">
+              <span className="inline-flex max-w-[180px] items-center gap-1.5 px-1 text-[12px] leading-none text-muted-foreground">
                 {repo ? <RepoMark repo={repo} /> : <RepoBadgeMark color={undefined} />}
                 <span className="truncate">
                   <HighlightedText text={repoName} matchRanges={entry.match.repoRanges} />

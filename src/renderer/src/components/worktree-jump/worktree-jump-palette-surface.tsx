@@ -149,8 +149,7 @@ export function WorktreeJumpPaletteSurface({
             event.preventDefault()
           }
         }}
-        wrapperClassName="ml-3 mr-[calc(12px+var(--palette-scrollbar-gutter,0px))] mt-3"
-        className="h-10 min-w-0 flex-1"
+        className="min-w-0 flex-1"
         leading={
           scoped ? (
             <button

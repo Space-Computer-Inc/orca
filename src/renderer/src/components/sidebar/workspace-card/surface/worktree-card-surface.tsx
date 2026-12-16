@@ -91,7 +91,7 @@ export function WorktreeCardSurface({ card }: { card: WorktreeCardController }):
         titleOnlyCard
           ? card.compactLine
             ? 'py-px'
-            : 'py-2'
+            : 'py-[3px]'
           : newCardStyleV2
             ? 'py-1.5'
             : 'pt-1.25 pb-1.5',

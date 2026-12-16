@@ -146,7 +146,7 @@ export function renderWorktreeSectionHeaderRow(
     : WORKTREE_SECTION_HEADER_PADDING_LEFT
   const headerTitleTone = isPinnedHeader
     ? 'font-medium text-worktree-sidebar-foreground/70'
-    : 'font-semibold text-worktree-sidebar-foreground'
+    : 'font-medium text-worktree-sidebar-foreground'
   const headerVisual = getSidebarHeaderVisual(row.icon, ctx.workspaceStatuses, t)
   const label = translateWorkspaceStatusHeaderLabel(
     headerWorkspaceStatus,
@@ -247,7 +247,7 @@ export function renderWorktreeSectionHeaderRow(
             data-workspace-status={headerWorkspaceStatus ?? undefined}
             data-workspace-pin-drop-target={isPinnedHeader ? '' : undefined}
             className={cn(
-              'group relative flex h-7 w-full items-center gap-1.5 rounded-md pr-2 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-worktree-sidebar-ring',
+              'group relative flex h-7 w-full items-center gap-1.5 rounded-md pr-1 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-worktree-sidebar-ring',
               (isDraggableRepoHeader || isDraggableProjectGroupHeader) && 'select-none',
               canToggle &&
                 !(isDraggableRepoHeader || isDraggableProjectGroupHeader) &&
@@ -321,7 +321,7 @@ export function renderWorktreeSectionHeaderRow(
               data-repo-header-drag-handle={isDraggableRepoHeader ? '' : undefined}
               data-project-group-header-drag-handle={isDraggableProjectGroupHeader ? '' : undefined}
               className={cn(
-                'flex min-w-0 flex-1 items-center gap-1.5 self-stretch',
+                'flex min-w-0 flex-1 items-center gap-2 self-stretch',
                 hostContext && (collapseAffordance ? 'can-hover:pr-12' : 'can-hover:pr-18'),
                 (isDraggableRepoHeader || isDraggableProjectGroupHeader) &&
                   'cursor-grab active:cursor-grabbing'

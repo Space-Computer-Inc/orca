@@ -52,7 +52,7 @@ function SheetOverlay({
 
 const sheetContentVariants = cva(
   // Match dropdown/dialog surface/border/shadow tokens for a visible edge in either theme.
-  'fixed z-50 flex flex-col gap-0 border-floating-border bg-dialog-surface text-foreground shadow-floating outline-none transition ease-out motion-safe:data-[state=closed]:animate-out data-[state=closed]:duration-150 motion-safe:data-[state=open]:animate-in data-[state=open]:duration-200',
+  'fixed z-50 flex flex-col gap-0 border-floating-border bg-dialog-surface text-foreground shadow-floating backdrop-blur-2xl backdrop-saturate-150 outline-none transition ease-out motion-safe:data-[state=closed]:animate-out data-[state=closed]:duration-150 motion-safe:data-[state=open]:animate-in data-[state=open]:duration-200',
   {
     variants: {
       side: {

@@ -24,7 +24,7 @@ const popoverToneVariants = cva('', {
   variants: {
     tone: {
       default:
-        'overflow-hidden rounded-lg border border-floating-border bg-floating-surface text-popover-foreground shadow-floating',
+        'overflow-hidden rounded-xl border border-floating-border bg-floating-surface text-popover-foreground shadow-floating backdrop-blur-2xl backdrop-saturate-150',
       // The callout arrow sits outside the box.
       inverted:
         'overflow-visible rounded-lg bg-foreground p-2.5 text-xs text-background shadow-floating',

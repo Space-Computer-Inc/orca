@@ -312,7 +312,7 @@
   /* Matches the pane card radius so a pane in a card corner follows the same arc. */
   --shell-card-radius: var(--radius-sm);
   --shell-card-inset: 4px;
-  --app-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --app-font-family: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
     'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
@@ -369,9 +369,10 @@
   --discord-mention-foreground: #4752c4;
   --popover: #fff;
   --popover-foreground: #242424;
-  --floating-surface: var(--popover);
-  --dialog-surface: var(--popover);
-  --floating-shadow: 0 2px 6px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.12);
+  --floating-surface: color-mix(in srgb, var(--popover) 78%, transparent);
+  --dialog-surface: color-mix(in srgb, var(--popover) 86%, transparent);
+  --floating-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.06), 0 16px 40px rgb(0 0 0 / 0.12);
   /* Opaque rich-content popovers (Popover tone="panel"); an app theme replaces it with its --popover. */
   --panel-surface: #fff;
   /* Built-in floating outlines and menu separators; app themes override via --floating-border / --menu-separator. */
@@ -568,10 +569,12 @@
   --discord-mention-foreground: #a5b0ff;
   --popover: #252525;
   --popover-foreground: #e6e6e6;
-  --floating-surface: var(--popover);
-  --dialog-surface: var(--card);
+  --floating-surface: color-mix(in srgb, var(--popover) 76%, transparent);
+  --dialog-surface: color-mix(in srgb, var(--card) 84%, transparent);
   --panel-surface: var(--popover);
-  --floating-shadow: 0 2px 6px rgb(0 0 0 / 0.18), 0 14px 36px rgb(0 0 0 / 0.4);
+  --floating-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.06), 0 4px 12px rgb(0 0 0 / 0.2),
+    0 18px 44px rgb(0 0 0 / 0.45);
   --floating-border-default: rgb(255 255 255 / 0.13);
   --panel-border-default: var(--floating-border-default);
   --menu-border-default: var(--floating-border-default);
@@ -1274,14 +1277,7 @@ body[data-modal-overlay-open]
     overflow: hidden;
     /* Why: mobile browser chrome changes the visible viewport while open. */
     height: 100dvh;
-    font-family: var(
-      --app-font-family,
-      'Geist',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      sans-serif
-    );
+    font-family: var(--app-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
     letter-spacing: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -1302,6 +1298,11 @@ body[data-modal-overlay-open]
 
   :where(button:disabled) {
     cursor: default;
+  }
+
+  /* SF Symbols-weight strokes; icons that set their own stroke width keep it. */
+  svg.lucide[stroke-width='2'] {
+    stroke-width: 1.75;
   }
 }
 
@@ -3037,10 +3038,10 @@ html.native-shell .app-layout {
 .jump-palette-command [role='option'][data-selected='true'],
 .ai-vault-session-row[data-selected='true'],
 .plugin-list-row:has([data-plugin-row-name]:focus-visible) {
-  --jump-palette-selection-surface: color-mix(in srgb, var(--foreground) 13%, var(--background));
+  --jump-palette-selection-surface: color-mix(in srgb, var(--foreground) 8%, var(--popover));
   background: var(--jump-palette-selection-surface);
   border-color: transparent;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 19%, transparent);
+  box-shadow: none;
   color: var(--foreground);
 }
 
@@ -3050,9 +3051,9 @@ html.native-shell .app-layout {
 .dark .jump-palette-command [role='option'][data-selected='true'],
 .dark .ai-vault-session-row[data-selected='true'],
 .dark .plugin-list-row:has([data-plugin-row-name]:focus-visible) {
-  --jump-palette-selection-surface: var(--accent);
+  --jump-palette-selection-surface: color-mix(in srgb, var(--foreground) 11%, var(--popover));
   background: var(--jump-palette-selection-surface);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent);
+  box-shadow: none;
   color: var(--accent-foreground);
 }
 

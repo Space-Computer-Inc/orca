@@ -2,7 +2,12 @@ import type { JSX } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { HideSidebarMenu } from '@/components/sidebar/chrome/sidebar-nav-controls'
+import {
+  HideSidebarMenu,
+  SIDEBAR_NAV_BUTTON_CLASS_NAME,
+  sidebarNavRowClassName
+} from '@/components/sidebar/chrome/sidebar-nav-controls'
+import { cn } from '@/lib/class-names'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
 import { BotAvatarTile } from './BotAvatar'
@@ -30,10 +35,14 @@ export function SidebarBotsEmptyState({ onNewBot }: { onNewBot: () => void }): J
 
   const quiet = (
     <div className="px-2">
-      <Button type="button" size="xs" variant="ghost-muted" onClick={onNewBot}>
-        <Plus />
-        {t('bots.section.newBot', 'New bot')}
-      </Button>
+      <button
+        type="button"
+        onClick={onNewBot}
+        className={cn(sidebarNavRowClassName(false), SIDEBAR_NAV_BUTTON_CLASS_NAME)}
+      >
+        <Plus className="size-4 shrink-0" aria-hidden />
+        <span className="min-w-0 flex-1 truncate">{t('bots.section.newBot', 'New bot')}</span>
+      </button>
     </div>
   )
 

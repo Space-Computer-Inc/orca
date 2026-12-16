@@ -17,7 +17,7 @@ export function getTabRootStateClasses(isActive: boolean): string {
   return cn(
     '[-webkit-app-region:no-drag] rounded-md border focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight]',
     isActive
-      ? 'border-strip-border bg-pill-active-bg text-tab-active-foreground [[data-unfocused-split-group]_&]:border-transparent [[data-unfocused-split-group]_&]:bg-pill-active-bg-unfocused-group [[data-unfocused-split-group]_&]:text-pill-active-fg-unfocused-group forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]'
+      ? 'border-transparent bg-pill-active-bg text-tab-active-foreground [[data-unfocused-split-group]_&]:border-transparent [[data-unfocused-split-group]_&]:bg-pill-active-bg-unfocused-group [[data-unfocused-split-group]_&]:text-pill-active-fg-unfocused-group forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]'
       : 'border-transparent bg-pill-bg text-tab-inactive-foreground hover:bg-pill-hover-bg hover:text-tab-active-foreground focus-visible:text-tab-active-foreground'
   )
 }

@@ -112,7 +112,7 @@ export function CommandDialog({
             ref={focusScopeRef}
             // Match DialogContent’s surface/border/shadow recipe so the palette remains distinct in dark mode.
             className={cn(
-              'fixed top-[14%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-xl border border-floating-border bg-dialog-surface text-foreground shadow-floating outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
+              'fixed top-[14%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-2xl border border-floating-border bg-dialog-surface text-foreground shadow-floating backdrop-blur-2xl backdrop-saturate-150 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
               insidePopover && 'z-[65]',
               getCommandDialogContentMotionClass(surface, skipOpenAnimation),
               contentClassName
@@ -181,6 +181,7 @@ export function CommandInput({
         variant === 'menu' && 'h-8 py-0 text-[13px]',
         variant === 'pill' && 'h-full py-0 text-[13px]',
         variant === 'picker' && 'h-full py-0 text-[13px]',
+        variant === 'palette' && 'h-12 py-0 text-[15px]',
         variant === 'switcher' &&
           'h-9 min-w-0 flex-1 rounded-none py-0 text-[13px] leading-[18.57px]',
         className
